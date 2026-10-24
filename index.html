@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Derungs Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: sticky slim header, role filter, module grid; module view is one reading column with Learn/Quiz tabs. */
+:root{
+  --bg:#f1f4f7; --surface:#ffffff; --ink:#14202b; --muted:#566675; --line:#d6dde4;
+  --primary:#0a5aa8; --on-primary:#ffffff; --beam:#f2b01e; --good:#17784a; --bad:#b83227;
+  --tint:#e6eef7;
+  --display:"Bricolage Grotesque","IBM Plex Sans Thai",system-ui,sans-serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Thai",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d141a; --surface:#151f28; --ink:#e7edf2; --muted:#95a5b3; --line:#27343f;
+  --primary:#62adf2; --on-primary:#08121b; --beam:#f2b01e; --good:#4cc58a; --bad:#f0786d; --tint:#1a2a3a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d141a; --surface:#151f28; --ink:#e7edf2; --muted:#95a5b3; --line:#27343f;
+  --primary:#62adf2; --on-primary:#08121b; --beam:#f2b01e; --good:#4cc58a; --bad:#f0786d; --tint:#1a2a3a; color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:calc(16px*var(--fs,1))}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.6}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.2rem;background:none;border:0;padding:0}
+.logo{height:30px;width:auto;display:block}
+.lg1{fill:#fff}.lg2{fill:var(--ink);opacity:.78}.lg3{fill:#d0db6a}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;text-align:left}
+.pt:hover{border-color:var(--primary)}
+.pt img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:6px}
+.pt b{font-family:var(--display)}.pt span{color:var(--muted);font-size:.8rem}
+.prod{max-width:900px}.prod h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:6px 0 4px}
+.prod .tl{color:var(--muted);margin:0 0 16px;max-width:60ch}
+.pfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.pfig img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px;align-items:start}
+.two>*{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button,.chips a{background:var(--surface);border:1px solid var(--primary);color:var(--primary);border-radius:8px;padding:6px 12px;font-size:.9rem;text-decoration:none}
+.foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}
+.foot img{height:34px;width:auto;background:#fff;padding:4px 8px;border-radius:6px}
+.brand small{font-family:var(--mono);font-weight:500;font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.spacer{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 12px;font-size:.9rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+.hero{padding-block:32px 8px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem)}
+.hero p{max-width:60ch;color:var(--muted);margin:12px 0 0}
+.beam{width:120px;height:120px;margin:60px auto;display:block}
+.stage{width:min(100%,560px);display:flex;flex-direction:column;gap:8px}
+#hero3d{border-radius:12px;background:radial-gradient(ellipse at 60% 75%,var(--tint),transparent 72%);aspect-ratio:9/7;overflow:hidden}
+#hero3d canvas{display:block;width:100%;height:100%}
+.bar .tb{align-self:center;padding:6px 12px}
+.tb{align-self:flex-end;background:var(--surface);color:var(--primary);border:1px solid var(--line);border-radius:8px;padding:6px 14px;font-size:.9rem}
+.tb:hover{border-color:var(--primary)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.stage{width:100%}}
+.filters{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-block:20px}
+.prog{flex:1;min-width:200px}
+.prog .t{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
+.fill{height:100%;background:var(--beam);width:0;transition:width .4s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:10px;min-width:0}
+button.card:hover{border-color:var(--primary)}
+.card h3{font-size:1.15rem}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:var(--tint);color:var(--primary)}
+.tag.ok{background:transparent;color:var(--good);border:1px solid var(--good)}
+.cert{margin-top:28px;background:var(--surface);border:2px solid var(--beam);border-radius:10px;padding:22px;display:grid;gap:12px}
+.cert input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:340px;width:100%}
+.cert .name{font-family:var(--display);font-size:1.6rem}
+.back{background:none;border:0;color:var(--primary);padding:16px 0 4px;font-size:.95rem}
+.mod{max-width:720px}
+.mod h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:6px 0 16px}
+.tabs{margin-block:0 20px}
+.pts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pts li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:16px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--tint);font-weight:600}
+tr:last-child td{border-bottom:0}
+.q .n{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.q h3{font-size:1.3rem;margin:6px 0 14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.exp{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--tint)}
+.btn{background:var(--primary);color:var(--on-primary);border:0;border-radius:8px;padding:10px 18px;font-weight:600;margin-top:16px}
+.btn.alt{background:none;color:var(--primary);border:1px solid var(--primary);margin-left:8px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin-bottom:20px}.figs img{width:100%;border-radius:8px;border:1px solid var(--line);background:#fff;display:block}
+.banner{width:100%;max-height:260px;object-fit:cover;border-radius:10px;margin-top:8px;display:block}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.strip div{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--beam);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column}
+.strip b{font-family:var(--display);font-size:1.25rem}
+.strip span{color:var(--muted);font-size:.85rem}
+.bigimg{width:100%;border-radius:10px;border:1px solid var(--line);margin-bottom:16px;background:#fff;display:block}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin-top:12px}
+.room{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.room img{width:100%;aspect-ratio:129/75;object-fit:cover;display:block}
+.rb{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.pc img{aspect-ratio:4/3;object-fit:contain;background:#fff}
+.rb a{color:var(--primary);font-size:.85rem}
+.rb h3{font-size:1.1rem}.rb p{margin:0;color:var(--muted);font-size:.9rem}
+.lts,.legend{display:flex;flex-wrap:wrap;gap:6px}
+.legend{margin-top:16px}
+.lt{font-size:.8rem;padding:2px 9px;border-radius:99px;border:1px solid var(--primary);color:var(--primary)}
+.lt.on{background:var(--primary);color:var(--on-primary)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-top:16px}
+.gal figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gal figcaption{padding:8px 12px;font-size:.85rem;color:var(--muted)}
+.thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;font-size:1rem}
+.vid:hover .play{background:var(--primary);color:var(--on-primary)}
+.aw{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.awbox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:620px){.awbox{grid-template-columns:1fr}}
+#aws{width:100%;height:auto;background:var(--bg);border-radius:8px}
+.awc{display:flex;flex-direction:column;gap:8px}.awc input{width:100%;accent-color:var(--primary)}
+.awo{display:flex;flex-direction:column;gap:4px;margin-top:6px;font-variant-numeric:tabular-nums}
+.map{position:relative;margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.map img{width:100%;display:block}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--primary);color:var(--on-primary);border:2px solid #fff;font-weight:600;font-size:.85rem;padding:0;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.pin.on{background:var(--beam);color:#14202b;transform:translate(-50%,-50%) scale(1.25)}
+.chips button.on{background:var(--primary);color:var(--on-primary)}
+.mapinfo{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;align-items:start}
+.mapinfo>img{width:100%;border-radius:8px;display:block}
+.lt{font-family:inherit;background:transparent;cursor:default}.lt.on{background:var(--primary)}
+button.lt{cursor:pointer}
+@media(max-width:560px){.mapinfo{grid-template-columns:1fr}.pin{width:24px;height:24px;font-size:.7rem}}
+.feat{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin-top:18px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--beam);border-radius:10px;padding:10px 14px}
+.feat:hover{border-color:var(--primary)}
+.feat img{width:96px;height:72px;object-fit:cover;border-radius:6px;flex:none}
+.feat span{display:flex;flex-direction:column;min-width:0}.feat b{font-family:var(--display);font-size:1.15rem}.feat span span{color:var(--muted);font-size:.9rem}
+#shs{width:100%;height:auto;background:var(--bg);border-radius:8px}
+.awc select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.pts .ft{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:14px;align-items:center}
+.pts .ft img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#fff;display:block}
+@media(max-width:480px){.pts .ft{grid-template-columns:1fr}}
+.band{display:flex;align-items:center;gap:14px;margin-top:14px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--primary);border-radius:10px}
+.band img{height:54px;width:auto;background:#fff;border-radius:8px;padding:4px}
+.band span{display:flex;flex-direction:column;min-width:0}.band b{font-family:var(--display);font-size:1.1rem}.band span span{color:var(--muted);font-size:.9rem}
+.close{display:flex;gap:18px;align-items:center;margin-top:40px;padding:20px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--primary);border-radius:12px;flex-wrap:wrap}
+.close img{height:96px;width:auto;background:#fff;border-radius:10px;padding:8px}
+.close>div{flex:1;min-width:220px}.close h2{font-size:1.4rem;margin:0 0 6px}.close p{margin:4px 0;color:var(--muted)}
+.torf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px 14px;margin-bottom:12px;align-items:end}
+.torf label{font-size:.9rem;color:var(--muted)}.torf label.cb{color:var(--ink);display:flex;gap:8px;align-items:center}
+.torf input[type=number],.torf select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);width:100%}
+#torout{width:100%;font-family:var(--mono);font-size:.82rem;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.adr{font-style:normal;margin-top:10px;color:var(--ink);line-height:1.6}.adr a{color:var(--primary)}
+.vids{display:grid;gap:10px;margin-top:10px}
+.vid{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink);text-decoration:none;align-items:flex-start}
+.vid:hover{border-color:var(--primary)}
+.vid .go{color:var(--primary);font-size:.85rem}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:12px}
+.score{font-family:var(--display);font-size:3rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<header><div class="bar">
+  <button class="brand" id="home" aria-label="Derungs Academy">
+    <svg class="logo" role="img" aria-label="Derungs medical lighting" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351.68 121.85"><g><path class="lg2" d="M16.06,45.45H0v42.69H16.06c7.08,0,12.32-1.8,15.71-5.41,3.39-3.6,5.09-8.93,5.09-15.97s-1.7-12.35-5.09-15.94c-3.39-3.58-8.63-5.38-15.71-5.38Zm8.7,32.26c-2.13,2.3-5.36,3.46-9.66,3.46h-6.4v-28.8h6.4c4.31,0,7.53,1.15,9.66,3.46,2.13,2.3,3.2,5.95,3.2,10.94s-1.07,8.64-3.2,10.94Z"/><path class="lg2" d="M71.22,63.82c-.98-2.86-2.56-5.06-4.74-6.59-2.18-1.54-5.01-2.3-8.51-2.3-4.95,0-8.78,1.49-11.49,4.48-2.71,2.99-4.06,7.3-4.06,12.93,0,3.54,.66,6.56,1.98,9.06,1.32,2.5,3.19,4.41,5.6,5.73,2.41,1.32,5.22,1.98,8.42,1.98,2.43,0,4.59-.2,6.46-.61,1.88-.4,3.58-.93,5.12-1.57v-7.23c-.77,.34-1.67,.71-2.72,1.12-1.05,.41-2.18,.74-3.39,.99-1.22,.26-2.49,.38-3.81,.38-3.24,0-5.64-.87-7.2-2.62-1.22-1.37-1.95-3.23-2.22-5.57h21.96c.04-3.93-.43-7.32-1.41-10.18Zm-17.34-1.5c1.07-.66,2.33-.99,3.78-.99,2.39,0,4.13,.74,5.22,2.21,.82,1.11,1.36,2.77,1.61,4.96h-13.72c.14-1.11,.36-2.08,.66-2.88,.58-1.54,1.4-2.63,2.46-3.3Z"/><path class="lg2" d="M93.55,55.05c-2.05,0-4.08,.25-6.08,.74-2.01,.49-3.77,1.05-5.28,1.66-1.52,.62-2.57,1.14-3.17,1.57v29.12h8.13v-25.66c.81-.13,1.74-.23,2.78-.32,1.04-.08,2.13-.14,3.26-.16,1.13-.02,2.24,.01,3.33,.1,1.09,.09,2.06,.19,2.91,.32v-6.14c-.56-.34-1.29-.63-2.21-.86-.92-.23-2.14-.35-3.68-.35Z"/><path class="lg2" d="M126.19,75.09c0,2.39-.52,4.16-1.57,5.31-1.05,1.15-2.72,1.73-5.02,1.73s-3.99-.58-5.06-1.73c-1.07-1.15-1.6-2.92-1.6-5.31v-19.2h-8.13v20.1c0,2.99,.61,5.44,1.82,7.36,1.22,1.92,2.93,3.36,5.15,4.32,2.22,.96,4.8,1.44,7.74,1.44,4.48,0,8-1.08,10.56-3.23,2.56-2.15,3.84-5.45,3.84-9.89v-20.1h-7.74v19.2Z"/><path class="lg2" d="M165.15,56.24c-1.98-.79-4.45-1.18-7.39-1.18-1.32,0-2.73,.1-4.22,.29-1.49,.19-2.97,.45-4.42,.77-1.45,.32-2.79,.69-4.03,1.12-1.24,.43-2.3,.88-3.2,1.34v29.57h8.13v-25.09c.81-.34,1.76-.62,2.85-.83,1.09-.21,2.17-.32,3.23-.32,1.41,0,2.56,.16,3.46,.48,.9,.32,1.6,.77,2.11,1.34s.87,1.24,1.09,1.98c.21,.75,.32,1.53,.32,2.34v20.1h8.13v-21.5c0-2.73-.51-4.95-1.54-6.66-1.02-1.71-2.53-2.95-4.51-3.74Z"/><path class="lg2" d="M201.96,56.01c-1.94-.64-4.15-.96-6.62-.96s-4.79,.27-6.95,.8c-2.15,.53-4.03,1.45-5.63,2.75-1.6,1.3-2.85,3.12-3.74,5.44-.9,2.33-1.34,5.3-1.34,8.93s.56,6.37,1.7,8.74c1.13,2.37,2.76,4.16,4.9,5.38,2.13,1.21,4.71,1.89,7.74,2.02,1.41,0,2.74-.18,4-.54,1.26-.36,2.41-.86,3.46-1.5,.28-.17,.54-.35,.8-.53v2c0,1.19-.21,2.27-.64,3.23-.43,.96-1.23,1.74-2.4,2.34-1.17,.6-2.89,.89-5.15,.89-1.41,0-2.82-.13-4.22-.38s-2.68-.57-3.81-.93c-1.13-.36-2.02-.67-2.66-.93v7.29c1.11,.47,2.6,.9,4.48,1.28,1.88,.38,4.1,.58,6.66,.58,2.69,0,5.02-.31,7.01-.93s3.63-1.5,4.93-2.66c1.3-1.15,2.26-2.53,2.88-4.13,.62-1.6,.93-3.4,.93-5.41v-25.22c0-1.88-.57-3.45-1.7-4.7-1.13-1.26-2.67-2.21-4.61-2.85Zm-4.77,26.34c-1.11,.28-2.26,.42-3.46,.42-2.52,0-4.46-.93-5.82-2.78-1.37-1.86-2.05-4.32-2.05-7.39,0-2.05,.25-3.9,.74-5.57,.49-1.66,1.37-2.96,2.62-3.9,1.26-.94,3.04-1.41,5.35-1.41,.98,0,1.91,.1,2.78,.29,.87,.19,1.58,.53,2.11,1.02,.53,.49,.8,1.25,.8,2.27v15.81c-.94,.56-1.96,.97-3.07,1.25Z"/><path class="lg2" d="M238.43,74.25c-.62-1.15-1.43-2.06-2.43-2.72-1-.66-2.07-1.17-3.2-1.54-1.13-.36-2.23-.69-3.3-.99-1.07-.3-2.06-.61-2.97-.93-.92-.32-1.65-.75-2.21-1.28-.55-.53-.83-1.25-.83-2.14,0-1.02,.46-1.82,1.38-2.4,.92-.58,2.21-.86,3.87-.86,1.83,0,3.45,.33,4.83,.99,1.39,.66,2.83,1.4,4.32,2.21v-6.66c-1.32-.72-2.73-1.34-4.22-1.86-1.49-.51-3.48-.79-5.95-.83-1.41-.04-2.85,.12-4.32,.48-1.47,.36-2.84,.96-4.1,1.79-1.26,.83-2.27,1.91-3.04,3.23s-1.15,2.94-1.15,4.86c0,1.62,.27,3,.8,4.13,.53,1.13,1.25,2.06,2.14,2.78,.89,.73,1.89,1.3,2.97,1.73,1.09,.43,2.17,.77,3.23,1.02,1.15,.34,2.24,.68,3.26,1.02,1.03,.34,1.86,.76,2.5,1.25,.64,.49,.96,1.16,.96,2.02,0,.98-.42,1.79-1.25,2.43-.83,.64-2.08,.96-3.74,.96-1.49,0-2.87-.17-4.13-.51-1.26-.34-2.43-.8-3.52-1.38-1.09-.58-2.12-1.18-3.1-1.82v7.36c1.49,.68,3.05,1.27,4.67,1.76s3.58,.74,5.89,.74,4.48-.34,6.53-1.03c2.05-.68,3.72-1.78,5.02-3.29,1.3-1.51,1.97-3.53,2.02-6.05,0-1.83-.31-3.33-.93-4.48Z"/></g><g><path class="lg2" d="M.68,121.58v-13.35h1.92l5.01,11.63,5.12-11.63h1.83v13.35h-1.2v-12.33h-.04l-5.1,12.33h-1.2l-5.1-12.28h-.04v12.28H.68Z"/><path class="lg2" d="M18.81,121.58v-13.35h7.93v1.11h-6.73v4.79h6.47v1.11h-6.47v5.23h7.01v1.11h-8.21Z"/><path class="lg2" d="M33.87,108.22c4.38,0,6.88,2.26,6.88,6.68s-2.5,6.68-6.88,6.68h-3.61v-13.35h3.61Zm.3,12.24c3.75,0,5.29-2.2,5.29-5.57,0-3.94-2.31-5.68-6.1-5.57h-1.89v11.13h2.7Z"/><path class="lg2" d="M44.42,121.58v-13.41h1.2v13.41h-1.2Z"/><path class="lg2" d="M58.18,111.35c-.22-1.63-1.63-2.29-3.14-2.29-3.42,0-4.46,3.11-4.46,5.84s1.04,5.84,4.46,5.84c1.48,0,2.96-.74,3.29-2.4h1.29c-.39,2.24-2.44,3.51-4.59,3.51-4.05,0-5.75-3.25-5.75-6.95s1.72-6.95,5.75-6.95c2.18,0,4.25,1,4.44,3.4h-1.29Z"/><path class="lg2" d="M61.44,121.58l5.29-13.35h1.41l5.33,13.35h-1.31l-1.42-3.61h-6.64l-1.41,3.61h-1.24Zm8.86-4.72l-2.88-7.53-2.94,7.53h5.83Z"/><path class="lg2" d="M76.28,121.58v-13.35h1.2v12.24h6.71v1.11h-7.92Z"/><path class="lg2" d="M92.96,121.58v-13.35h1.2v12.24h6.71v1.11h-7.92Z"/><path class="lg2" d="M103.93,121.58v-13.41h1.2v13.41h-1.2Z"/><path class="lg2" d="M119.28,114.77v6.25c-1.61,.63-3.07,.83-4.79,.83-3.64,0-5.7-2.85-5.7-6.95,0-3.44,1.83-6.95,5.7-6.95,2.22,0,4.49,1.2,4.7,3.57h-1.37c-.24-1.7-1.74-2.46-3.33-2.46-3.2,0-4.4,3.07-4.4,5.84,0,3.4,1.42,5.84,5.03,5.84,1,0,2.02-.28,2.96-.55v-4.31h-3.35v-1.11h4.55Z"/><path class="lg2" d="M123.35,121.58v-13.35h1.2v5.86h7.29v-5.86h1.2v13.35h-1.2v-6.38h-7.29v6.38h-1.2Z"/><path class="lg2" d="M140.22,109.33h-4.31v-1.11h9.76v1.11h-4.24l-.02,12.24h-1.18l-.02-12.24Z"/><path class="lg2" d="M148.6,121.58v-13.41h1.2v13.41h-1.2Z"/><path class="lg2" d="M153.99,108.22h1.37l7.36,11.74h.04v-11.74h1.2v13.35h-1.52l-7.21-11.54h-.04v11.54h-1.2v-13.35Z"/><path class="lg2" d="M177.97,114.77v6.25c-1.61,.63-3.07,.83-4.79,.83-3.64,0-5.7-2.85-5.7-6.95,0-3.44,1.83-6.95,5.7-6.95,2.22,0,4.49,1.2,4.7,3.57h-1.37c-.24-1.7-1.74-2.46-3.33-2.46-3.2,0-4.4,3.07-4.4,5.84,0,3.4,1.42,5.84,5.03,5.84,1,0,2.02-.28,2.96-.55v-4.31h-3.35v-1.11h4.55Z"/></g><g><rect class="lg3" x="263" width="88.68" height="88.14"/><path class="lg1" d="M263,12.38h25.46c10.64,0,18.53,2.65,23.65,7.93,5.13,5.29,7.7,13.22,7.7,23.8s-2.56,18.42-7.7,23.7c-5.13,5.29-13.02,7.93-23.65,7.93h-25.46V12.38Zm23.66,51.49c5.76,0,10.1-1.62,13.01-4.84,2.91-3.23,4.37-8.2,4.37-14.92s-1.46-11.86-4.37-15.06c-2.91-3.2-7.25-4.8-13.01-4.8h-8.27V63.87h8.27Z"/></g></svg>
+    <span>Academy</span></button>
+  <span class="spacer"></span>
+  <div class="seg" role="group" aria-label="Text size"><button id="fsm">A&minus;</button><button id="fsp">A+</button></div>
+  <button id="dn" class="tb" aria-pressed="false">Day</button>
+  <div class="seg" role="group" aria-label="Language">
+    <button id="l-en" aria-pressed="true">EN</button><button id="l-th" aria-pressed="false">ไทย</button></div>
+</div></header>
+<main class="wrap" id="app"></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const P=(e,t)=>({e,t});
+const S=s=>typeof s==="string"?{e:s,t:s}:s;
+const Q=(e,t,opts,ans,xe,xt)=>({q:P(e,t),o:opts.map(S),a:ans,x:P(xe,xt)});
+
+const UI={
+  heroT:P("Learn the Triango surgical light, step by step","เรียนรู้โคมไฟผ่าตัด Triango ทีละขั้นตอน"),
+  heroP:P("Short lessons and quizzes built from the Derungs manuals and derungs.swiss. Pick your role, work through the modules and collect your certificate.","บทเรียนสั้นและแบบทดสอบจากคู่มือ Derungs และ derungs.swiss เลือกบทบาทของคุณ เรียนทีละโมดูล แล้วรับใบประกาศนียบัตร"),
+  roles:{all:P("All modules","ทุกโมดูล"),tech:P("Service technician","ช่างบริการ"),sales:P("Sales","ฝ่ายขาย"),user:P("Clinic staff","บุคลากรคลินิก")},
+  passed:P("passed","ผ่านแล้ว"), of:P("of","จาก"), modules:P("modules","โมดูล"),
+  back:P("← All modules","← โมดูลทั้งหมด"), learn:P("Learn","เรียน"), quiz:P("Quiz","ทดสอบ"),
+  next:P("Next question","ข้อถัดไป"), finish:P("See result","ดูผลลัพธ์"), retry:P("Try again","ทำใหม่"), toLearn:P("Review lesson","ทบทวนบทเรียน"),
+  pass:P("Module passed. Pass mark is 70%.","ผ่านโมดูลนี้แล้ว เกณฑ์ผ่านคือ 70%"), fail:P("Not yet. You need 70% to pass.","ยังไม่ผ่าน ต้องได้ 70% ขึ้นไป"),
+  question:P("Question","ข้อที่"), best:P("best","ดีที่สุด"), min:P("min","นาที"),
+  certT:P("Certificate of completion","ใบประกาศนียบัตร"), certP:P("You passed every module for this role. Enter your name:","คุณผ่านทุกโมดูลของบทบาทนี้แล้ว กรอกชื่อของคุณ:"),
+  certN:P("Your name","ชื่อของคุณ"), certL:P("has completed Derungs Academy: Triango training for","สำเร็จการอบรม Derungs Academy: Triango สำหรับ"),
+  lightOff:P("Switch light off","ปิดไฟ"), lightOn:P("Switch light on","เปิดไฟ"),
+  ideal:P("Ideally suited","เหมาะที่สุด"), suited:P("Well suited","เหมาะ"),
+  dlT:P("Downloads","ดาวน์โหลด"), dlP:P("Official Derungs catalogues and flyers, English only (PDF, opens in a new tab). Source: derungs.swiss download page.","แค็ตตาล็อกและแผ่นพับอย่างเป็นทางการของ Derungs เฉพาะภาษาอังกฤษ (PDF เปิดในแท็บใหม่) ที่มา: หน้าดาวน์โหลด derungs.swiss"), dlAll:P("All catalogues and flyers on derungs.swiss","แค็ตตาล็อกและแผ่นพับทั้งหมดบน derungs.swiss"),
+  prodT:P("Products","ผลิตภัณฑ์"), prodP:P("Open a model to see photos, key specifications, selling points and related lessons.","เปิดดูแต่ละรุ่นเพื่อดูภาพ ข้อมูลจำเพาะหลัก จุดขาย และบทเรียนที่เกี่ยวข้อง"), specs:P("Key specifications","ข้อมูลจำเพาะหลัก"), why:P("Selling points","จุดขาย"), best:P("Best for","เหมาะสำหรับ"), lessons:P("Related lessons","บทเรียนที่เกี่ยวข้อง"), website:P("Product page on derungs.swiss","หน้าสินค้าบน derungs.swiss"), member:P("Derungs Licht AG, Gossau, Switzerland. A member of the Waldmann Group.","Derungs Licht AG เมืองกอสเซา สวิตเซอร์แลนด์ สมาชิกของ Waldmann Group"),
+  awT:P("Try the arm","ลองขยับแขน"), awP:P("Move the two joints and see where the lamp head ends up. Proportions follow the VISIANO 20-2 ceiling arm drawing (60 cm and 48 cm segments).","ขยับข้อต่อทั้งสองแล้วดูว่าหัวโคมไปอยู่ที่ใด สัดส่วนตามแบบแขนเพดาน VISIANO 20-2 (ท่อนยาว 60 ซม. และ 48 ซม.)"), aw1:P("Shoulder angle from vertical","มุมข้อไหล่จากแนวดิ่ง"), aw2:P("Elbow opening","มุมเปิดข้อศอก"), awN:P("Illustration only. Real limits and reach depend on the arm, load and mounting.","ภาพประกอบเท่านั้น ขีดจำกัดและระยะเอื้อมจริงขึ้นกับแขน โหลด และการติดตั้ง"), awH:P("Head forward","หัวโคมไปข้างหน้า"), awD:P("Head below hub","หัวโคมต่ำกว่าฮับ"),
+  day:P("Day","กลางวัน"), night:P("Night","กลางคืน"), fsS:P("Smaller text","ลดขนาดตัวอักษร"), fsL:P("Larger text","เพิ่มขนาดตัวอักษร"), modeL:P("Switch day or night mode","สลับโหมดกลางวัน/กลางคืน"),
+  featT:P("Featured: Triango 130 Duo, 2 × 130,000 lx","จุดเด่น: Triango 130 Duo, 2 × 130,000 lx"), featP:P("Diamond optic, shadow reduction and operating-room fit. Try the shadow demo.","ไดมอนด์ออปติก การลดเงา และความเหมาะกับห้องผ่าตัด ลองเดโมเงา"), shT:P("Shadow demo","เดโมการเกิดเงา"), shP:P("Move the obstruction (a head or hand) over the field. Compare one light point with a nine-point cluster. Schematic only.","เลื่อนสิ่งบัง (ศีรษะหรือมือ) ไปเหนือพื้นที่ทำงาน เปรียบเทียบจุดแสงเดียวกับกลุ่ม 9 จุด เป็นภาพแบบย่อเท่านั้น"), shN:P("Light points","จุดกำเนิดแสง"), shS:P("Obstruction size","ขนาดสิ่งบัง"), shX:P("Obstruction position","ตำแหน่งสิ่งบัง"), shO:P("Darkest point on the field","จุดที่มืดที่สุดบนพื้นที่ทำงาน"), shU:P("of full light","ของแสงเต็ม"),
+  elT:P("Distributor of Derungs medical lights","ผู้แทนจำหน่ายไฟทางการแพทย์ Derungs"), elB:P("Presented by Earthline","นำเสนอโดย เอิร์ธไลน์"), elC:P("Earthline: your Derungs distributor","เอิร์ธไลน์ ผู้แทนจำหน่าย Derungs ของคุณ"), elP:P("Ask Earthline for product advice, demonstrations and quotations for Triango, Visiano and Halux. Import registration documents are available on request.","สอบถามเอิร์ธไลน์เพื่อขอคำแนะนำสินค้า สาธิต และใบเสนอราคาสำหรับ Triango, Visiano และ Halux มีเอกสารการนำเข้าและขึ้นทะเบียนตามที่ร้องขอ"),
+  torT:P("Specification builder","เครื่องมือสร้างคุณลักษณะเฉพาะ"), torP:P("Pick the model and version code. The text updates at once; check every value against the data sheet before sending.","เลือกรุ่นและรหัสแบบ ข้อความจะอัปเดตทันที ตรวจทุกค่ากับดาต้าชีตก่อนส่ง"),
+  torM:P("Mounting","การติดตั้ง"), torL:P("Min. illuminance at 1.0 m (lx)","ความสว่างขั้นต่ำที่ 1.0 ม. (lx)"), torR:P("Min. Ra","Ra ขั้นต่ำ"), torC:P("Selectable colour temperature","เลือกอุณหภูมิสีได้"), torF:P("Focusable light field","ปรับโฟกัสลำแสงได้"), torD:P("Dimmable","หรี่แสงได้"), torG:P("Thai import notification 65-2-3-2-0004046","ใบรับจดแจ้งนำเข้า 65-2-3-2-0004046"),
+  torAny:P("Any","ไม่ระบุ"), torCe:P("Ceiling","เพดาน"), torWa:P("Wall","ผนัง"), torMo:P("Mobile stand","ขาตั้งเคลื่อนที่"), torBa:P("Battery","แบตเตอรี่"), torDu:P("Duo (two heads)","Duo (สองหัวโคม)"),
+  torMod:P("Model","รุ่น"), torOk:P("Meets all","ผ่านทั้งหมด"), torNo:P("Does not meet","ไม่ผ่าน"), torCh:P("Check","ตรวจสอบ"), torW:P("Draft TOR wording","ร่างข้อความ TOR"), torCp:P("Copy","คัดลอก"),
+  torV:P("Version code","รหัสแบบ"), torO1:P("Quality and standards clauses (ISO 13485, EN 60601)","ข้อกำหนดคุณภาพและมาตรฐาน (ISO 13485, EN 60601)"), torO2:P("Thai FDA notification and manufacturer authorisation","ใบรับจดแจ้งนำเข้า อย. และหนังสือแต่งตั้งตัวแทน"), torO3:P("Warranty, installation, training and service","การรับประกัน ติดตั้ง ฝึกอบรม และบริการ"), torTh:P("Thai text (for the price inquiry)","ข้อความภาษาไทย (สำหรับใบสอบราคา)"), torEn:P("English text","ข้อความภาษาอังกฤษ"),
+  torO4:P("Focusable light field (Fokus, Triango 100)","ลำแสงปรับโฟกัสได้ (Fokus, Triango 100)"), torO5:P("Endo mode (Triango 100)","โหมด Endo (Triango 100)"),
+  adr:P("Address","ที่อยู่"), tel:P("Tel","โทร"), fax:P("Fax","โทรสาร"),
+  watch:P("Watch","วิดีโอ"), vidT:P("Videos","วิดีโอ"), vidP:P("Product demonstrations, experience reports and behind-the-scenes films (English, opens YouTube).","วิดีโอสาธิตผลิตภัณฑ์ รายงานประสบการณ์ใช้งาน และเบื้องหลังการผลิต (ภาษาอังกฤษ เปิดใน YouTube)"),
+  col1:P("Parameter","รายการ"), src:P("Source: Derungs Triango 100 and Triango 80 operating manuals and derungs.swiss.","ที่มา: คู่มือการใช้งาน Derungs Triango 100 และ Triango 80 และ derungs.swiss")
+};
+
+const M=[
+{id:"tor",tor:true,roles:["sales"],min:10,
+ t:P("TOR: specifications for price inquiries","TOR: คุณลักษณะสำหรับยื่นสอบราคา"),
+ s:P("Build the technical specification for a price inquiry, by model and version code.","สร้างคุณลักษณะเฉพาะสำหรับยื่นสอบราคา ตามรุ่นและรหัสแบบ"),
+ pts:[
+  P("A TOR (ข้อกำหนดและขอบเขตของงาน) is used here to write the technical specification (คุณลักษณะเฉพาะ) that goes into a price inquiry (สอบราคา). Answer every clause with the product's real values and attach the matching documents.","TOR (ข้อกำหนดและขอบเขตของงาน) ในที่นี้ใช้จัดทำคุณลักษณะเฉพาะเพื่อยื่นสอบราคา ตอบทุกข้อด้วยค่าจริงของสินค้าและแนบเอกสารที่ตรงกัน"),
+  P("Version codes: C = ceiling version; W = wall version (side wall mounting); F = floor stand on rolling castors, with cable; C Duo = ceiling version with a dual head system (two heads); available for Triango 130-3 and Triango 100 (each head 100,000 lx on the Triango 100 Duo).","รหัสแบบ: C = แบบติดเพดาน; W = แบบติดผนังด้านข้าง; F = แบบตั้งพื้นล้อเลื่อน (มีสายไฟ); C Duo = แบบติดเพดานระบบสองหัวโคม มีสำหรับ Triango 130-3 และ Triango 100 (Triango 100 Duo หัวโคมละ 100,000 lx)"),
+  P("Model suffix: -1 = fixed colour temperature (4700 K for Triango 100 and 60); -3 = three selectable colour temperatures 3700 / 4300 / 4700 K. Triango 80 is 4500 K and has no suffix.","ท้ายรุ่น: -1 = อุณหภูมิสีคงที่ (4700 K สำหรับ Triango 100 และ 60); -3 = ปรับอุณหภูมิสีได้ 3 ระดับ 3700 / 4300 / 4700 K ส่วน Triango 80 เป็น 4500 K และไม่มีรหัสท้าย"),
+  P("Standards to quote: EN 60601-1 and EN 60601-2-41 for the product, and ISO 13485 for the manufacturer's quality system.","มาตรฐานที่อ้างอิง: EN 60601-1 และ EN 60601-2-41 สำหรับผลิตภัณฑ์ และ ISO 13485 สำหรับระบบคุณภาพของผู้ผลิต"),
+  P("Documents to prepare: Thai import notification or licence, manufacturer's letter of authorisation (LOA), ISO 13485 certificate, catalogue and data sheet, user manual, warranty terms and service commitment. Earthline's registration folder holds notification 65-2-3-2-0004046 (Triango 80 and 100, Halux N30 and N50), an LOA and ISO 13485 certificates; verify validity dates before submitting. For Triango 130 and 60 confirm the registration first.","เอกสารที่ต้องเตรียม: ใบรับจดแจ้งหรือใบอนุญาตนำเข้าในไทย หนังสือแต่งตั้งตัวแทนจำหน่าย (LOA) ใบรับรอง ISO 13485 แค็ตตาล็อกและดาต้าชีต คู่มือผู้ใช้ เงื่อนไขการรับประกัน และข้อผูกพันด้านบริการ โฟลเดอร์ทะเบียนของเอิร์ธไลน์มีใบรับจดแจ้ง 65-2-3-2-0004046 (Triango 80 และ 100, Halux N30 และ N50) LOA และใบรับรอง ISO 13485 ตรวจวันหมดอายุก่อนยื่น ส่วน Triango 130 และ 60 ให้ยืนยันการขึ้นทะเบียนก่อน"),
+  P("Watch for: figures that differ between sources (for example Triango 100: depth of illumination 1.2 m in the 2019 catalogue, 80.4 cm in the manual, 74 cm on the website; fixed colour temperature 4300 K in the catalogue, 4700 K on the website and in the inquiry; the Triango 60 light field follows derungs.swiss: 18 / 23 / 25 cm). Quote the value from the document you attach and ask Derungs for a signed data sheet.","ข้อควรระวัง: ตัวเลขที่ต่างกันระหว่างแหล่งข้อมูล (เช่น Triango 100: ความลึกของแสง 1.2 ม. ในแค็ตตาล็อกปี 2019, 80.4 ซม. ในคู่มือ, 74 ซม. บนเว็บ; อุณหภูมิสีคงที่ 4300 K ในแค็ตตาล็อก แต่ 4700 K บนเว็บและในรายการสอบราคา; ลำแสง Triango 60 ใช้ตามเว็บไซต์ derungs.swiss: 18 / 23 / 25 ซม.) ให้อ้างค่าจากเอกสารที่แนบ และขอดาต้าชีตที่ลงนามจาก Derungs"),
+  P("Use the builder below: pick the model and version code, tick the optional clauses and copy the Thai or English text into the price inquiry.","ใช้เครื่องมือด้านล่าง: เลือกรุ่นและรหัสแบบ ติ๊กข้อกำหนดเพิ่มเติม แล้วคัดลอกข้อความภาษาไทยหรืออังกฤษไปใส่ในใบสอบราคา")],
+ th:["Illuminance @ 1.0 m","Colour temperature","Light field @ 1.0 m","Ra / CRI","Power"],c1:P("Model (codes)","รุ่น (รหัสแบบ)"),
+ table:[
+  [P("Triango 130-3 (F, C, W, C Duo)","Triango 130-3 (F, C, W, C Duo)"),"130,000 lx","3700 / 4300 / 4700 K","16 / 20 / 25 cm","> 96","not given"],
+  [P("Triango 100-1 (F, C, W, C Duo)","Triango 100-1 (F, C, W, C Duo)"),"100,000 lx","4700 K","Ø 18 cm","> 95","40 W (C Duo: 2 × 40 W)"],
+  [P("Triango 100-3 (F, C, W, C Duo)","Triango 100-3 (F, C, W, C Duo)"),"100,000 lx","3700 / 4300 / 4700 K","Ø 18 cm","> 95","40 W (C Duo: 2 × 40 W)"],
+  [P("Triango 80 (C, W, F)","Triango 80 (C, W, F)"),"80,000 lx","4500 K","Ø 18 cm","> 95","32 W"],
+  [P("Triango 60-1 (F, C, W)","Triango 60-1 (F, C, W)"),"60,000 lx","4700 K","18 / 23 / 25 cm","> 94","not given"],
+  [P("Triango 60-3 (F, C, W)","Triango 60-3 (F, C, W)"),"60,000 lx","3700 / 4300 / 4700 K","18 / 23 / 25 cm","> 94","not given"],
+  [P("IRIS LED (C, W, F, C Duo)","IRIS LED (C, W, F, C Duo)"),"50,000 lx","about 4,300 K","Ø 17 cm","95","not given"]],
+ src:"Earthline price-inquiry specifications, Derungs manuals and derungs.swiss. Check the data sheet before bidding.",
+ qz:[
+  Q("What does version code C mean?","รหัสแบบ C หมายถึงอะไร?",[P("Ceiling version","แบบติดเพดาน"),P("Rolling floor stand","แบบตั้งพื้นล้อเลื่อน"),P("Wall version","แบบติดผนัง")],0,"C = ceiling, W = wall (side), F = rolling floor stand.","C = เพดาน, W = ผนังด้านข้าง, F = ตั้งพื้นล้อเลื่อน"),
+  Q("What does version code F mean?","รหัสแบบ F หมายถึงอะไร?",[P("Rolling floor stand with cable","แบบตั้งพื้นล้อเลื่อน มีสายไฟ"),P("Ceiling version","แบบติดเพดาน"),P("Dual head system","ระบบสองหัวโคม")],0,"Rolling stand version, powered by a mains cable.","แบบขาตั้งล้อเลื่อน ใช้ไฟผ่านสายไฟ"),
+  Q("What does the suffix -3 mean on Triango 100 and 60?","ท้ายรุ่น -3 ของ Triango 100 และ 60 หมายถึงอะไร?",[P("Three selectable colour temperatures","ปรับอุณหภูมิสีได้ 3 ระดับ"),P("Three heads","สามหัวโคม"),P("Three dimming levels","หรี่ได้ 3 ระดับ")],0,"-1 is the fixed 4700 K version.","-1 คือรุ่นอุณหภูมิสีคงที่ 4700 K"),
+  Q("Which models have a dual head (C Duo) version?","รุ่นใดมีแบบสองหัวโคม (C Duo)?",["Triango 130-3 and Triango 100","Triango 80 and Triango 60","Only Triango 80"],0,"Triango 80 and 60 are single-head lights.","Triango 80 และ 60 เป็นแบบหัวโคมเดียว")]},
+
+{id:"spot",shadow:true,gallery:[
+   {s:"pimg/t130_duo.jpg",c:P("Triango 130 Duo in an operating room","Triango 130 Duo ในห้องผ่าตัด")},
+   {s:"img/7.jpg",c:P("Dual ceiling arm system: two independently positioned heads","ระบบแขนเพดานคู่: หัวโคมสองดวงปรับตำแหน่งอิสระ")},
+   {s:"img/3.jpg",c:P("The head: nine LED cells, each with its own diamond optic","หัวโคม: LED 9 ช่อง แต่ละช่องมีเลนส์ไดมอนด์ของตัวเอง")}],
+ roles:["sales","tech","user"],min:8,
+ t:P("Spotlight: Triango 130 Duo","จุดเด่น: Triango 130 Duo"),
+ s:P("130,000 lx per head, the diamond optic and why a light cluster reduces shadows.","130,000 lx ต่อหัวโคม เลนส์ไดมอนด์ และเหตุที่กลุ่ม LED ช่วยลดเงา"),
+ pts:[
+  P("Triango 130 Duo carries two Triango 130 heads on one ceiling arm system. Each head gives 130,000 lx at 1.0 m (2 × 130,000 lx in total), so two areas can be lit at the same time, each head positioned on its own.","Triango 130 Duo มีหัวโคม Triango 130 สองดวงบนระบบแขนเพดานเดียว แต่ละดวงให้ 130,000 lx ที่ 1.0 ม. (รวม 2 × 130,000 lx) จึงส่องสว่างได้สองจุดพร้อมกัน โดยปรับตำแหน่งแต่ละหัวโคมได้อิสระ"),
+  P("The light distributor is called the diamond optic (diamond cluster optics). Each LED sits in its own faceted optic, and the optics are grouped as a cluster in the triangular head. Derungs calls it a globally unique diamond optic for homogeneous, shadow-reduced light with good depth and detail.","ตัวกระจายแสงเรียกว่า Diamond optic (เลนส์ไดมอนด์คลัสเตอร์) LED แต่ละดวงอยู่ในเลนส์หลายเหลี่ยมของตัวเอง และเลนส์ทั้งหมดจัดเป็นกลุ่มอยู่ในหัวโคมสามเหลี่ยม Derungs เรียกว่า diamond optic ที่มีเฉพาะของตน ให้แสงสม่ำเสมอ ลดเงา มีความลึกและรายละเอียดดี"),
+  P("How shadows are reduced, step 1: light comes from many points spread across the triangular head (nine LED cells in the product photos), so it reaches the wound from many directions. When a head or hand blocks some of the beams, the others still arrive.","การลดเงา ขั้นที่ 1: แสงมาจากหลายจุดที่กระจายทั่วหัวโคมสามเหลี่ยม (LED 9 ช่องในภาพสินค้า) แสงจึงมาถึงแผลจากหลายทิศทาง เมื่อศีรษะหรือมือบังบางลำแสง ลำแสงอื่นยังมาถึง"),
+  P("Step 2: the diamond optics blend the many beams into one even light field, so the edge of a remaining shadow is soft, not a hard black line.","ขั้นที่ 2: เลนส์ไดมอนด์ผสานลำแสงจำนวนมากให้เป็นลำแสงเดียวที่สม่ำเสมอ ขอบของเงาที่เหลือจึงนุ่ม ไม่ใช่เส้นดำคม"),
+  P("Step 3: the Duo adds a second head. The two heads can be aimed at the same field from different sides, or at two fields. The light depth is 80 cm, so the field stays lit when the working depth changes.","ขั้นที่ 3: รุ่น Duo เพิ่มหัวโคมดวงที่สอง ตั้งให้ส่องจุดเดียวกันจากคนละด้านหรือส่องสองจุดก็ได้ ความลึกของแสง 80 ซม. ทำให้ยังสว่างเมื่อความลึกงานเปลี่ยน"),
+  P("Evidence in the Triango 100 manual (technical data): remaining illuminance with obstructions is 27.9% with one shade and 25.3% to 63.4% with two shades depending on orientation. I have no equivalent figures for the Triango 130; ask Derungs for the Triango 130 values.","หลักฐานในคู่มือ Triango 100 (ข้อมูลทางเทคนิค): ความสว่างที่เหลือเมื่อมีสิ่งบัง คือ 27.9% เมื่อบัง 1 ชั้น และ 25.3% ถึง 63.4% เมื่อบัง 2 ชั้น ขึ้นกับทิศทาง ผมไม่มีตัวเลขเทียบเท่าของ Triango 130 ควรขอจาก Derungs"),
+  P("Settings for each head: three colour temperatures (3700 / 4300 / 4700 K), a focusable light field (D10 16, 20 or 25 cm) and Ra 96. A small field protects the eyes during facial work, a large one avoids repositioning.","การตั้งค่าแต่ละหัวโคม: อุณหภูมิสี 3 ระดับ (3700 / 4300 / 4700 K) ลำแสงปรับโฟกัสได้ (D10 16, 20 หรือ 25 ซม.) และ Ra 96 ลำแสงเล็กช่วยไม่ให้แสบตาเมื่องานอยู่ที่ใบหน้า ลำแสงใหญ่ลดการเลื่อนโคม"),
+  P("Operating-room fit: Derungs lists operating theatres, clinics, treatment rooms and outpatient centres, with references in veterinary surgery and dermatology. The family is a treatment luminaire (minor surgical luminaire) under EN 60601-2-41, so for major surgery check the room requirements first.","ความเหมาะกับห้องผ่าตัด: Derungs ระบุห้องผ่าตัด คลินิก ห้องรักษา และศูนย์ผู้ป่วยนอก พร้อมตัวอย่างการใช้ในศัลยกรรมสัตว์และผิวหนัง ตระกูลนี้เป็นโคมไฟรักษา (โคมผ่าตัดเล็ก) ตาม EN 60601-2-41 สำหรับการผ่าตัดใหญ่ควรตรวจข้อกำหนดของห้องก่อน"),
+  P("The closed head has no visible screws, which helps wipe disinfection, and the TENO spring arm gives 360° rotation at the joints and a 152 cm reach.","หัวโคมปิดไม่มีสกรูให้เห็น ช่วยให้เช็ดฆ่าเชื้อได้ง่าย และแขนสปริง TENO หมุนได้ 360° ที่ข้อต่อ ระยะเอื้อม 152 ซม.")],
+ th:["Triango 130 Duo"],c1:P("Parameter","รายการ"),
+ table:[
+  [P("Illuminance","ความสว่าง"),"2 × 130,000 lx at 1.0 m"],
+  [P("Colour temperature","อุณหภูมิสี"),"3700 / 4300 / 4700 K"],
+  [P("Light field D10","ลำแสง D10"),"16 / 20 / 25 cm, focusable"],
+  [P("Depth of illumination","ความลึกของแสง"),"80 cm"],
+  [P("Colour rendering Ra","ดัชนีสี Ra"),"96"],
+  [P("Optic","เลนส์"),P("Diamond optic, LED cluster in a triangular head","ไดมอนด์ออปติก กลุ่ม LED ในหัวโคมสามเหลี่ยม")],
+  [P("Control","การควบคุม"),P("Touch panel on the cardanic system","แผงสัมผัสที่ระบบคาร์ดาน")],
+  [P("Arm","แขน"),"TENO, 360° at the joints, 152 cm reach"],
+  [P("Standards","มาตรฐาน"),"EN 60601-1, EN 60601-2-41"]],
+ src:"derungs.swiss (Triango 130 and Triango 100 pages), Derungs brochure Light for the Medical Workplace, Triango 100 manual (remaining illuminance). The shadow demo below is a simplified schematic, not a measurement.",
+ qz:[
+  Q("What is the light distributor of the Triango called?","ตัวกระจายแสงของ Triango เรียกว่าอะไร?",["Diamond optic (diamond cluster optics)","Fresnel reflector","Opal diffuser"],0,"Each LED has its own faceted optic; together they form the cluster.","LED แต่ละดวงมีเลนส์หลายเหลี่ยมของตัวเอง และรวมกันเป็นคลัสเตอร์"),
+  Q("Why does a cluster of light points reduce shadows?","เหตุใดกลุ่มจุดกำเนิดแสงจึงลดเงา?",[P("Light arrives from many directions, so an obstruction blocks only part of it","แสงมาจากหลายทิศทาง สิ่งบังจึงบังได้เพียงบางส่วน"),P("One very strong LED overpowers the shadow","LED ดวงเดียวที่แรงมากกลบเงา"),P("The head is simply white","หัวโคมเป็นสีขาว")],0,"Try the demo: with one light point the field under the obstruction goes dark; spread points keep part of the light.","ลองเดโม: จุดแสงเดียวทำให้ใต้สิ่งบังมืด ส่วนจุดแสงที่กระจายยังเหลือแสงบางส่วน"),
+  Q("What is the illuminance of each head of the Triango 130 Duo?","แต่ละหัวโคมของ Triango 130 Duo ให้ความสว่างเท่าใด?",["130,000 lx at 1.0 m","65,000 lx at 1.0 m","80,000 lx at 0.5 m"],0,"2 × 130,000 lx in total for the two heads.","รวมสองหัวโคม 2 × 130,000 lx"),
+  Q("How is the Triango family classified under EN 60601-2-41?","ตระกูล Triango จัดอยู่ในประเภทใดตาม EN 60601-2-41?",[P("Treatment luminaire (minor surgical luminaire)","โคมไฟรักษา (โคมผ่าตัดเล็ก)"),P("Main light for major surgery","โคมหลักสำหรับผ่าตัดใหญ่")],0,"Check room requirements before using it for major surgery.","ตรวจข้อกำหนดของห้องก่อนใช้กับการผ่าตัดใหญ่")]},
+
+{id:"factory",big:"fac2/swiss.jpg",gallery:[
+   {f:"assembly",c:P("Assembly area: the team working on lamp components","พื้นที่ประกอบ: ทีมงานกำลังทำงานกับชิ้นส่วนโคมไฟ")},
+   {f:"bench",c:P("Assembly bench with lamp head parts","โต๊ะประกอบพร้อมชิ้นส่วนหัวโคม")},
+   {f:"station",c:P("Engineering workstation with measuring equipment","โต๊ะวิศวกรรมพร้อมอุปกรณ์วัด")},
+   {f:"fair",c:P("Derungs at the WHX 2025 trade fair","Derungs ในงานแสดงสินค้า WHX 2025")},
+   {f:"history",c:P("Early Derungs advertisement: Christian Derungs, Gossau (universal joint lamp)","โฆษณา Derungs ยุคแรก: Christian Derungs เมืองกอสเซา (โคมไฟข้อต่ออเนกประสงค์)")}],
+ roles:["sales","tech","user"],min:4,
+ t:P("Inside Derungs: the factory and people","ภายใน Derungs: โรงงานและทีมงาน"),
+ s:P("Photos from the Derungs workplace and what stands behind Swiss Made.","ภาพจากสถานที่ทำงานของ Derungs และสิ่งที่อยู่เบื้องหลัง Swiss Made"),
+ pts:[
+  P("The wide picture is from the Derungs brochure Made in Switzerland. The badges at the bottom show i-NOVO Award 2017, Red Dot Award 2018, the SWISS label, an SQS certified management system (ISO 13485) and the Approved Medical Device seal (EN 60601-1).","ภาพกว้างมาจากโบรชัวร์ Made in Switzerland ของ Derungs ตราด้านล่างคือรางวัล i-NOVO 2017, Red Dot 2018, ตรา SWISS, ระบบบริหารคุณภาพที่ SQS รับรอง (ISO 13485) และตราอุปกรณ์การแพทย์ที่ได้รับอนุมัติ (EN 60601-1)"),
+  P("Lights are assembled in Gossau, Switzerland. The brochure adds careful selection of suppliers and assembly in Switzerland and Germany, with findings from user testing fed back into new designs.","โคมไฟประกอบที่เมืองกอสเซา สวิตเซอร์แลนด์ โบรชัวร์ระบุเพิ่มว่าคัดเลือกซัพพลายเออร์อย่างพิถีพิถัน ประกอบในสวิตเซอร์แลนด์และเยอรมนี และนำผลการทดสอบกับผู้ใช้กลับไปพัฒนาแบบใหม่"),
+  P("The business began in 1939 with universal joint lamps from Christian Derungs in Gossau, and grew into a specialist for medical light.","ธุรกิจเริ่มในปี 1939 ด้วยโคมไฟข้อต่ออเนกประสงค์ของ Christian Derungs ที่เมืองกอสเซา และเติบโตเป็นผู้เชี่ยวชาญด้านแสงทางการแพทย์"),
+  P("Use these photos to show customers that a real team assembles, checks and supports each light. All photos are taken from derungs.swiss and the Derungs brochure.","ใช้ภาพเหล่านี้แสดงให้ลูกค้าเห็นว่ามีทีมงานจริงประกอบ ตรวจสอบ และสนับสนุนโคมไฟทุกดวง ภาพทั้งหมดมาจาก derungs.swiss และโบรชัวร์ของ Derungs")],
+ src:"derungs.swiss and the Derungs brochure Light for the Medical Workplace. Photos remain the property of Derungs Licht AG.",
+ qz:[
+  Q("Where are Derungs lights assembled?","โคมไฟ Derungs ประกอบที่ไหน?",["Gossau, Switzerland","Shanghai, China","Wheeling, USA"],0,"Assembly is in Switzerland (Gossau), with some assembly in Germany per the brochure.","ประกอบในสวิตเซอร์แลนด์ (กอสเซา) และบางส่วนในเยอรมนีตามโบรชัวร์"),
+  Q("Which quality standard appears on the SQS badge in the brochure?","มาตรฐานคุณภาพใดอยู่บนตรา SQS ในโบรชัวร์?",["ISO 13485","ISO 14001","ISO 27001"],0,"ISO 13485 is the medical-device quality management standard.","ISO 13485 คือมาตรฐานระบบบริหารคุณภาพเครื่องมือแพทย์"),
+  Q("When did the business begin?","ธุรกิจเริ่มต้นเมื่อใด?",["1939","1978","2023"],0,"1939 workshop; 1978 company founded; 2023 focus on medical technology.","ปี 1939 โรงงานเล็ก ปี 1978 ก่อตั้งบริษัท ปี 2023 มุ่งเทคโนโลยีการแพทย์")]},
+
+{id:"watch",roles:["sales","tech","user"],min:30,
+ t:P("Watch and learn","ดูวิดีโอเพื่อเรียนรู้"),
+ s:P("Eight English videos in a suggested order, with what to look for.","วิดีโอภาษาอังกฤษ 8 รายการ เรียงตามลำดับที่แนะนำ พร้อมสิ่งที่ควรสังเกต"),
+ pts:[
+  P("Suggested order: 1) the Triango 100 product demonstration, 2) the Triango 100 behind-the-scenes film, 3) the Triango 130 making-of, 4) the experience reports, 5) Visiano 20, 6) the interview.","ลำดับที่แนะนำ: 1) สาธิต Triango 100 2) เบื้องหลังการผลิต Triango 100 3) เบื้องหลัง Triango 130 4) รายงานประสบการณ์ผู้ใช้ 5) Visiano 20 6) บทสัมภาษณ์"),
+  P("While watching, note: the button functions and light settings, how the arm and head are positioned, how the handle is removed, and what clinicians say they value.","ขณะดู ให้จดสิ่งต่อไปนี้: หน้าที่ของปุ่มและการตั้งค่าแสง วิธีวางตำแหน่งแขนและหัวโคม วิธีถอดด้ามจับ และสิ่งที่แพทย์ให้ความสำคัญ"),
+  P("After each video, return to the matching lesson (Operation, Cleaning, Lamp head, Triango family) and check the facts against the manual.","หลังดูแต่ละวิดีโอ ให้กลับไปที่บทเรียนที่เกี่ยวข้อง (การใช้งาน การทำความสะอาด หัวโคม กลุ่ม Triango) และตรวจสอบข้อเท็จจริงกับคู่มือ"),
+  P("The videos are on YouTube and open in a new tab. They are in English. If a video differs from the current manual, follow the manual.","วิดีโออยู่บน YouTube เปิดในแท็บใหม่ เป็นภาษาอังกฤษ หากวิดีโอต่างจากคู่มือฉบับปัจจุบัน ให้ยึดคู่มือ")],
+ vall:true,
+ qz:[
+  Q("If a video and the current manual disagree, which do you follow?","หากวิดีโอและคู่มือฉบับปัจจุบันไม่ตรงกัน ควรยึดอย่างไหน?",[P("The manual","คู่มือ"),P("The video","วิดีโอ")],0,"The manual is the controlling document.","คู่มือเป็นเอกสารหลัก"),
+  Q("Which video is the best first step to learn how the Triango 100 is operated?","วิดีโอใดเหมาะเริ่มต้นเพื่อเรียนรู้การใช้ Triango 100?",["Full product demonstration","Interview with the founder","Trade fair report"],0,"Start with the demonstration, then the behind-the-scenes film.","เริ่มจากวิดีโอสาธิต แล้วต่อด้วยเบื้องหลังการผลิต")]},
+
+{id:"trust",gallery:[{f:"building",c:P("Derungs Licht AG, Hofmattstrasse 12, Gossau, Switzerland","Derungs Licht AG, Hofmattstrasse 12, กอสเซา, สวิตเซอร์แลนด์")}],roles:["sales","tech","user"],min:6,
+ t:P("Why trust Derungs","ทำไมต้องไว้วางใจ Derungs"),
+ s:P("History, Swiss manufacturing, certified quality and worldwide references.","ประวัติ การผลิตแบบสวิส คุณภาพที่ได้รับการรับรอง และลูกค้าทั่วโลก"),
+ pts:[
+  P("History: in 1939 Christian Derungs began making universal joint lamps in a small workshop in Gossau, Switzerland. His sons Walter and Roland grew it into an international family company. Derungs Licht AG was founded in 1978.","ประวัติ: ปี 1939 คริสเตียน เดอรุงส์ เริ่มผลิตโคมไฟข้อต่ออเนกประสงค์ในโรงงานเล็กๆ ที่เมืองกอสเซา สวิตเซอร์แลนด์ บุตรชาย วอลเตอร์และโรลันด์ ขยายกิจการเป็นบริษัทครอบครัวระดับนานาชาติ และก่อตั้ง Derungs Licht AG ในปี 1978"),
+  P("1999: Derungs joined the German family company Herbert Waldmann GmbH & Co. KG, gaining its worldwide distribution network and know-how. Waldmann subsidiaries and dealers provide consulting, sampling and service in many countries.","ปี 1999: Derungs เข้าร่วมกับบริษัทครอบครัวเยอรมัน Herbert Waldmann GmbH & Co. KG ได้เครือข่ายจัดจำหน่ายทั่วโลกและความเชี่ยวชาญ บริษัทลูกและตัวแทนของ Waldmann ให้คำปรึกษา ทดลองใช้ และบริการในหลายประเทศ"),
+  P("1 January 2023: Derungs became 100% focused on medical technology. Its room-lighting range moved to the Waldmann Group.","1 มกราคม 2023: Derungs มุ่งเน้นเทคโนโลยีการแพทย์ 100% ส่วนโคมไฟตกแต่งห้องย้ายไปอยู่กับกลุ่ม Waldmann"),
+  P("Quality system: the company holds an ISO 13485 certificate for medical device quality management (ISO 13485:2016 listed on derungs.swiss; earlier brochures cite EN ISO 13485:2012).","ระบบคุณภาพ: บริษัทมีใบรับรอง ISO 13485 สำหรับระบบบริหารคุณภาพเครื่องมือแพทย์ (ISO 13485:2016 ตามเว็บไซต์ derungs.swiss โบรชัวร์เก่ากล่าวถึง EN ISO 13485:2012)"),
+  P("Swiss made: lights are assembled in Gossau, and more than 60% of manufacturing cost arises in Switzerland (Swiss Made label). The brochure also states careful supplier selection and assembly in Switzerland and Germany.","ผลิตในสวิตเซอร์แลนด์: ประกอบที่เมืองกอสเซา และมากกว่า 60% ของต้นทุนการผลิตเกิดในสวิตเซอร์แลนด์ (ตรา Swiss Made) โบรชัวร์ระบุด้วยว่าคัดเลือกซัพพลายเออร์อย่างพิถีพิถัน และประกอบในสวิตเซอร์แลนด์และเยอรมนี"),
+  P("Product standards: EN 60601-1 (medical electrical safety) and EN 60601-2-41 (surgical and examination luminaires); EMC per IEC 60601-1-2; photobiological safety per IEC 62471 (risk group 2); EU MDR class I; US FDA class I (Triango 100).","มาตรฐานผลิตภัณฑ์: EN 60601-1 (ความปลอดภัยไฟฟ้าทางการแพทย์) และ EN 60601-2-41 (โคมไฟผ่าตัดและโคมไฟตรวจ) EMC ตาม IEC 60601-1-2 ความปลอดภัยทางแสงตาม IEC 62471 (กลุ่มความเสี่ยง 2) EU MDR คลาส I และ US FDA คลาส I (Triango 100)"),
+  P("Awards: Red Dot Design Award winner in 2012, 2014, 2018, 2020 and 2021, and the i-NOVO Award 2017.","รางวัล: Red Dot Design Award ปี 2012, 2014, 2018, 2020 และ 2021 และรางวัล i-NOVO ปี 2017"),
+  P("In use worldwide, for example at Cedars-Sinai Medical Center (Los Angeles), Great Ormond Street Hospital (London), Ichilov Hospital (Tel Aviv), St. Marien-Hospital (Cologne), Aga Khan University Hospital (Karachi), Changi General Hospital (Singapore), Royal Children's Hospital (Melbourne) and Danderyd Hospital (Stockholm).","ใช้งานทั่วโลก เช่น Cedars-Sinai Medical Center (ลอสแอนเจลิส), Great Ormond Street Hospital (ลอนดอน), Ichilov Hospital (เทลอาวีฟ), St. Marien-Hospital (โคโลญ), Aga Khan University Hospital (การาจี), Changi General Hospital (สิงคโปร์), Royal Children's Hospital (เมลเบิร์น) และ Danderyd Hospital (สตอกโฮล์ม)"),
+  P("Support: planning and installation support, training for facility managers and service technicians, an international service network for repairs and spare parts, and a one-year warranty extension when a product is registered.","การสนับสนุน: ช่วยวางแผนและติดตั้ง อบรมผู้จัดการอาคารและช่างบริการ มีเครือข่ายบริการนานาชาติสำหรับซ่อมและอะไหล่ และขยายประกันเพิ่ม 1 ปีเมื่อลงทะเบียนผลิตภัณฑ์"),
+  P("Development is informed by user testing, and the optics are developed in-house for an evenly lit work area.","การพัฒนานำผลการทดสอบกับผู้ใช้จริงมาใช้ และออกแบบเลนส์เองเพื่อให้พื้นที่ทำงานสว่างสม่ำเสมอ"),
+  P("Within the Waldmann Group, Derungs is the competence centre for care and health. It has developed and produced lighting for more than 75 years (2018 booklet), and consultation and sales run through the Waldmann sales organisations and partners.","ภายในกลุ่ม Waldmann บริษัท Derungs เป็นศูนย์ความเชี่ยวชาญด้านการดูแลสุขภาพ พัฒนาและผลิตโคมไฟมากกว่า 75 ปี (หนังสือปี 2018) และให้คำปรึกษาและขายผ่านหน่วยงานขายและพันธมิตรของ Waldmann")],
+ src:"derungs.swiss (history, quality management, service); Derungs brochure Light for the Medical Workplace; Triango 100 manual",
+ qz:[
+  Q("When was Derungs Licht AG founded?","Derungs Licht AG ก่อตั้งเมื่อปีใด?",["1939","1978","1999"],1,"The family workshop began in 1939. Derungs Licht AG was founded in 1978 and joined Waldmann in 1999.","โรงงานครอบครัวเริ่มปี 1939 Derungs Licht AG ก่อตั้งปี 1978 และเข้าร่วม Waldmann ปี 1999"),
+  Q("Which standard certifies the quality management system?","มาตรฐานใดรับรองระบบบริหารคุณภาพ?",["ISO 9001 only","ISO 13485","EN 55011"],1,"ISO 13485 is the quality management standard for medical devices.","ISO 13485 คือมาตรฐานระบบบริหารคุณภาพสำหรับเครื่องมือแพทย์"),
+  Q("Which standards cover electrical safety and luminaire requirements?","มาตรฐานใดครอบคลุมความปลอดภัยไฟฟ้าและข้อกำหนดของโคมไฟ?",["EN 60601-1 and EN 60601-2-41","EN 60529 only","EN 12464"],0,"EN 60601-1 is general medical electrical safety. EN 60601-2-41 is for surgical and examination luminaires.","EN 60601-1 คือความปลอดภัยไฟฟ้าทางการแพทย์ทั่วไป EN 60601-2-41 สำหรับโคมไฟผ่าตัดและโคมไฟตรวจ"),
+  Q("How does product registration help the customer?","การลงทะเบียนผลิตภัณฑ์ให้ประโยชน์แก่ลูกค้าอย่างไร?",[P("One-year warranty extension","ขยายประกัน 1 ปี"),P("A free spare lamp","ได้หลอดสำรองฟรี"),P("Lifetime service","บริการตลอดชีพ")],0,"Register the product to get one extra year of warranty.","ลงทะเบียนผลิตภัณฑ์เพื่อรับประกันเพิ่ม 1 ปี")]},
+
+{id:"basics",roles:["sales","user"],min:5,
+ t:P("Light basics: LED, CRI, colour temperature, lux","พื้นฐานแสง: LED, CRI, อุณหภูมิสี, ลักซ์"),
+ s:P("The four ideas every customer conversation needs.","สี่แนวคิดที่ใช้ได้ในทุกการคุยกับลูกค้า"),
+ pts:[
+  P("Halogen produces light by heating a filament in halogen gas: about 3000 K, high heat and power use, roughly 1,500 to 3,000 hours of life.","ฮาโลเจนให้แสงโดยเผาไส้หลอดในก๊าซฮาโลเจน ประมาณ 3000 K ความร้อนและกินไฟสูง อายุประมาณ 1,500 ถึง 3,000 ชั่วโมง"),
+  P("LED is solid state: low power, low heat, resistant to vibration, about 50,000 hours of life. The Triango 100 and 80 are rated 50,000 h (L70/B50).","LED เป็นสารกึ่งตัวนำ กินไฟน้อย ความร้อนต่ำ ทนการสั่นสะเทือน อายุประมาณ 50,000 ชั่วโมง Triango 100 และ 80 มีอายุ 50,000 ชม. (L70/B50)"),
+  P("Illuminance is measured in lux (lx): how much light lands on a surface. Medical lights quote it at a set distance, for example 100,000 lx at 1.0 m or 60,000 lx at 0.5 m.","ความสว่างวัดเป็นลักซ์ (lx) คือปริมาณแสงที่ตกบนพื้นผิว โคมไฟการแพทย์ระบุที่ระยะที่กำหนด เช่น 100,000 lx ที่ 1.0 ม. หรือ 60,000 lx ที่ 0.5 ม."),
+  P("Colour temperature (kelvin): low values give warm yellow-red light, high values give cool blue-white light. Reference points: candle about 1500 K, blue sky 9000 to 12000 K. Triango 100 offers 3700, 4300 and 4700 K.","อุณหภูมิสี (เคลวิน): ค่าต่ำให้แสงอุ่นเหลือง-แดง ค่าสูงให้แสงเย็นขาว-น้ำเงิน ตัวอย่าง: เทียนประมาณ 1500 K ท้องฟ้าแจ่มใส 9000 ถึง 12000 K Triango 100 มี 3700, 4300 และ 4700 K"),
+  P("Colour rendering index Ra runs from 0 to 100 and shows how natural colours look. Examples: clear mercury 17, warm-white fluorescent 55, daylight fluorescent 79, metal halide 93. Derungs lights reach Ra 95 or more.","ดัชนีความถูกต้องของสี Ra อยู่ระหว่าง 0 ถึง 100 บอกว่าสีดูเป็นธรรมชาติเพียงใด ตัวอย่าง: หลอดปรอทใส 17, ฟลูออเรสเซนต์วอร์มไวท์ 55, ฟลูออเรสเซนต์เดย์ไลต์ 79, เมทัลฮาไลด์ 93 โคมไฟ Derungs ได้ Ra 95 ขึ้นไป"),
+  P("Ra is the average of test colours R1 to R8. For medicine two more matter: R9 (saturated red, to tell tissue and blood tones apart) and R13 (flesh colour, to see veins and vessels).","Ra คือค่าเฉลี่ยของสีทดสอบ R1 ถึง R8 ในทางการแพทย์ยังมีอีกสองค่าสำคัญ: R9 (สีแดงอิ่มตัว ใช้แยกโทนเนื้อเยื่อและเลือด) และ R13 (สีเนื้อ ใช้ดูเส้นเลือด)"),
+  P("A homogeneous, glare-free light field reduces eye strain, headaches and burning eyes. Derungs optics are developed in-house for an evenly lit work area, and dimming lets users reduce glare.","แสงที่สม่ำเสมอและไม่แสบตาลดอาการล้าสายตา ปวดหัว และแสบตา เลนส์ของ Derungs พัฒนาเองเพื่อให้พื้นที่ทำงานสว่างสม่ำเสมอ และการหรี่แสงช่วยลดแสงจ้า"),
+  P("Fields of use for examination luminaires: general medicine, dermatology, gynaecology, neonatology, anaesthesia, operating-room preparation and intensive care. Treatment luminaires: emergency, trauma room, small and outpatient surgery, endoscopy.","สาขาการใช้งานของโคมไฟตรวจ: เวชปฏิบัติทั่วไป ผิวหนัง นรีเวช ทารกแรกเกิด วิสัญญี เตรียมห้องผ่าตัด และหออภิบาลผู้ป่วยหนัก โคมไฟรักษา: ห้องฉุกเฉิน ห้องอุบัติเหตุ ศัลยกรรมเล็ก ผู้ป่วยนอก และส่องกล้อง")],
+ src:"Derungs brochure Light for the Medical Workplace; Light Present (Thai sales presentation, 2012)",
+ qz:[
+  Q("Approximate service life of an LED light source?","อายุการใช้งานโดยประมาณของแหล่งกำเนิดแสง LED?",["1,500 hours","10,000 hours","50,000 hours"],2,"Halogen lasts roughly 1,500 to 3,000 hours.","ฮาโลเจนอยู่ได้ประมาณ 1,500 ถึง 3,000 ชั่วโมง"),
+  Q("What does a higher colour temperature in kelvin look like?","อุณหภูมิสีเคลวินสูงขึ้นให้แสงลักษณะใด?",[P("Cooler, bluer light","แสงเย็นขึ้นและออกน้ำเงิน"),P("Warmer, redder light","แสงอุ่นขึ้นและออกแดง")],0,"Low kelvin is warm, high kelvin is cool.","เคลวินต่ำคือแสงอุ่น เคลวินสูงคือแสงเย็น"),
+  Q("Which test colour helps to tell tissue and blood tones apart?","สีทดสอบใดช่วยแยกโทนเนื้อเยื่อและเลือด?",["R1","R9","R14"],1,"R9 is saturated red. R13 is flesh colour, useful for veins.","R9 คือสีแดงอิ่มตัว R13 คือสีเนื้อ มีประโยชน์ในการดูเส้นเลือด"),
+  Q("What is lux a measure of?","ลักซ์วัดอะไร?",[P("Illuminance on a surface","ความสว่างที่ตกบนพื้นผิว"),P("Power consumption","กำลังไฟที่ใช้"),P("Colour accuracy","ความถูกต้องของสี")],0,"Always quote the distance, such as 1.0 m.","ควรระบุระยะเสมอ เช่น 1.0 ม.")]},
+
+{id:"where",map:true,roles:["sales","tech","user"],min:6,
+ t:P("Which light where","ไฟรุ่นไหนใช้ที่ไหน"),
+ s:P("From treatment room to intensive care: the right Derungs light for each room.","จากห้องหัตถการถึงหออภิบาลผู้ป่วยหนัก: ไฟ Derungs ที่เหมาะกับแต่ละห้อง"),
+ pts:[
+  P("The picture shows a hospital floor with Derungs medical luminaires in every room. Choose by room, then by performance, equipment and fastening.","ภาพแสดงชั้นของโรงพยาบาลที่มีโคมไฟการแพทย์ Derungs ในทุกห้อง เลือกตามห้อง แล้วเลือกตามประสิทธิภาพ อุปกรณ์ และการยึดติดตั้ง"),
+  P("Treatment and emergency rooms need strong treatment luminaires (Triango). Examination rooms use examination luminaires (Visiano, Halux) or a magnifier (Opticlux).","ห้องรักษาและห้องฉุกเฉินต้องใช้โคมไฟรักษาที่แรง (Triango) ห้องตรวจใช้โคมไฟตรวจ (Visiano, Halux) หรือโคมแว่นขยาย (Opticlux)"),
+  P("Rating in the Derungs catalogue: filled = ideally suited, outline = well suited.","การให้คะแนนในแค็ตตาล็อก Derungs: แบบเต็ม = เหมาะที่สุด แบบวงกลม = เหมาะ"),
+  P("Rooms list the lights marketed in Thailand: Triango 130, 100, 80 and 60, IRIS LED (in stock), Visiano 20 and 10, Halux N50 and N30, and Opticlux. Ratings come from the Derungs workplace catalogue and the Halux brochure; the newer Triango models are placed with the Triango family.","ห้องต่างๆ แสดงเฉพาะไฟที่จำหน่ายในไทย: Triango 130, 100, 80 และ 60, IRIS LED (มีสต็อก), Visiano 20 และ 10, Halux N50 และ N30 และ Opticlux คะแนนมาจากแค็ตตาล็อกสถานที่ทำงานของ Derungs และโบรชัวร์ Halux ส่วน Triango รุ่นใหม่จัดอยู่ในตระกูล Triango")],
+ rooms:[
+  {i:"treatment",w:P("The Triango family (130, 100, 80, 60) covers small and outpatient surgery and endoscopy; IRIS LED, in stock, is the economical option. Triango 100 gives 100,000 lx with an optional focusable field and an Endo mode that lowers the intensity on monitors; Triango 130 reaches 130,000 lx.","ตระกูล Triango (130, 100, 80, 60) ครอบคลุมศัลยกรรมเล็ก ผู้ป่วยนอก และการส่องกล้อง ส่วน IRIS LED ที่มีสต็อกเป็นทางเลือกที่คุ้มค่า Triango 100 ให้ 100,000 lx มีตัวเลือกปรับโฟกัสและโหมด Endo ที่ลดความเข้มเมื่อดูจอ ส่วน Triango 130 สว่างถึง 130,000 lx"),t:P("Treatment","ห้องรักษา/หัตถการ"),u:P("Small surgery, outpatient surgery, endoscopy","ศัลยกรรมเล็ก ศัลยกรรมผู้ป่วยนอก ส่องกล้อง"),l:[["Triango 130",1],["Triango 100",1],["Triango 80",1],["Triango 60",1],["IRIS LED",0]]},
+  {i:"emergency",w:P("Trauma care needs maximum light and easy positioning: the Triango family and IRIS LED. The Halux N50 with spring arm is rated ideal for emergency use, and Visiano 20 is well suited when only an examination is needed.","การดูแลผู้บาดเจ็บต้องการแสงสูงสุดและปรับตำแหน่งง่าย: ตระกูล Triango และ IRIS LED Halux N50 แบบแขนสปริงได้คะแนนเหมาะที่สุดสำหรับฉุกเฉิน และ Visiano 20 เหมาะเมื่อต้องการแค่ตรวจ"),t:P("Emergency","ห้องฉุกเฉิน"),u:P("Trauma room","ห้องอุบัติเหตุ"),l:[["Triango 130",1],["Triango 100",1],["Triango 80",1],["Triango 60",1],["IRIS LED",1],["Halux N50",1],["Visiano 20",0]]},
+  {i:"examination",w:P("Examinations need accurate colour and a comfortable, dimmable light. Visiano, Halux N50 and Opticlux are rated ideal. Halux N30 versions with a joint suit gynaecology and urology; Triango 100 is well suited when treatment is also done.","การตรวจต้องการสีที่แม่นยำและแสงที่สบายตา หรี่ได้ Visiano, Halux N50 และ Opticlux ได้คะแนนเหมาะที่สุด Halux N30 รุ่นมีข้อต่อเหมาะกับนรีเวชและระบบปัสสาวะ ส่วน Triango 100 เหมาะเมื่อมีการรักษาในห้องด้วย"),t:P("Examination","ห้องตรวจ"),u:P("General medicine, dermatology, gynaecology / urology, neonatology, anaesthesia","เวชปฏิบัติทั่วไป ผิวหนัง นรีเวช / ระบบปัสสาวะ ทารกแรกเกิด วิสัญญี"),l:[["Visiano 20",1],["Visiano 10-1",1],["Halux N50",1],["Halux N30",1],["Opticlux",1],["Triango 100",0],["IRIS LED",0]]},
+  {i:"orprep",w:P("Anaesthesia preparation uses a compact light close to the patient. Visiano 20, Visiano 10-1 and Triango 100 are rated well suited.","การเตรียมวิสัญญีใช้โคมกะทัดรัดใกล้ผู้ป่วย Visiano 20, Visiano 10-1 และ Triango 100 ได้คะแนนเหมาะ"),t:P("Operating-room preparation","เตรียมห้องผ่าตัด"),u:P("Anaesthesia","วิสัญญี"),l:[["Triango 100",0],["Visiano 20",0],["Visiano 10-1",0]]},
+  {i:"icu",w:P("Sensitive wards such as neonatology and intensive care: Visiano 20-2 offers four repeatable dimming levels and can also give indirect ambient light. Halux N50 and N30 with a spring-balanced arm are rated ideal for intensive care.","หอผู้ป่วยละเอียดอ่อน เช่น ทารกแรกเกิดและผู้ป่วยหนัก: Visiano 20-2 หรี่ได้ 4 ระดับที่ทำซ้ำได้ ใช้เป็นแสงอ้อมได้ Halux N50 และ N30 แบบแขนสปริงได้คะแนนเหมาะที่สุดสำหรับผู้ป่วยหนัก"),t:P("Intensive care","หออภิบาลผู้ป่วยหนัก"),u:P("Sensitive wards such as neonatology and intensive care","หอผู้ป่วยที่ละเอียดอ่อน เช่น ทารกแรกเกิดและผู้ป่วยหนัก"),l:[["Visiano 20",1],["Halux N50",1],["Halux N30",1]]}],
+ src:"Derungs brochure Light for the Medical Workplace (application matrix, p. 12 to 14); Visiano 20-2 brochure",
+ qz:[
+  Q("Which lights are ideally suited for the trauma room?","ไฟรุ่นใดเหมาะที่สุดสำหรับห้องอุบัติเหตุ?",["Triango 130, 100, 80 and 60","Visiano 10-1 and Opticlux","Only Halux N30"],0,"Visiano 20 is rated well suited there.","Visiano 20 ได้คะแนนเหมาะ"),
+  Q("Which light is ideally suited for examination rooms?","ไฟรุ่นใดเหมาะที่สุดสำหรับห้องตรวจ?",["Visiano 20","Triango 100","Halux N30"],0,"Visiano 20 is ideal. Triango 100 and Halux N30 are rated well suited.","Visiano 20 เหมาะที่สุด ส่วน Triango 100 และ Halux N30 ได้คะแนนเหมาะ"),
+  Q("Which family is used for small surgery, outpatient surgery and endoscopy?","ตระกูลใดใช้กับศัลยกรรมเล็ก ผู้ป่วยนอก และส่องกล้อง?",["Triango (130, 100, 80, 60)","Visiano 20 and 10","Opticlux and Halux"],0,"The Triango family are treatment luminaires.","ตระกูล Triango เป็นโคมไฟรักษา"),
+  Q("Which Derungs light is named for sensitive wards like neonatology and intensive care?","ไฟ Derungs รุ่นใดถูกระบุสำหรับหอผู้ป่วยละเอียดอ่อน เช่น ทารกแรกเกิดและผู้ป่วยหนัก?",["Visiano 20-2","Triango 100","Opticlux"],0,"Visiano 20-2 is described as versatile and dependable in these wards.","Visiano 20-2 อธิบายว่าอเนกประสงค์และเชื่อถือได้ในหอผู้ป่วยเหล่านี้")]},
+
+{id:"oem",roles:["sales"],min:6,
+ t:P("OEM partners worldwide","พันธมิตร OEM ทั่วโลก"),
+ s:P("Which equipment brands could build Derungs lights into their systems, and how to approach them.","แบรนด์อุปกรณ์ใดบ้างที่อาจนำไฟ Derungs ไปติดตั้งในระบบของตน และวิธีเข้าหา"),
+ pts:[
+  P("OEM means a brand fits a Derungs light into its own product or sells it under its own name, for example on an anaesthesia workstation, a ceiling supply unit, a treatment cart or an examination chair.","OEM คือแบรนด์นำไฟ Derungs ไปติดตั้งในผลิตภัณฑ์ของตนหรือขายภายใต้ชื่อของตนเอง เช่น บนเวิร์กสเตชันวิสัญญี หน่วยจ่ายบริการติดเพดาน รถเข็นหัตถการ หรือเก้าอี้ตรวจ"),
+  P("The brands below are a prospect list for sales to approach. They are not stated Derungs customers. Check each company's current range and contacts before outreach.","แบรนด์ด้านล่างเป็นรายชื่อเป้าหมายให้ฝ่ายขายติดต่อ ไม่ได้ระบุว่าเป็นลูกค้าของ Derungs ตรวจสอบสินค้าและผู้ติดต่อล่าสุดของแต่ละบริษัทก่อนเข้าหา"),
+  P("Existing evidence of fitting to other equipment: Derungs and Waldmann brochure photos show their examination lights on a Schmitz gynaecology chair and on rail systems at the bed.","หลักฐานการติดตั้งกับอุปกรณ์อื่นที่มีอยู่: ภาพในโบรชัวร์ของ Derungs และ Waldmann แสดงไฟตรวจติดบนเก้าอี้นรีเวช Schmitz และบนรางข้างเตียง"),
+  P("Why Derungs suits OEM: medical-device compliance (EN 60601-1, EN 60601-2-41, ISO 13485 quality system), Swiss manufacturing, Ra 95 and higher colour rendering, and ready mounting interfaces.","เหตุผลที่ Derungs เหมาะกับ OEM: สอดคล้องมาตรฐานเครื่องมือแพทย์ (EN 60601-1, EN 60601-2-41, ระบบคุณภาพ ISO 13485) ผลิตในสวิตเซอร์แลนด์ ค่าสี Ra 95 ขึ้นไป และมีรูปแบบการยึดติดตั้งพร้อมใช้"),
+  P("Mounting interfaces in the catalogue: 16 mm pin, wall rail (25–35 × 8–10 mm), table clamp, wall bracket, roller stand, extension arm and suspended-ceiling adapter.","รูปแบบการยึดในแค็ตตาล็อก: พิน 16 มม. รางผนัง (25–35 × 8–10 มม.) ตัวหนีบโต๊ะ ขายึดผนัง ขาตั้งล้อเลื่อน แขนต่อ และอะแดปเตอร์ฝ้าเพดาน"),
+  P("Approach: send the data sheet, the standards list and the mounting drawings, ask which product line needs a light, then agree samples, colour, labelling, minimum volumes, warranty and service training.","วิธีเข้าหา: ส่งดาต้าชีต รายการมาตรฐาน และแบบการยึด ถามว่าสายผลิตภัณฑ์ใดต้องการไฟ จากนั้นตกลงตัวอย่าง สี ฉลาก ปริมาณขั้นต่ำ การรับประกัน และการอบรมบริการ")],
+ c1:P("Brand","แบรนด์"),th:["Home","Core business","OEM angle for Derungs"],
+ table:[
+  [P("Dräger","Dräger"),P("Germany","เยอรมนี"),P("Anaesthesia, ventilation, patient monitoring, ceiling supply units","วิสัญญี เครื่องช่วยหายใจ มอนิเตอร์ผู้ป่วย หน่วยจ่ายบริการติดเพดาน"),P("Examination or treatment light on ICU and anaesthesia supply units","ไฟตรวจหรือไฟรักษาบนหน่วยจ่ายบริการ ICU และวิสัญญี")],
+  [P("GE HealthCare","GE HealthCare"),P("USA","สหรัฐฯ"),P("Imaging, patient monitoring, anaesthesia, maternal and infant care","ภาพวินิจฉัย มอนิเตอร์ผู้ป่วย วิสัญญี ดูแลมารดาและทารก"),P("Light for infant care and monitoring workstations; exam light in imaging suites","ไฟสำหรับสถานีดูแลทารกและมอนิเตอร์ ไฟตรวจในห้องภาพวินิจฉัย")],
+  [P("Stryker","Stryker"),P("USA","สหรัฐฯ"),P("Operating-room equipment, beds and stretchers, surgical lights and booms","อุปกรณ์ห้องผ่าตัด เตียงและเปล โคมไฟผ่าตัดและแขนแขวน"),P("Minor-surgery and procedure light for ambulatory and emergency product lines","ไฟศัลยกรรมเล็กและหัตถการสำหรับสายผลิตภัณฑ์ผู้ป่วยนอกและฉุกเฉิน")],
+  [P("Brandon Medical","Brandon Medical"),P("UK","สหราชอาณาจักร"),P("Operating-theatre lights, pendants and theatre systems","โคมไฟห้องผ่าตัด แขนแขวน และระบบห้องผ่าตัด"),P("Complementary exam and minor-surgery lights beside its theatre range","ไฟตรวจและไฟศัลยกรรมเล็กเสริมกับสายผลิตภัณฑ์ห้องผ่าตัด")],
+  [P("Getinge (Maquet)","Getinge (Maquet)"),P("Sweden","สวีเดน"),P("Surgical workplaces, OR tables and lights, intensive care","ห้องผ่าตัดครบวงจร โต๊ะผ่าตัดและโคมไฟ ผู้ป่วยหนัก"),P("Treatment light for procedure rooms and ICU bed spaces","ไฟรักษาสำหรับห้องหัตถการและพื้นที่เตียง ICU")],
+  [P("Steris","Steris"),P("USA / Ireland","สหรัฐฯ / ไอร์แลนด์"),P("Infection prevention, surgical tables and lights","การป้องกันการติดเชื้อ โต๊ะและโคมไฟผ่าตัด"),P("Examination lights that clean easily, for procedure and sterile-processing areas","ไฟตรวจที่ทำความสะอาดง่าย สำหรับห้องหัตถการและงานปราศจากเชื้อ")],
+  [P("Mindray","Mindray"),P("China","จีน"),P("Patient monitoring, anaesthesia, ultrasound, surgical lights","มอนิเตอร์ผู้ป่วย วิสัญญี อัลตราซาวด์ โคมไฟผ่าตัด"),P("Ultrasound and anaesthesia carts with a mounted examination light","รถเข็นอัลตราซาวด์และวิสัญญีที่ติดไฟตรวจ")],
+  [P("Philips","Philips"),P("Netherlands","เนเธอร์แลนด์"),P("Imaging, patient monitoring, ultrasound","ภาพวินิจฉัย มอนิเตอร์ผู้ป่วย อัลตราซาวด์"),P("Light for ultrasound and monitoring workstations","ไฟสำหรับสถานีอัลตราซาวด์และมอนิเตอร์")],
+  [P("Schmitz","Schmitz"),P("Germany","เยอรมนี"),P("Gynaecology and examination chairs and tables","เก้าอี้และเตียงตรวจนรีเวชและตรวจโรค"),P("Already shown with a Derungs/Waldmann light in brochure photos","ปรากฏในภาพโบรชัวร์กับไฟ Derungs/Waldmann แล้ว")]],
+ src:"Company descriptions are general public knowledge and may change; Derungs and Waldmann brochures for mounting interfaces",
+ qz:[
+  Q("What does OEM mean here?","OEM ในที่นี้หมายถึงอะไร?",[P("A brand builds the light into its own product or sells it under its name","แบรนด์นำไฟไปติดตั้งในผลิตภัณฑ์ของตนหรือขายภายใต้ชื่อของตน"),P("A hospital repairs the light","โรงพยาบาลซ่อมไฟเอง"),P("A distributor stores spare parts","ตัวแทนจำหน่ายเก็บอะไหล่")],0,"OEM means original equipment manufacturer integration.","OEM คือการรวมเข้ากับผลิตภัณฑ์ของผู้ผลิตอุปกรณ์"),
+  Q("Which mounting interface is standard on the Visiano examination lights?","อินเทอร์เฟซการยึดแบบใดเป็นมาตรฐานของไฟตรวจ Visiano?",["16 mm pin","Bayonet only","No mounting"],0,"Pin-fastened lights fit roller stand, rail, extension arm and more.","ไฟแบบพินยึดกับขาตั้ง ราง แขนต่อ และอื่นๆ ได้"),
+  Q("Are the listed brands existing Derungs OEM customers?","แบรนด์ที่ระบุเป็นลูกค้า OEM ปัจจุบันของ Derungs หรือไม่?",[P("No, they are a prospect list","ไม่ใช่ เป็นรายชื่อเป้าหมาย"),P("Yes, all of them","ใช่ ทั้งหมด")],0,"Verify range and contacts before outreach.","ตรวจสอบสินค้าและผู้ติดต่อก่อนเข้าหา"),
+  Q("Which standards support an OEM compliance file?","มาตรฐานใดสนับสนุนเอกสารความสอดคล้องสำหรับ OEM?",["EN 60601-1 and EN 60601-2-41","EN 12464 only","ISO 9001 only"],0,"Plus the ISO 13485 quality system.","รวมถึงระบบคุณภาพ ISO 13485")]},
+
+{id:"range",img:["7"],roles:["tech","sales","user"],min:4,
+ t:P("Range and intended use","กลุ่มผลิตภัณฑ์และการใช้งาน"),
+ s:P("Three variants, one purpose: local treatment light.","สามรุ่น หนึ่งวัตถุประสงค์ คือโคมไฟสำหรับการรักษาเฉพาะจุด"),
+ pts:[
+  P("Triango 100 is a treatment luminaire (minor surgical luminaire) for use in operating rooms, near the patient.","Triango 100 เป็นโคมไฟสำหรับการรักษา (โคมไฟผ่าตัดเล็ก) ใช้ในห้องผ่าตัดใกล้ตัวผู้ป่วย"),
+  P("A light failure must pose no risk to the patient. It is built for continuous operation and is not meant to be combined with other medical devices.","หากไฟขัดข้องต้องไม่เป็นอันตรายต่อผู้ป่วย ออกแบบสำหรับการใช้งานต่อเนื่อง และไม่ใช้ร่วมกับอุปกรณ์การแพทย์อื่น"),
+  P("Variants: C (ceiling), W (wall) and F (floor stand on a rolling frame).","รุ่นที่มี: C (ติดเพดาน), W (ติดผนัง) และ F (ขาตั้งพื้นพร้อมฐานล้อ)"),
+  P("Every variant comes with a lamp head with sterilisable handle. Variant F also includes the rolling frame and the mains cable.","ทุกรุ่นมาพร้อมหัวโคมที่มีด้ามจับฆ่าเชื้อได้ รุ่น F มีฐานล้อและสายไฟมาด้วย"),
+  P("User profiles: health professional (operates), cleaning specialist, qualified electrician (service and repair), qualified specialist (assembly and dismantling).","ผู้ใช้งาน: บุคลากรทางการแพทย์ (ใช้งาน), ผู้เชี่ยวชาญด้านการทำความสะอาด, ช่างไฟฟ้าที่มีคุณสมบัติ (บริการและซ่อม), ผู้เชี่ยวชาญที่มีคุณสมบัติ (ติดตั้งและถอด)"),
+  P("Triango 80 is the smaller sibling with the same C/W/F variants. It is switched and dimmed with a rotary knob instead of buttons.","Triango 80 เป็นรุ่นเล็กที่มี C/W/F เหมือนกัน เปิดปิดและหรี่ไฟด้วยปุ่มหมุนแทนปุ่มกด")],
+ qz:[
+  Q("Which variant stands on a rolling frame?","รุ่นใดตั้งบนฐานล้อ?",["C","W","F"],2,"Variant F is the floor stand with rolling frame.","รุ่น F คือขาตั้งพื้นที่มีฐานล้อ"),
+  Q("Which description matches the intended use?","ข้อใดตรงกับวัตถุประสงค์การใช้งาน?",[P("Local treatment light where a light failure poses no risk to the patient","โคมไฟสำหรับการรักษาเฉพาะจุด ซึ่งหากไฟขัดข้องไม่เป็นอันตรายต่อผู้ป่วย"),P("Main light for major surgery","โคมไฟหลักสำหรับการผ่าตัดใหญ่"),P("General room lighting","ไฟส่องสว่างทั่วไปในห้อง")],0,"It is a treatment luminaire (minor surgical luminaire).","เป็นโคมไฟสำหรับการรักษา (โคมไฟผ่าตัดเล็ก)"),
+  Q("Who may carry out repairs on the luminaire?","ใครสามารถซ่อมโคมไฟได้?",[P("Any trained nurse","พยาบาลที่ผ่านการอบรม"),P("A qualified electrician","ช่างไฟฟ้าที่มีคุณสมบัติ"),P("The cleaning specialist","ผู้เชี่ยวชาญด้านการทำความสะอาด")],1,"All work on the luminaire, including repairs, is for qualified electricians only.","งานทั้งหมดบนโคมไฟรวมถึงการซ่อม ทำได้เฉพาะช่างไฟฟ้าที่มีคุณสมบัติ")]},
+
+{id:"safety",img:["6"],roles:["tech","sales","user"],min:5,
+ t:P("Safety rules","กฎความปลอดภัย"),
+ s:P("The rules that apply to every user, every day.","กฎที่ใช้กับผู้ใช้ทุกคนทุกวัน"),
+ pts:[
+  P("Use only original, approved parts. Never alter or tamper with the luminaire.","ใช้เฉพาะอะไหล่แท้ที่ได้รับอนุมัติ ห้ามดัดแปลงหรือแก้ไขโคมไฟ"),
+  P("Do not hang, lean or climb on the arm and never load the lamp head or arm system. The device may tip over and cause serious injury.","ห้ามห้อย พิง หรือปีนแขนโคม และห้ามเพิ่มน้ำหนักที่หัวโคมหรือระบบแขน อุปกรณ์อาจล้มและทำให้บาดเจ็บรุนแรง"),
+  P("Use only in dry, dust-free rooms. Operation in potentially explosive areas is prohibited.","ใช้เฉพาะในห้องแห้งและปราศจากฝุ่น ห้ามใช้ในพื้นที่ที่อาจเกิดการระเบิด"),
+  P("Connect only to a mains supply with protective earth (PE). Before connecting, check that mains data match the device data.","ต่อกับไฟฟ้าที่มีสายดิน (PE) เท่านั้น ก่อนต่อต้องตรวจว่าข้อมูลไฟฟ้าตรงกับข้อมูลของอุปกรณ์"),
+  P("Do not use a damaged luminaire. Defective cables or a defective handle are hazards. Keep cables away from heat and sharp edges.","ห้ามใช้โคมที่ชำรุด สายไฟหรือด้ามจับที่เสียหายเป็นอันตราย วางสายให้ห่างความร้อนและขอบคม"),
+  P("Never cover the luminaire in operation, keep ventilation openings free and do not leave it switched on unattended.","ห้ามคลุมโคมขณะใช้งาน เปิดช่องระบายอากาศไว้เสมอ และอย่าทิ้งโคมที่เปิดอยู่โดยไม่มีผู้ดูแล"),
+  P("When several luminaires are used together, the total irradiance in the light field must not exceed 1000 W/m².","เมื่อใช้โคมหลายดวงพร้อมกัน ความเข้มรังสีรวมในลำแสงต้องไม่เกิน 1000 W/m²"),
+  P("Warning levels: DANGER (death or serious injury), WARNING (injury), CAUTION (material damage).","ระดับคำเตือน: DANGER (อันตรายถึงชีวิตหรือบาดเจ็บสาหัส), WARNING (บาดเจ็บ), CAUTION (ทรัพย์สินเสียหาย)")],
+ qz:[
+  Q("What is the maximum total irradiance when using several luminaires together?","ความเข้มรังสีรวมสูงสุดเมื่อใช้โคมหลายดวงพร้อมกันคือเท่าใด?",["500 W/m²","1000 W/m²","2000 W/m²"],1,"The total must not exceed 1000 W/m².","ค่ารวมต้องไม่เกิน 1000 W/m²"),
+  Q("Which warning level means risk of death or serious injury?","ระดับคำเตือนใดหมายถึงอันตรายถึงชีวิตหรือบาดเจ็บสาหัส?",["DANGER","WARNING","CAUTION"],0,"DANGER is the highest level. WARNING is injury, CAUTION is material damage.","DANGER เป็นระดับสูงสุด WARNING คือบาดเจ็บ CAUTION คือทรัพย์สินเสียหาย"),
+  Q("To what kind of mains supply may the luminaire be connected?","ต่อโคมไฟกับไฟฟ้าแบบใดได้?",[P("Any socket","เต้ารับใดก็ได้"),P("Only one with a protective earth conductor (PE)","เฉพาะที่มีสายดิน (PE)"),P("Only an extension cable","เฉพาะสายพ่วง")],1,"Without PE the risk of electric shock is not controlled.","หากไม่มีสายดินจะควบคุมความเสี่ยงไฟฟ้าดูดไม่ได้"),
+  Q("May you hang on the arm to adjust the position?","ห้อยตัวบนแขนโคมเพื่อปรับตำแหน่งได้หรือไม่?",[P("Yes, briefly","ได้ ชั่วครู่"),P("No, the device may tip over","ไม่ได้ อุปกรณ์อาจล้ม")],1,"Hanging, leaning or climbing on the arm can tip the device.","การห้อย พิง หรือปีนแขนโคมอาจทำให้อุปกรณ์ล้ม")]},
+
+{id:"family",img:["7","2","21","11","14","13"],roles:["sales","tech","user"],min:6,
+ t:P("The Triango family","กลุ่มผลิตภัณฑ์ Triango"),
+ s:P("130, 100, 80 and 60: what sets each light apart.","130, 100, 80 และ 60: แต่ละรุ่นต่างกันอย่างไร"),
+ pts:[
+  P("Four surgical lights from Derungs Licht AG, Gossau (Switzerland), part of the Waldmann Group: Triango 130, 100, 80 and 60. The number is the illuminance in thousands of lux at 1.0 m.","โคมไฟผ่าตัด 4 รุ่นจาก Derungs Licht AG เมืองกอสเซา (สวิตเซอร์แลนด์) ในเครือ Waldmann Group ได้แก่ Triango 130, 100, 80 และ 60 ตัวเลขคือความสว่างเป็นพันลักซ์ที่ระยะ 1.0 ม."),
+  P("Triango 130 is the brightest: 130,000 lx, colour temperature selectable at 3700 / 4300 / 4700 K, focusable light field (16 / 20 / 25 cm), Ra 96.","Triango 130 สว่างที่สุด: 130,000 lx เลือกอุณหภูมิสีได้ 3700 / 4300 / 4700 K ปรับโฟกัสลำแสงได้ (16 / 20 / 25 ซม.) Ra 96"),
+  P("Triango 100: 100,000 lx, fixed 4700 K or selectable 3700 / 4300 / 4700 K, light field fixed 18 cm or focusable 18 / 23 / 28 cm, Ra 96.","Triango 100: 100,000 lx 4700 K คงที่ หรือเลือกได้ 3700 / 4300 / 4700 K ลำแสงคงที่ 18 ซม. หรือปรับโฟกัสได้ 18 / 23 / 28 ซม. Ra 96"),
+  P("Triango 80: 80,000 lx, 4500 K, Ra 95, stepless dimming 30–100% with a rotary knob, removable sterilisable handle.","Triango 80: 80,000 lx 4500 K Ra 95 หรี่แสงแบบไร้ขั้น 30–100% ด้วยปุ่มหมุน ด้ามจับถอดและสเตอริไลซ์ได้"),
+  P("Triango 60 is the most compact: 60,000 lx, 4700 K fixed or selectable 3700 / 4300 / 4700 K, Ra 95. Used in GP practice, clinics, proctology, dermatology and veterinary medicine.","Triango 60 กะทัดรัดที่สุด: 60,000 lx 4700 K คงที่ หรือเลือกได้ 3700 / 4300 / 4700 K Ra 95 ใช้ในคลินิกทั่วไป โรงพยาบาล โรคทวารหนัก ผิวหนัง และสัตวแพทย์"),
+  P("All four use diamond optics for an even, low-shadow light field, a closed design without visible screws for easy disinfection, and a touch panel or switch on the light head.","ทั้งสี่รุ่นใช้เลนส์ไดมอนด์ให้ลำแสงสม่ำเสมอเงาน้อย ตัวเรือนปิดไม่มีสกรูให้เห็นเพื่อฆ่าเชื้อง่าย และมีแผงสัมผัสหรือสวิตช์ที่หัวโคม"),
+  P("Mounting: ceiling, wall or mobile stand. Triango 100 and 60 also come with a battery version. Duo versions (130, 100) carry two independently adjustable heads on one ceiling arm, each 130,000 or 100,000 lx.","การติดตั้ง: เพดาน ผนัง หรือขาตั้งเคลื่อนที่ Triango 100 และ 60 มีรุ่นแบตเตอรี่ด้วย รุ่น Duo (130, 100) มีหัวโคมสองดวงปรับอิสระบนแขนเพดานเดียว ดวงละ 130,000 หรือ 100,000 lx"),
+  P("The TENO spring arm is spring-balanced for smooth, stable positioning with 360° rotation at the joints, usable by left- and right-handed users.","แขนสปริง TENO มีสปริงถ่วงสมดุล ปรับตำแหน่งได้นุ่มนวลและนิ่ง หมุนได้ 360° ที่ข้อต่อ ใช้ได้ทั้งผู้ถนัดซ้ายและขวา"),
+  P("Derungs designs have won Red Dot awards (2012, 2014, 2018, 2020, 2021) and an i-NOVO award (2017). Processes are certified to EN ISO 13485.","ดีไซน์ของ Derungs ได้รับรางวัล Red Dot (2012, 2014, 2018, 2020, 2021) และรางวัล i-NOVO (2017) กระบวนการผลิตได้รับการรับรอง EN ISO 13485")],
+ th:["Triango 130","Triango 100","Triango 80","Triango 60"],
+ table:[
+  [P("Illuminance at 1.0 m","ความสว่างที่ 1.0 ม."),"130,000 lx","100,000 lx","80,000 lx","60,000 lx"],
+  [P("Colour temperature","อุณหภูมิสี"),"3700 / 4300 / 4700 K","4700 K or 3700 / 4300 / 4700 K","4500 K","4700 K or 3700 / 4300 / 4700 K"],
+  [P("Light field D10 at 1.0 m","ลำแสง D10 ที่ 1.0 ม."),"16 / 20 / 25 cm","18 cm or 18 / 23 / 28 cm","18 cm","18 cm or 18 / 23 / 25 cm"],
+  [P("Colour rendering Ra","ดัชนีสี Ra"),"96","96","95","95"],
+  [P("Control","การควบคุม"),"Touch panel","Touch panel","Rotary knob","Touch panel"],
+  [P("Mounting","การติดตั้ง"),"Ceiling, wall, mobile, Duo","Ceiling, wall, mobile, battery, Duo","Ceiling, wall, mobile","Ceiling, wall, mobile, battery"]],
+ src:"derungs.swiss",
+ qz:[
+  Q("Which Triango has the highest illuminance?","Triango รุ่นใดสว่างที่สุด?",["Triango 130","Triango 100","Triango 60"],0,"130,000 lx at 1.0 m. The number in the name is the illuminance in thousands of lux.","130,000 lx ที่ 1.0 ม. ตัวเลขในชื่อรุ่นคือความสว่างเป็นพันลักซ์"),
+  Q("Which Triango is the most compact?","Triango รุ่นใดกะทัดรัดที่สุด?",["Triango 130","Triango 80","Triango 60"],2,"Triango 60, with 60,000 lx.","Triango 60 ความสว่าง 60,000 lx"),
+  Q("What does a Duo version offer?","รุ่น Duo มีอะไร?",[P("Two independently adjustable heads on one ceiling arm","หัวโคมสองดวงปรับอิสระบนแขนเพดานเดียว"),P("Twice the battery life","แบตเตอรี่ใช้งานนานเป็นสองเท่า"),P("A second power cable","สายไฟเส้นที่สอง")],0,"Useful for lighting two treatment fields at once.","เหมาะสำหรับส่องสว่างสองจุดรักษาพร้อมกัน"),
+  Q("Which Triango is dimmed with a rotary knob?","Triango รุ่นใดหรี่ไฟด้วยปุ่มหมุน?",["Triango 80","Triango 100","Triango 130"],0,"Triango 80 dims steplessly from 30% to 100% with a rotary knob.","Triango 80 หรี่ไฟแบบไร้ขั้นตั้งแต่ 30% ถึง 100% ด้วยปุ่มหมุน")]},
+
+{id:"lineup",cards:[{i:"triango100duo",n:"Triango 100 Duo",cat:P("Surgery and treatment lights","ไฟผ่าตัดและไฟรักษา"),d:P("2 × 100,000 lx at 1.0 m. Two independently positionable heads on a dual ceiling arm system; TENO spring arms.","2 × 100,000 lx ที่ 1.0 ม. หัวโคมสองดวงปรับตำแหน่งอิสระบนระบบแขนเพดานคู่ แขนสปริง TENO"),u:"https://www.derungs.swiss/en/triango-100.html"},
+   {i:"triango100w",n:"Triango 100 W",cat:P("Surgery and treatment lights","ไฟผ่าตัดและไฟรักษา"),d:P("Wall-mounted Triango 100: 100,000 lx, 4700 K fixed or 3700 / 4300 / 4700 K, Ra 96, touch panel on the head.","Triango 100 ติดผนัง: 100,000 lx 4700 K คงที่ หรือ 3700 / 4300 / 4700 K Ra 96 แผงสัมผัสที่หัวโคม"),u:"https://www.derungs.swiss/en/triango-100.html"},
+   {i:"triango100f",n:"Triango 100 F",cat:P("Surgery and treatment lights","ไฟผ่าตัดและไฟรักษา"),d:P("Mobile Triango 100 on a roller stand; a battery version is also available.","Triango 100 แบบเคลื่อนที่บนขาตั้งล้อเลื่อน มีรุ่นแบตเตอรี่ด้วย"),u:"https://www.derungs.swiss/en/triango-100.html"},
+   {i:"visiano_20",n:"Visiano 20",cat:P("Examination lights","ไฟตรวจ"),d:P("60,000 lx at 0.5 m (Pro 80,000 lx), Ø 21 cm, 3500 / 4500 K, Ra 95, touch panel, VISO arm.","60,000 lx ที่ 0.5 ม. (Pro 80,000 lx) Ø 21 ซม. 3500 / 4500 K Ra 95 แผงสัมผัส แขน VISO"),u:"https://www.derungs.swiss/en/products/examination-lighting/visiano-20.html"},
+   {i:"visiano_10",n:"Visiano 10",cat:P("Examination lights","ไฟตรวจ"),d:P("50,000 lx at 0.5 m, Ø 18 cm, 4400 K, Ra 96, rocker switch on the arm, head turns 280°, pin mounting. For bedside and intensive care.","50,000 lx ที่ 0.5 ม. Ø 18 ซม. 4400 K Ra 96 สวิตช์โยกที่แขน หัวโคมหมุน 280° ติดตั้งแบบพิน สำหรับข้างเตียงและผู้ป่วยหนัก"),u:"https://www.derungs.swiss/en/products/examination-lighting/visiano-10.html"},
+   {i:"halux_n50",n:"Halux N50",cat:P("Examination lights","ไฟตรวจ"),d:P("50,000 lx at 0.5 m, Ø 18 cm, 4400 K (optional 3300 / 3800 / 4400 K), Ra 96, 5-stage dimming, flex or spring arm, rail clamp for examination chairs.","50,000 lx ที่ 0.5 ม. Ø 18 ซม. 4400 K (ทางเลือก 3300 / 3800 / 4400 K) Ra 96 หรี่ 5 ระดับ แขนยืดหยุ่นหรือแขนสปริง ตัวหนีบรางสำหรับเก้าอี้ตรวจ"),u:"https://www.derungs.swiss/en/products/examination-lighting/halux-n50.html"},
+   {i:"halux_n30",n:"Halux N30",cat:P("Examination lights","ไฟตรวจ"),d:P("The smallest Derungs examination light: 30,000 lx at 0.5 m, Ø 18 cm, 4400 K, Ra 93. Pin version with or without ankle joint, ambulance version, roller stand.","ไฟตรวจที่เล็กที่สุดของ Derungs: 30,000 lx ที่ 0.5 ม. Ø 18 ซม. 4400 K Ra 93 แบบพินมีหรือไม่มีข้อเท้า รุ่นรถพยาบาล ขาตั้งล้อเลื่อน"),u:"https://www.derungs.swiss/en/products/examination-lighting/halux-n30.html"},
+   {i:"opticlux",n:"Opticlux",cat:P("Magnifier lights","ไฟแว่นขยาย"),d:P("Magnifier light: 3.5 dioptres, Ø 160 mm lens, 6,000 lx at 0.15 m, 6500 K, Ra 95, optional 365 nm Wood light, reach up to 142 cm.","โคมแว่นขยาย: 3.5 ไดออปเตอร์ เลนส์ Ø 160 มม. 6,000 lx ที่ 0.15 ม. 6500 K Ra 95 เลือกแสง Wood 365 nm ได้ ระยะเอื้อมถึง 142 ซม."),u:"https://www.derungs.swiss/en/products/magnifier-luminaires/opticlux.html"},
+   {i:"opticlux_hand",n:"Opticlux Hand",cat:P("Magnifier lights","ไฟแว่นขยาย"),d:P("Portable magnifier: 8,000 lx at 0.15 m, Ø 160 mm lens, 6500 K, Ra 95, battery up to 3 h with USB-C charging, optional Wood light. Red Dot award.","โคมแว่นขยายแบบพกพา: 8,000 lx ที่ 0.15 ม. เลนส์ Ø 160 มม. 6500 K Ra 95 แบตเตอรี่ใช้ได้นาน 3 ชม. ชาร์จ USB-C เลือกแสง Wood ได้ รางวัล Red Dot"),u:"https://www.derungs.swiss/en/products/magnifier-luminaires/opticlux-hand.html"}],roles:["sales","user"],min:7,
+ t:P("Full product line","สายผลิตภัณฑ์ทั้งหมด"),
+ s:P("Triango 100 variants, examination and magnifier lights, with photos from derungs.swiss.","รุ่นย่อยของ Triango 100 ไฟตรวจ และไฟแว่นขยาย พร้อมภาพจาก derungs.swiss"),
+ pts:[
+  P("Beyond the Triango surgery lights, Derungs offers examination lights (Visiano, Halux) and magnifier lights (Opticlux).","นอกจากไฟผ่าตัด Triango แล้ว Derungs ยังมีไฟตรวจ (Visiano, Halux) และไฟแว่นขยาย (Opticlux)"),
+  P("Components shared across the range: TENO and VISO spring arms, a battery pack, and accessories such as roller stands, rail clamps and wall brackets.","ส่วนประกอบที่ใช้ร่วมกัน: แขนสปริง TENO และ VISO แบตเตอรี่ และอุปกรณ์เสริม เช่น ขาตั้งล้อเลื่อน ตัวหนีบราง และขายึดผนัง"),
+  P("Data below come from each product page on derungs.swiss; check the page for the current model before quoting.","ข้อมูลด้านล่างมาจากหน้าสินค้าแต่ละรุ่นบน derungs.swiss ตรวจสอบรุ่นล่าสุดบนหน้าเว็บก่อนเสนอราคา")],
+ src:"derungs.swiss product pages (fetched Oct 2026)",
+ qz:[
+  Q("Which is the smallest Derungs examination light?","ไฟตรวจที่เล็กที่สุดของ Derungs คือรุ่นใด?",["Halux N30","Visiano 20","Halux N50"],0,"Halux N30: 30,000 lx at 0.5 m.","Halux N30: 30,000 lx ที่ 0.5 ม."),
+  Q("Which magnifier light runs on a rechargeable battery for up to 3 hours?","ไฟแว่นขยายรุ่นใดใช้แบตเตอรี่ชาร์จได้นานถึง 3 ชั่วโมง?",["Opticlux Hand","Opticlux","Halux N30"],0,"Opticlux Hand charges by USB-C.","Opticlux Hand ชาร์จผ่าน USB-C"),
+  Q("Which Halux model offers three colour temperatures and 5-stage dimming?","Halux รุ่นใดมี 3 อุณหภูมิสีและหรี่ 5 ระดับ?",["Halux N50","Halux N30"],0,"Halux N50. Halux N30 is the smallest examination light.","Halux N50 ส่วน Halux N30 เป็นไฟตรวจที่เล็กที่สุด"),
+  Q("Which examination light is rated 60,000 lx at 0.5 m in its standard version?","ไฟตรวจรุ่นใดมาตรฐาน 60,000 lx ที่ 0.5 ม.?",["Visiano 20","Visiano 10","Halux N30"],0,"Visiano 20; the Pro version reaches 80,000 lx.","Visiano 20 รุ่น Pro ได้ 80,000 lx")]},
+
+{id:"arms",widget:true,gallery:[
+   {s:"arm/teno_c.jpg",c:P("TENO arm, ceiling version","แขน TENO รุ่นเพดาน")},
+   {s:"arm/teno_cduo.jpg",c:P("TENO, dual ceiling arm (Duo)","TENO ระบบแขนเพดานคู่ (Duo)")},
+   {s:"arm/teno_move.jpg",c:P("TENO joints: 360° rotation","ข้อต่อ TENO: หมุน 360°")},
+   {s:"arm/viso_c.jpg",c:P("VISO arm, ceiling version","แขน VISO รุ่นเพดาน")},
+   {s:"arm/viso_p.jpg",c:P("VISO, pin version for wall rail","VISO แบบพินสำหรับรางผนัง")},
+   {s:"arm/viso_f.jpg",c:P("VISO on a roller stand","VISO บนขาตั้งล้อเลื่อน")}],
+ roles:["sales","tech","user"],min:6,
+ t:P("Arm design: TENO and VISO","การออกแบบแขน: TENO และ VISO"),
+ s:P("Two Derungs spring-arm systems: where each is used and how its joints move.","ระบบแขนสปริงสองแบบของ Derungs: ใช้กับรุ่นใด และข้อต่อเคลื่อนที่อย่างไร"),
+ pts:[
+  P("TENO is the premium arm for the Triango surgical lights. It is built from high-quality steel rods and developed in Switzerland. It also carries flat screens, patient multimedia systems and examination lights.","TENO เป็นแขนระดับพรีเมียมสำหรับไฟผ่าตัด Triango สร้างจากแกนเหล็กคุณภาพสูง พัฒนาในสวิตเซอร์แลนด์ และรองรับจอแบน ระบบมัลติมีเดียผู้ป่วย และไฟตรวจได้ด้วย"),
+  P("TENO data: load up to 30 Nm (set to the application), reach 152 cm, joints rotate 360°, vertical movement +45° up and −65° down, about 17.5 kg net, EN 60601-1. Mounting: ceiling, wall or mobile.","ข้อมูล TENO: รับโหลดได้ถึง 30 Nm (ตั้งตามการใช้งาน) ระยะเอื้อม 152 ซม. ข้อต่อหมุน 360° เคลื่อนที่แนวดิ่ง +45° ขึ้นและ −65° ลง น้ำหนักสุทธิประมาณ 17.5 กก. EN 60601-1 ติดตั้ง: เพดาน ผนัง หรือเคลื่อนที่"),
+  P("VISO is the proven arm for the Visiano examination lights, with an integrated converter and durable aluminium rods.","VISO เป็นแขนที่พิสูจน์แล้วสำหรับไฟตรวจ Visiano มีตัวแปลงไฟในตัวและแกนอะลูมิเนียมทนทาน"),
+  P("VISO data: max load 10 Nm, about 1.4 kg net, EN 60601-1. Several spring-loaded friction joints (spring assembly and friction discs) let the user position the light effortlessly and securely.","ข้อมูล VISO: โหลดสูงสุด 10 Nm น้ำหนักสุทธิประมาณ 1.4 กก. EN 60601-1 ข้อต่อฟริกชันแบบสปริงหลายตัว (ชุดสปริงและแผ่นฟริกชัน) ช่วยให้ปรับตำแหน่งไฟได้ง่ายและมั่นคง"),
+  P("VISO mounting: ceiling version; pin version with wall rail accessories; pin version with a rolling stand. For the ceiling version the tube is up to 116 cm and can be cut to length.","การติดตั้ง VISO: รุ่นเพดาน; แบบพินกับรางผนัง; แบบพินกับขาตั้งล้อเลื่อน รุ่นเพดานมีท่อยาวไม่เกิน 116 ซม. ตัดให้สั้นได้"),
+  P("Why it matters: the arm decides how easily a light reaches the work area, how stable it stays, and how much weight it can carry. Derungs advises on the connection and the resulting load.","ทำไมสำคัญ: แขนเป็นตัวกำหนดว่าไฟเข้าถึงพื้นที่ทำงานได้ง่ายเพียงใด นิ่งแค่ไหน และรับน้ำหนักได้เท่าใด Derungs ให้คำแนะนำเรื่องการเชื่อมต่อและโหลดที่เกิดขึ้น")],
+ th:["TENO","VISO"],c1:P("Parameter","รายการ"),
+ table:[
+  [P("Used with","ใช้กับ"),"Triango 100 / 130 (also screens, examination lights)","Visiano 20 and 10 examination lights"],
+  [P("Rods","แกน"),P("High-quality steel","เหล็กคุณภาพสูง"),P("Durable aluminium","อะลูมิเนียมทนทาน")],
+  [P("Max load","โหลดสูงสุด"),"30 Nm","10 Nm"],
+  [P("Weight (net)","น้ำหนักสุทธิ"),"about 17.5 kg","about 1.4 kg"],
+  [P("Reach","ระยะเอื้อม"),"152 cm","not stated (VISIANO 20-2 drawing: 60 + 48 cm segments)"],
+  [P("Joints","ข้อต่อ"),P("360° rotation; +45° / −65° vertical; spring relief","หมุน 360°; แนวดิ่ง +45° / −65°; สปริงช่วยพยุง"),P("Spring-loaded friction joints with friction discs","ข้อต่อฟริกชันแบบสปริงพร้อมแผ่นฟริกชัน")],
+  [P("Mounting","การติดตั้ง"),P("Ceiling, wall, mobile","เพดาน ผนัง เคลื่อนที่"),P("Ceiling; pin with wall rail; pin with roller stand","เพดาน; พินกับรางผนัง; พินกับขาตั้งล้อเลื่อน")],
+  [P("Standard","มาตรฐาน"),"EN 60601-1","EN 60601-1"]],
+ src:"derungs.swiss (TENO and VISO pages); Visiano 20-2 brochure for the VISO dimension drawing",
+ qz:[
+  Q("What is the maximum load of the TENO arm?","โหลดสูงสุดของแขน TENO คือเท่าใด?",["10 Nm","30 Nm","100 Nm"],1,"TENO: up to 30 Nm, set to the application. VISO: max 10 Nm.","TENO: ถึง 30 Nm ตั้งตามการใช้งาน VISO: สูงสุด 10 Nm"),
+  Q("Which arm uses aluminium rods and an integrated converter?","แขนใดใช้แกนอะลูมิเนียมและตัวแปลงไฟในตัว?",["VISO","TENO"],0,"VISO is the arm of the Visiano examination lights.","VISO เป็นแขนของไฟตรวจ Visiano"),
+  Q("What vertical movement does the TENO joint offer?","ข้อต่อ TENO เคลื่อนที่แนวดิ่งได้เท่าใด?",["+45° up and −65° down","±10°","+90° up only"],0,"Plus 360° rotation at the joints and a 152 cm reach.","พร้อมหมุน 360° ที่ข้อต่อ และระยะเอื้อม 152 ซม."),
+  Q("Which arm carries the Triango surgical lights?","แขนใดรองรับไฟผ่าตัด Triango?",["TENO","VISO"],0,"TENO is the premium steel arm used with Triango 100 and 130.","TENO เป็นแขนเหล็กระดับพรีเมียมที่ใช้กับ Triango 100 และ 130")]},
+
+{id:"visiano",roles:["sales","user"],min:3,
+ t:P("Visiano 20 examination light","โคมไฟตรวจ Visiano 20"),
+ s:P("Derungs most powerful light for examinations.","โคมไฟตรวจที่ทรงพลังที่สุดของ Derungs"),
+ pts:[
+  P("Visiano 20 is an examination light for everyday medical use, with homogeneous, dimmable light and strong colour rendering (Ra 95).","Visiano 20 เป็นโคมไฟตรวจสำหรับงานการแพทย์ประจำวัน แสงสม่ำเสมอ หรี่ได้ สีสมจริง (Ra 95)"),
+  P("Standard: 60,000 lx at 0.5 m. Visiano 20 Pro: 80,000 lx at 0.5 m for demanding examinations.","รุ่นมาตรฐาน: 60,000 lx ที่ 0.5 ม. รุ่น Pro: 80,000 lx ที่ 0.5 ม. สำหรับการตรวจที่ต้องการแสงมาก"),
+  P("Two LED colour temperatures, 3500 K and 4500 K, for detail and contrast. Light field D10 21 cm at 0.5 m.","LED สองอุณหภูมิสี 3500 K และ 4500 K เพื่อเห็นรายละเอียดและความคมชัด ลำแสง D10 21 ซม. ที่ 0.5 ม."),
+  P("Diamond optics reduce eye fatigue in longer procedures. The closed light head keeps out dust and liquids.","เลนส์ไดมอนด์ลดความล้าของสายตาในงานที่ใช้เวลานาน หัวโคมปิดสนิทกันฝุ่นและของเหลว"),
+  P("The VISO spring arm holds its set position. Mounting: ceiling version or pin version (rail), also table or wall. Operation: touch panel on the light head.","แขนสปริง VISO คงตำแหน่งที่ตั้งไว้ ติดตั้งได้แบบเพดานหรือแบบพิน (ราง) รวมถึงโต๊ะหรือผนัง ควบคุมด้วยแผงสัมผัสที่หัวโคม"),
+  P("Catalogue VISIANO 20-2: concave light head with diamond optics, Ra above 95 and R13 above 93, 360° turn-over axis, four repeatable dimming levels (10 to 100% by rotary knob), also usable as indirect ambient light in sensitive wards.","แค็ตตาล็อก VISIANO 20-2: หัวโคมโค้งเว้าพร้อมเลนส์ไดมอนด์ Ra สูงกว่า 95 และ R13 สูงกว่า 93 แกนหมุน 360° หรี่แสงได้ 4 ระดับที่ทำซ้ำได้ (10 ถึง 100% ด้วยปุ่มหมุน) ใช้เป็นแสงอ้อมในห้องที่ไวต่อแสงได้"),
+  P("Hygiene: the Sanitized silver-ion antimicrobial treatment in the upper housing and control panel destroyed 99% of bacteria in tests. It does not replace regular cleaning. Protection class II, IP 20.","สุขอนามัย: การเคลือบสารต้านจุลชีพซิลเวอร์ไอออน Sanitized ที่ตัวเรือนด้านบนและแผงควบคุม ทำลายแบคทีเรียได้ 99% ในการทดสอบ แต่ไม่ได้ทดแทนการทำความสะอาดตามปกติ ป้องกันคลาส II, IP 20"),
+  P("Mounting options: ceiling, pin version (16 mm) on a roller stand, wall rail, table clamp or wall bracket. The roller stand is 1.0 m tall, 7.5 kg, with 5 braked casters.","ตัวเลือกการติดตั้ง: เพดาน แบบพิน (16 มม.) บนขาตั้งล้อเลื่อน รางผนัง ตัวหนีบโต๊ะ หรือขายึดผนัง ขาตั้งสูง 1.0 ม. หนัก 7.5 กก. ล้อ 5 ตัวพร้อมเบรก"),
+  P("Entry model VISIANO 10-1: about 50,000 lx at 0.5 m, light field 18 cm, 4400 K, CRI above 93, on/off switch on the arm, head turns 280°, IEC 60601-1.","รุ่นเริ่มต้น VISIANO 10-1: ประมาณ 50,000 lx ที่ 0.5 ม. ลำแสง 18 ซม. 4400 K CRI สูงกว่า 93 สวิตช์เปิด/ปิดที่แขน หัวโคมหมุน 280° IEC 60601-1"),
+  P("Examination lights from Derungs are used in general medicine, dermatology, gynaecology, neonatology, anaesthesia, operating-room preparation and intensive care.","โคมไฟตรวจของ Derungs ใช้ในเวชปฏิบัติทั่วไป ผิวหนัง นรีเวช ทารกแรกเกิด วิสัญญี การเตรียมห้องผ่าตัด และหออภิบาลผู้ป่วยหนัก")],
+ qz:[
+  Q("Illuminance of the Visiano 20 Pro at 0.5 m?","ความสว่างของ Visiano 20 Pro ที่ 0.5 ม.?",["60,000 lx","80,000 lx","130,000 lx"],1,"The standard model has 60,000 lx.","รุ่นมาตรฐานคือ 60,000 lx"),
+  Q("Which colour temperatures does Visiano 20 offer?","Visiano 20 มีอุณหภูมิสีใดบ้าง?",["3500 K and 4500 K","3700 K and 4700 K","Only 4500 K"],0,"Two LED colour temperatures for detail and contrast.","LED สองอุณหภูมิสีเพื่อรายละเอียดและความคมชัด"),
+  Q("What type of light is Visiano 20?","Visiano 20 เป็นโคมไฟประเภทใด?",[P("Examination light","โคมไฟตรวจ"),P("Major surgery light","โคมไฟผ่าตัดใหญ่"),P("Magnifier lamp","โคมไฟแว่นขยาย")],0,"Triango are surgical lights, Visiano is an examination light.","Triango เป็นโคมไฟผ่าตัด ส่วน Visiano เป็นโคมไฟตรวจ")]},
+
+{id:"ceiling",img:["4"],roles:["tech"],min:8,
+ t:P("Install the ceiling version (C)","ติดตั้งรุ่นเพดาน (C)"),
+ s:P("Load data, anchors, torques and the order of work.","ค่าโหลด พุกยึด แรงบิด และลำดับการทำงาน"),
+ pts:[
+  P("Load data Triango 100 C: bending moment MB 245 Nm, vertical weight FG 160 N.","ค่าโหลด Triango 100 C: โมเมนต์ดัด MB 245 Nm, น้ำหนักแนวดิ่ง FG 160 N"),
+  P("Assembly by qualified personnel only, and two people are needed.","ติดตั้งโดยผู้มีคุณสมบัติเท่านั้น และต้องใช้ 2 คน"),
+  P("Ceiling concrete class B25 (C20/25) or higher. A structural engineer must plan, check and confirm the ceiling beforehand.","เพดานคอนกรีตต้องเป็นคลาส B25 (C20/25) ขึ้นไป วิศวกรโครงสร้างต้องวางแผน ตรวจสอบ และยืนยันล่วงหน้า"),
+  P("Do not touch the reinforcement. If drilling hits a steel bar, consult a structural engineer. Fastening material is not supplied.","ห้ามสัมผัสเหล็กเสริม หากเจาะโดนเหล็กให้ปรึกษาวิศวกรโครงสร้าง วัสดุยึดไม่รวมในการส่งมอบ"),
+  P("Mark 6 drill points, watch the position of opening A for the power connection, drill, blow out the holes, check spacing, then hammer in the anchors and tighten with a torque wrench per the anchor maker.","ทำเครื่องหมายจุดเจาะ 6 จุด ดูตำแหน่งช่อง A สำหรับต่อไฟ เจาะ เป่าฝุ่นออก ตรวจระยะ ตอกพุก แล้วขันด้วยประแจวัดแรงบิดตามผู้ผลิตพุก"),
+  P("Isolate all poles with an external lockable switch. Do not switch on the supply before the lamp head is installed.","ตัดไฟทุกขั้วด้วยสวิตช์ภายนอกที่ล็อกได้ และห้ามเปิดไฟก่อนติดตั้งหัวโคม"),
+  P("Ceiling tube: tighten the M8 safety screw and nut to 20 Nm and the 4 grub screws to 5 Nm.","ท่อเพดาน: ขันสกรูนิรภัย M8 และน็อตที่ 20 Nm และสกรูเม็ดทั้ง 4 ตัวที่ 5 Nm"),
+  P("Shortening the tube: remove the cable first, saw, deburr, drill 9 mm. Pull the cable back through with the 3-pin plug first.","การตัดท่อให้สั้น: ถอดสายออกก่อน เลื่อย ลบคม เจาะ 9 มม. แล้วดึงสายกลับโดยให้ปลั๊ก 3 ขาเข้าก่อน"),
+  P("Ceiling arm: keep the transport safeguard on until the lamp head is mounted. Tighten the threaded stud to the stop, then back a quarter turn and check the rotation.","แขนเพดาน: ปล่อยตัวล็อกสำหรับขนส่งไว้จนกว่าจะติดหัวโคม ขันสกรูเม็ดจนสุด แล้วคลายกลับ ¼ รอบ และตรวจการหมุน")],
+ qz:[
+  Q("Minimum concrete class for the ceiling holder?","คลาสคอนกรีตขั้นต่ำสำหรับฐานยึดเพดาน?",["B15 (C12/15)","B25 (C20/25)","B35 (C30/37)"],1,"B25 (C20/25) or higher, confirmed by a structural engineer.","B25 (C20/25) ขึ้นไป และยืนยันโดยวิศวกรโครงสร้าง"),
+  Q("Torque for the M8 safety screw and nut on the ceiling tube?","แรงบิดสำหรับสกรูนิรภัย M8 และน็อตบนท่อเพดาน?",["5 Nm","10 Nm","20 Nm"],2,"M8 screw and nut: 20 Nm. The 4 grub screws: 5 Nm.","สกรู M8 และน็อต: 20 Nm สกรูเม็ด 4 ตัว: 5 Nm"),
+  Q("Load data of Triango 100 C?","ค่าโหลดของ Triango 100 C?",["MB 245 Nm / FG 160 N","MB 275 Nm / FG 155 N","MB 135 Nm / FG 140 N"],0,"275 Nm / 155 N is the 100 W. 135 Nm / 140 N is the Triango 80 C.","275 Nm / 155 N คือ 100 W ส่วน 135 Nm / 140 N คือ Triango 80 C"),
+  Q("When may the transport safeguard of the spring arm be removed?","ถอดตัวล็อกขนส่งของแขนสปริงได้เมื่อใด?",[P("Before anything else","ก่อนทำอย่างอื่น"),P("Only after the lamp head is mounted","หลังติดหัวโคมแล้วเท่านั้น"),P("After the first use","หลังใช้งานครั้งแรก")],1,"A released spring arm can spring open and injure.","แขนสปริงที่ปล่อยอาจดีดขึ้นและทำให้บาดเจ็บ")]},
+
+{id:"wallfloor",img:["8"],roles:["tech"],min:8,
+ t:P("Install the wall (W) and floor (F) versions","ติดตั้งรุ่นผนัง (W) และรุ่นพื้น (F)"),
+ s:P("Alignment, torques and the cable holder rule.","การจัดแนว แรงบิด และกฎเรื่องที่รัดสาย"),
+ pts:[
+  P("Load data Triango 100 W: MB 275 Nm, FG 155 N.","ค่าโหลด Triango 100 W: MB 275 Nm, FG 155 N"),
+  P("Align the wall holder along the axis shown in the manual. Misalignment compromises mechanical safety.","จัดแนวฐานผนังตามแกนที่แสดงในคู่มือ การจัดแนวผิดทำให้ความปลอดภัยเชิงกลเสียไป"),
+  P("On lightweight construction walls use a counterplate (not supplied).","ผนังเบาควรใช้แผ่นรองหลัง (ไม่รวมในชุด)"),
+  P("Wall bracket: M8 locking screw and nut 20 Nm, 4 grub screws 5 Nm, cover ring 0.5 Nm.","ขายึดผนัง: สกรูล็อก M8 และน็อต 20 Nm, สกรูเม็ด 4 ตัว 5 Nm, วงแหวนฝาครอบ 0.5 Nm"),
+  P("Wall arm: if the grub screw hits a dead stop, back it off a quarter turn and check the turning function.","แขนผนัง: หากสกรูเม็ดสุดทาง ให้คลายกลับ ¼ รอบ แล้วตรวจการหมุน"),
+  P("Variant F: fix the lower tube to the rolling frame with 2 Allen screws and serrated washers at 10 Nm. Point the cable holder rearward and join same-colour wires.","รุ่น F: ยึดท่อล่างเข้ากับฐานล้อด้วยสกรูหกเหลี่ยม 2 ตัวและแหวนจักรที่ 10 Nm หันที่รัดสายไปด้านหลัง และต่อสายสีเดียวกัน"),
+  P("Variant F: fix the cable holder on the upper tube at 2.4 Nm. Swing range of the spring arm is ± 30°.","รุ่น F: ยึดที่รัดสายบนท่อบนที่ 2.4 Nm ช่วงการหมุนของแขนสปริงคือ ± 30°"),
+  P("Never unscrew the upper cable holder. If both holders are removed, the connecting piece falls and can injure and damage the cable and device.","ห้ามคลายที่รัดสายด้านบน หากถอดที่รัดทั้งสองตัว ชิ้นต่อจะหล่นและอาจทำให้บาดเจ็บ รวมถึงทำสายและอุปกรณ์เสียหาย")],
+ qz:[
+  Q("Torque for the stand tube Allen screws on the rolling frame (F)?","แรงบิดของสกรูหกเหลี่ยมยึดท่อกับฐานล้อ (F)?",["2.4 Nm","10 Nm","20 Nm"],1,"10 Nm. The 2.4 Nm value is for the cable holder.","10 Nm ส่วน 2.4 Nm เป็นค่าของที่รัดสาย"),
+  Q("What happens if both cable holders are unscrewed?","จะเกิดอะไรขึ้นหากคลายที่รัดสายทั้งสองตัว?",[P("Nothing, they are cosmetic","ไม่มีอะไร เป็นแค่ส่วนตกแต่ง"),P("The connecting piece comes loose and falls","ชิ้นต่อหลุดและตกลงมา"),P("The arm locks","แขนล็อกแน่น")],1,"This can cause injury and damage to cable and device.","อาจทำให้บาดเจ็บและทำสายกับอุปกรณ์เสียหาย"),
+  Q("Torque for the wall cover ring?","แรงบิดของวงแหวนฝาครอบผนัง?",["0.5 Nm","5 Nm","20 Nm"],0,"Only 0.5 Nm. Do not overtighten.","เพียง 0.5 Nm อย่าขันแน่นเกิน"),
+  Q("What do you recommend for lightweight construction walls?","สำหรับผนังเบา แนะนำอะไร?",[P("A counterplate","แผ่นรองหลัง"),P("Longer screws only","สกรูที่ยาวขึ้นอย่างเดียว"),P("Do not mount at all","ห้ามติดตั้งเลย")],0,"A counterplate is recommended and is not supplied.","แนะนำให้ใช้แผ่นรองหลัง และไม่รวมอยู่ในชุด")]},
+
+{id:"head",img:["9"],roles:["tech"],min:6,
+ t:P("Lamp head and spring arm","หัวโคมและแขนสปริง"),
+ s:P("Where most injuries happen: stored spring force.","จุดที่เกิดการบาดเจ็บบ่อยที่สุด: แรงสปริงที่สะสมอยู่"),
+ pts:[
+  P("Before any work, disconnect the supply or pull the plug, and secure the device against being switched back on.","ก่อนทำงานทุกครั้ง ตัดไฟหรือถอดปลั๊ก และป้องกันไม่ให้เปิดไฟกลับมาโดยไม่ตั้งใจ"),
+  P("The spring arm is under high spring stress. If the boom is lowered without the lamp installed, it must be held firmly, or it springs upward.","แขนสปริงมีแรงสปริงสูง หากลดแขนลงโดยไม่มีโคมติดอยู่ ต้องจับไว้ให้มั่น มิฉะนั้นจะดีดขึ้น"),
+  P("Remove the luminaire body only with the boom in the upper position or held by a second person. Always work with two people.","ถอดตัวโคมเฉพาะเมื่อแขนอยู่ตำแหน่งบนสุด หรือมีคนที่สองจับไว้ และต้องทำงานสองคนเสมอ"),
+  P("Mounting: brass nose and cardan joint bracket on the left, then 2 countersunk M4 screws with toothed washers at 1.5 Nm. Check the turning function.","การติดตั้ง: จมูกทองเหลืองและตัวยึดข้อต่อคาร์ดานอยู่ทางซ้าย แล้วขันสกรูหัวเรียบ M4 สองตัวพร้อมแหวนจักรที่ 1.5 Nm ตรวจการหมุน"),
+  P("Check the locking device is installed correctly, set the friction screw as needed, then attach the handle.","ตรวจว่าชุดล็อกติดตั้งถูกต้อง ปรับสกรูความฝืดตามต้องการ แล้วใส่ด้ามจับ"),
+  P("Spring force is set at the factory. First tighten the joint cover a quarter turn. If that is not enough, remove the service cover (2 cross-tip screws), turn the adjuster in quarter turns until stable, refit the cover without overtightening.","แรงสปริงตั้งมาจากโรงงาน เริ่มจากขันฝาครอบข้อต่อ ¼ รอบ หากไม่พอ ให้ถอดฝาบริการ (สกรูหัวแฉก 2 ตัว) หมุนตัวปรับทีละ ¼ รอบจนนิ่ง แล้วปิดฝาโดยไม่ขันแน่นเกิน"),
+  P("Dismantle the terminal device only when the spring arm is in its uppermost position.","ถอดอุปกรณ์ปลายทางเฉพาะเมื่อแขนสปริงอยู่ตำแหน่งสูงสุด")],
+ qz:[
+  Q("How many people are needed to fit or remove the luminaire body?","ต้องใช้กี่คนในการติดตั้งหรือถอดตัวโคม?",["1","2","3"],1,"A second person prevents severe injury from the springing arm.","คนที่สองช่วยป้องกันการบาดเจ็บรุนแรงจากแขนที่ดีดขึ้น"),
+  Q("Torque for the two M4 countersunk screws on the lamp head?","แรงบิดของสกรู M4 หัวเรียบสองตัวที่หัวโคม?",["0.5 Nm","1.5 Nm","20 Nm"],1,"1.5 Nm, each with a toothed washer.","1.5 Nm โดยแต่ละตัวมีแหวนจักร"),
+  Q("First step if the head drifts and needs more stability?","ขั้นแรกหากหัวโคมเลื่อนและต้องการความนิ่งมากขึ้น?",[P("Open the service cover and wind the spring fully","เปิดฝาบริการและไขสปริงจนสุด"),P("Tighten the joint cover by a quarter turn","ขันฝาครอบข้อต่อ ¼ รอบ"),P("Replace the arm","เปลี่ยนแขน")],1,"Start with the joint cover. Use the service cover only if needed.","เริ่มจากฝาครอบข้อต่อ ใช้ฝาบริการเมื่อจำเป็นเท่านั้น"),
+  Q("In which arm position may the terminal device be dismantled?","ถอดอุปกรณ์ปลายทางได้ในตำแหน่งแขนใด?",[P("Uppermost position","ตำแหน่งสูงสุด"),P("Any position","ตำแหน่งใดก็ได้"),P("Lowest position","ตำแหน่งต่ำสุด")],0,"Otherwise the arm moves rapidly upward and can injure severely.","มิฉะนั้นแขนจะดีดขึ้นอย่างรวดเร็วและอาจทำให้บาดเจ็บสาหัส")]},
+
+{id:"operation",img:["1", "3"],roles:["user","sales","tech"],min:4,
+ t:P("Daily operation","การใช้งานประจำวัน"),
+ s:P("Buttons, function test and moving the floor stand.","ปุ่มควบคุม การทดสอบการทำงาน และการเคลื่อนย้ายรุ่นพื้น"),
+ pts:[
+  P("Before each use, do a function test: all LEDs in the light cone must come on.","ก่อนใช้ทุกครั้ง ให้ทดสอบการทำงาน: LED ทั้งหมดในลำแสงต้องติด"),
+  P("Button 1 switches on and off. Button 2 (+/−) dims. Button 3 changes light colour. Button 4 adjusts focus. Button 5 sets endoscope mode.","ปุ่ม 1 เปิด/ปิด ปุ่ม 2 (+/−) หรี่/เพิ่มแสง ปุ่ม 3 ปรับสีแสง ปุ่ม 4 ปรับโฟกัส ปุ่ม 5 โหมดส่องกล้อง"),
+  P("The light can emit hazardous optical radiation (IEC 62471, risk group 2). Never stare into the light cone.","แสงอาจปล่อยรังสีแสงที่เป็นอันตราย (IEC 62471 กลุ่มความเสี่ยง 2) ห้ามจ้องเข้าไปในลำแสง"),
+  P("Never plug in a damaged power cable. Mains voltage and frequency must match the type plate.","ห้ามเสียบสายไฟที่ชำรุด แรงดันและความถี่ไฟต้องตรงกับป้ายระบุรุ่น"),
+  P("Moving the floor stand (F): lower the unit fully, unlock the castors, do not run over the cable, hold it firmly and take care on slopes and thresholds.","การเคลื่อนย้ายรุ่นพื้น (F): ลดโคมลงต่ำสุด ปลดล็อกล้อ ห้ามทับสายไฟ จับให้มั่น และระวังทางลาดและธรณีประตู"),
+  P("After use, wind the cable on the cable holder, then lock the castors again.","หลังใช้ ให้ม้วนสายบนที่รัดสาย แล้วล็อกล้ออีกครั้ง"),
+  P("Triango 80: switch and dim with the rotary knob. The knob cannot be removed.","Triango 80: เปิดปิดและหรี่ไฟด้วยปุ่มหมุน ปุ่มนี้ถอดออกไม่ได้")],
+ qz:[
+  Q("What does button 4 do on the Triango 100?","ปุ่ม 4 บน Triango 100 ทำอะไร?",[P("Dims the light","หรี่แสง"),P("Adjusts the focus","ปรับโฟกัส"),P("Sets endoscope mode","ตั้งโหมดส่องกล้อง")],1,"Button 2 dims, button 3 changes colour, button 5 is endoscope mode.","ปุ่ม 2 หรี่แสง ปุ่ม 3 เปลี่ยนสี ปุ่ม 5 คือโหมดส่องกล้อง"),
+  Q("What must you do before each use?","ต้องทำอะไรก่อนใช้ทุกครั้ง?",[P("A function test: all LEDs must light","ทดสอบการทำงาน: LED ทั้งหมดต้องติด"),P("Sterilise the lamp head","ฆ่าเชื้อหัวโคม"),P("Replace the cable","เปลี่ยนสายไฟ")],0,"If not all LEDs light, do not use the luminaire.","หาก LED ไม่ติดครบ อย่าใช้โคมไฟ"),
+  Q("Before moving variant F you should…","ก่อนเคลื่อนย้ายรุ่น F ควร…",[P("lower the unit and unlock the castors","ลดโคมลงและปลดล็อกล้อ"),P("raise the arm to the top","ยกแขนขึ้นสุด"),P("leave the cable plugged in","เสียบสายไฟทิ้งไว้")],0,"Also avoid driving over the connection cable.","และหลีกเลี่ยงการทับสายไฟด้วย"),
+  Q("Which risk group applies to the emitted light?","แสงที่ปล่อยออกมาอยู่ในกลุ่มความเสี่ยงใด?",["RG 0","RG 2","RG 3"],1,"RG 2 (medium risk) per IEC 62471.","RG 2 (ความเสี่ยงปานกลาง) ตาม IEC 62471")]},
+
+{id:"cleaning",roles:["user","tech"],min:5,
+ t:P("Cleaning, disinfection and sterilising","การทำความสะอาด ฆ่าเชื้อ และการสเตอริไลซ์"),
+ s:P("Which agents are allowed, and the exact steam cycle for the handle.","น้ำยาที่ใช้ได้ และรอบอบไอน้ำที่ถูกต้องสำหรับด้ามจับ"),
+ pts:[
+  P("Before disinfecting, pull the plug and secure the device against being switched on.","ก่อนฆ่าเชื้อ ถอดปลั๊กและป้องกันไม่ให้เปิดไฟโดยไม่ตั้งใจ"),
+  P("No solvent-based, chlorine-based or abrasive cleaners. They can crack plastic parts. Agents must be approved for PC, PMMA, PA and ABS.","ห้ามใช้น้ำยาที่มีตัวทำละลาย คลอรีน หรือสารขัดถู เพราะอาจทำให้พลาสติกแตกร้าว น้ำยาต้องใช้กับ PC, PMMA, PA และ ABS ได้"),
+  P("Recommended for Triango 100: Lysoformin, Dismozon, Hexaquart plus, Sagrotan quick disinfectant cleaner.","แนะนำสำหรับ Triango 100: Lysoformin, Dismozon, Hexaquart plus, Sagrotan quick disinfectant cleaner"),
+  P("Follow the disinfectant maker for concentration and contact time. Use a suitable soft cloth to avoid scratches.","ปฏิบัติตามผู้ผลิตน้ำยาเรื่องความเข้มข้นและเวลาสัมผัส ใช้ผ้านุ่มที่เหมาะสมเพื่อไม่ให้เกิดรอยขีดข่วน"),
+  P("Wipe cleaning only, and on the Triango 100 only in a horizontal position. Dirt on the cover reduces light output.","เช็ดทำความสะอาดเท่านั้น และสำหรับ Triango 100 ทำได้เฉพาะในตำแหน่งแนวนอน สิ่งสกปรกบนฝาครอบทำให้แสงลดลง"),
+  P("Handle sterilisation per ISO 17665-1: bagged, steam with 3× fractionated pre-vacuum, 134 °C, 2.0 bar overpressure, 6 min hold, 20 min vacuum drying.","การสเตอริไลซ์ด้ามจับตาม ISO 17665-1: ใส่ถุงปลอดเชื้อ ใช้ไอน้ำแบบพรีแวคคัมแบ่งช่วง 3 ครั้ง 134 °C ความดันเกิน 2.0 bar คงไว้ 6 นาที อบแห้งสุญญากาศ 20 นาที"),
+  P("Never sterilise with hot air. Check the handle for damage after every cycle and never use a damaged handle.","ห้ามสเตอริไลซ์ด้วยลมร้อน ตรวจด้ามจับหลังทุกรอบ และห้ามใช้ด้ามที่ชำรุด"),
+  P("Closed, gap-free housings limit the penetration of liquid and dust and make surface cleaning noticeably easier (Derungs Smart Ideas booklet).","ตัวเรือนปิดไม่มีช่องว่างช่วยจำกัดการซึมของของเหลวและฝุ่น ทำให้ทำความสะอาดพื้นผิวง่ายขึ้นอย่างเห็นได้ชัด (หนังสือ Smart Ideas ของ Derungs)"),
+  P("The removable handles of the Triango treatment lights can be taken off with one hand and sterilised. The Visiano 20 carries the Sanitized antimicrobial treatment on the upper housing; 99% of bacteria and microbes were destroyed in tests, which does not replace regular cleaning.","ด้ามจับถอดได้ของโคมไฟรักษา Triango ถอดได้ด้วยมือเดียวและนำไปสเตอริไลซ์ได้ Visiano 20 มีการเคลือบสารต้านจุลชีพ Sanitized ที่ตัวเรือนด้านบน ทำลายแบคทีเรียและจุลชีพได้ 99% ในการทดสอบ ซึ่งไม่ได้ทดแทนการทำความสะอาดตามปกติ")],
+ qz:[
+  Q("Sterilisation temperature for the handle?","อุณหภูมิสเตอริไลซ์ของด้ามจับ?",["121 °C","134 °C","150 °C"],1,"134 °C, 2.0 bar overpressure, 6 minutes.","134 °C ความดันเกิน 2.0 bar เป็นเวลา 6 นาที"),
+  Q("Can the handle be sterilised with hot air?","สเตอริไลซ์ด้ามจับด้วยลมร้อนได้หรือไม่?",[P("Yes","ได้"),P("No, steam only","ไม่ได้ ใช้ไอน้ำเท่านั้น")],1,"Hot air damages the handle.","ลมร้อนทำให้ด้ามจับเสียหาย"),
+  Q("Which cleaner type must be avoided?","ควรหลีกเลี่ยงน้ำยาประเภทใด?",[P("Approved plastic-safe disinfectant","น้ำยาฆ่าเชื้อที่ปลอดภัยกับพลาสติก"),P("Chlorine-based or abrasive cleaner","น้ำยาที่มีคลอรีนหรือสารขัดถู")],1,"They can crack the plastic parts.","อาจทำให้ชิ้นส่วนพลาสติกแตกร้าว"),
+  Q("What is the first step before disinfecting?","ขั้นแรกก่อนฆ่าเชื้อคืออะไร?",[P("Pull the plug and secure against switch-on","ถอดปลั๊กและป้องกันการเปิดไฟ"),P("Spray the lamp head","ฉีดพ่นหัวโคม"),P("Tilt the arm down","ลดแขนลง")],0,"Risk of death from electric shock otherwise.","มิฉะนั้นเสี่ยงอันตรายถึงชีวิตจากไฟฟ้าดูด")]},
+
+{id:"service",roles:["tech"],min:4,
+ t:P("Inspection, faults and disposal","การตรวจสอบ ข้อขัดข้อง และการกำจัด"),
+ s:P("The yearly check and who does what when the light stays dark.","การตรวจประจำปี และใครทำอะไรเมื่อโคมไม่ติด"),
+ pts:[
+  P("Unplug from the grid before any check. The power supply cable must be checked for damage at least once a year.","ถอดปลั๊กจากไฟก่อนตรวจทุกครั้ง ต้องตรวจสายไฟว่าชำรุดหรือไม่อย่างน้อยปีละครั้ง"),
+  P("Yearly: cable damage (replace if needed), deformation and cracks in plastic parts, distortion or damage of the load-bearing system, loose parts.","ทุกปี: ความเสียหายของสายไฟ (เปลี่ยนหากจำเป็น), การบิดเบี้ยวและรอยแตกของชิ้นส่วนพลาสติก, การบิดงอหรือเสียหายของระบบรับน้ำหนัก, ชิ้นส่วนหลวม"),
+  P("Maintenance and repairs only by qualified electricians. The luminaire itself is maintenance free.","การบำรุงรักษาและซ่อมทำโดยช่างไฟฟ้าที่มีคุณสมบัติเท่านั้น ตัวโคมไม่ต้องบำรุงรักษา"),
+  P("Fault: does not light, contact fault → switch on again (all users).","อาการ: โคมไม่ติด สาเหตุหน้าสัมผัส → เปิดใหม่อีกครั้ง (ผู้ใช้ทุกคน)"),
+  P("Fault: does not light, lamp defective → contact the manufacturer service department (manufacturer service only).","อาการ: โคมไม่ติด หลอดเสีย → ติดต่อฝ่ายบริการของผู้ผลิต (เฉพาะฝ่ายบริการผู้ผลิต)"),
+  P("Fault: does not light, no mains voltage → check voltage and all connections (qualified electrician).","อาการ: โคมไม่ติด ไม่มีไฟเข้า → ตรวจแรงดันไฟและการเชื่อมต่อทั้งหมด (ช่างไฟฟ้าที่มีคุณสมบัติ)"),
+  P("Serious incidents must be reported to the manufacturer or its representative and to the competent authority of the country of use.","เหตุการณ์ร้ายแรงต้องรายงานต่อผู้ผลิตหรือตัวแทน และหน่วยงานที่รับผิดชอบของประเทศที่ใช้งาน"),
+  P("Disposal: not with household waste. Cut the cable at the housing. The product is over 95% recyclable.","การกำจัด: ห้ามทิ้งรวมกับขยะครัวเรือน ตัดสายที่ตัวเรือน ผลิตภัณฑ์รีไซเคิลได้มากกว่า 95%")],
+ qz:[
+  Q("How often must the power cable be checked?","ต้องตรวจสายไฟบ่อยเพียงใด?",[P("At least once a year","อย่างน้อยปีละครั้ง"),P("Every 5 years","ทุก 5 ปี"),P("Only after a fault","เมื่อเกิดข้อขัดข้องเท่านั้น")],0,"Yearly, with the grid disconnected.","ทุกปี โดยตัดไฟออกจากระบบก่อน"),
+  Q("The light stays dark and the lamp is defective. Who acts?","โคมไม่ติดและหลอดเสีย ใครดำเนินการ?",[P("Manufacturer service only","ฝ่ายบริการผู้ผลิตเท่านั้น"),P("The cleaning specialist","ผู้เชี่ยวชาญด้านการทำความสะอาด"),P("Any user","ผู้ใช้ทุกคน")],0,"Electrician checks mains voltage. A defective lamp goes to manufacturer service.","ช่างไฟฟ้าตรวจแรงดันไฟ ส่วนหลอดเสียส่งให้ฝ่ายบริการผู้ผลิต"),
+  Q("What is the first thing to try if the light does not come on?","สิ่งแรกที่ควรลองเมื่อโคมไม่ติดคือ?",[P("Switch on again (contact fault)","เปิดใหม่อีกครั้ง (หน้าสัมผัสขัดข้อง)"),P("Open the lamp head","เปิดหัวโคม"),P("Replace the arm","เปลี่ยนแขน")],0,"A contact fault can be cleared by all users.","ผู้ใช้ทุกคนแก้ปัญหาหน้าสัมผัสได้"),
+  Q("How do you prepare the luminaire for disposal?","เตรียมโคมไฟก่อนกำจัดอย่างไร?",[P("Cut the cable at the housing","ตัดสายที่ตัวเรือน"),P("Put it in household waste","ทิ้งรวมกับขยะครัวเรือน"),P("Burn the plastic","เผาพลาสติก")],0,"Follow local rules or hand it to a dealer with disposal service.","ปฏิบัติตามกฎท้องถิ่นหรือส่งให้ตัวแทนที่มีบริการกำจัด")]},
+
+{id:"data",img:["2"],roles:["sales","tech"],min:5,
+ t:P("Technical data: Triango 100 vs 80","ข้อมูลทางเทคนิค: Triango 100 เทียบกับ 80"),
+ s:P("The numbers customers ask about, side by side.","ตัวเลขที่ลูกค้าถามบ่อย เปรียบเทียบเคียงกัน"),
+ pts:[
+  P("Triango 100 is the brighter and larger system: 100,000 lx at 1 m against 80,000 lx for the Triango 80.","Triango 100 สว่างกว่าและใหญ่กว่า: 100,000 lx ที่ระยะ 1 ม. เทียบกับ 80,000 lx ของ Triango 80"),
+  P("Triango 100 offers button control with colour, focus and endoscope mode. Triango 80 uses a rotary knob for on/off and dimming.","Triango 100 ควบคุมด้วยปุ่ม มีสีแสง โฟกัส และโหมดส่องกล้อง ส่วน Triango 80 ใช้ปุ่มหมุนสำหรับเปิดปิดและหรี่ไฟ"),
+  P("Both: colour rendering Ra 95, LED life 50,000 h (L70/B50), protection class I, IP 20 (head IP 43 horizontal), MDR class I.","ทั้งสองรุ่น: ดัชนีความถูกต้องของสี Ra 95, อายุ LED 50,000 ชม. (L70/B50), ป้องกันคลาส I, IP 20 (หัวโคม IP 43 ในแนวนอน), MDR คลาส I")],
+ table:[
+  [P("Supply","แหล่งจ่ายไฟ"),"100–240 V, 50/60 Hz","100–240 V, 50–60 Hz"],
+  [P("Power","กำลังไฟ"),"61–80 VA","32 W (max 80 VA)"],
+  [P("Central illuminance Ec at 1 m","ความสว่างกึ่งกลาง Ec ที่ 1 ม."),"100,000 lx","80,000 lx"],
+  [P("Light field d10 / d50 at 1 m","ขนาดลำแสง d10 / d50 ที่ 1 ม."),"Ø 18 cm / Ø 10 cm","Ø 18 cm / Ø 10 cm"],
+  [P("Colour temperature","อุณหภูมิสี"),"4300 K (-1); 3700/4300/4700 K (-3)","4500 K"],
+  [P("Colour rendering Ra / R9","ดัชนีสี Ra / R9"),"≥ 95 / 90 or 95","95 / 90"],
+  [P("Total irradiance Ee","ความเข้มรังสีรวม Ee"),"415 W/m²","320 W/m²"],
+  [P("Weight: lamp head","น้ำหนัก: หัวโคม"),"2.4 kg","3 kg"],
+  [P("Weight: C / W / F","น้ำหนัก: C / W / F"),"15.9 / 15.3 / 20.0 kg","14 / 13.5 / 20 kg"],
+  [P("Load C: MB / FG","โหลด C: MB / FG"),"245 Nm / 160 N","135 Nm / 140 N"],
+  [P("Load W: MB / FG","โหลด W: MB / FG"),"275 Nm / 155 N","275 Nm / 135 N"],
+  [P("Handle order no.","รหัสสั่งซื้อด้ามจับ"),"D10.442.000","D10.295.000"],
+  [P("Emission class (CISPR 11)","คลาสการแผ่รังสี (CISPR 11)"),"Class B, group 1","Class A, group 1"],
+  [P("Operating / storage temperature","อุณหภูมิใช้งาน / จัดเก็บ"),"+10…+35 °C / −20…+70 °C","+10…+35 °C / −20…+70 °C"]],
+ qz:[
+  Q("Which has the higher central illuminance at 1 m?","รุ่นใดมีความสว่างกึ่งกลางที่ 1 ม. สูงกว่า?",["Triango 100","Triango 80"],0,"100,000 lx against 80,000 lx.","100,000 lx เทียบกับ 80,000 lx"),
+  Q("Weight of the Triango 100 F?","น้ำหนักของ Triango 100 F?",["15.3 kg","15.9 kg","20.0 kg"],2,"C is 15.9 kg, W is 15.3 kg, F is 20.0 kg.","C หนัก 15.9 กก. W หนัก 15.3 กก. F หนัก 20.0 กก."),
+  Q("Blue light risk group of both systems?","กลุ่มความเสี่ยงแสงสีน้ำเงินของทั้งสองระบบ?",["RG 1","RG 2","RG 3"],1,"RG 2 (medium risk) per IEC 62471.","RG 2 (ความเสี่ยงปานกลาง) ตาม IEC 62471"),
+  Q("Which system has the dimming rotary knob?","ระบบใดใช้ปุ่มหมุนหรี่ไฟ?",["Triango 100","Triango 80"],1,"Triango 100 uses push buttons.","Triango 100 ใช้ปุ่มกด")]},
+
+{id:"emc",img:["10"],roles:["tech","sales","user"],min:4,
+ t:P("Electromagnetic compatibility","ความเข้ากันได้ทางแม่เหล็กไฟฟ้า (EMC)"),
+ s:P("Keep distance from radios and use only listed accessories.","รักษาระยะห่างจากวิทยุสื่อสาร และใช้เฉพาะอุปกรณ์เสริมที่ระบุ"),
+ pts:[
+  P("Medical electrical equipment needs special EMC precautions and can be affected by other devices.","อุปกรณ์ไฟฟ้าทางการแพทย์ต้องมีข้อควรระวังด้าน EMC เป็นพิเศษ และอาจถูกรบกวนจากอุปกรณ์อื่น"),
+  P("Keep at least 0.3 m (1 ft) between the device and mobile high-frequency communication equipment.","รักษาระยะอย่างน้อย 0.3 ม. (1 ฟุต) ระหว่างอุปกรณ์กับเครื่องสื่อสารความถี่สูงแบบพกพา"),
+  P("Use only accessories from the accessory list. Other accessories can raise emissions or lower immunity.","ใช้เฉพาะอุปกรณ์เสริมในรายการที่ระบุ อุปกรณ์อื่นอาจเพิ่มการแผ่รังสีหรือลดภูมิคุ้มกัน"),
+  P("Emissions: Triango 100 is CISPR 11 class B group 1 (residential buildings allowed). Triango 80 is class A (industry and hospitals).","การแผ่รังสี: Triango 100 เป็น CISPR 11 คลาส B กลุ่ม 1 (ใช้ในอาคารที่พักอาศัยได้) ส่วน Triango 80 เป็นคลาส A (โรงงานและโรงพยาบาล)"),
+  P("ESD test levels: ±8 kV contact, ±15 kV air. Floors of wood, concrete or tile; on synthetic floors keep humidity at 30% or higher.","ระดับทดสอบ ESD: ±8 kV แบบสัมผัส, ±15 kV แบบอากาศ พื้นไม้ คอนกรีต หรือกระเบื้อง หากเป็นพื้นสังเคราะห์ต้องมีความชื้นสัมพัทธ์ไม่ต่ำกว่า 30%"),
+  P("Recommended distance to transmitters: 1 W → 1.2 m (150–800 MHz) / 2.3 m (0.8–2.5 GHz); 10 W → 3.8 / 7.3 m; 100 W → 12 / 23 m.","ระยะแนะนำถึงเครื่องส่ง: 1 W → 1.2 ม. (150–800 MHz) / 2.3 ม. (0.8–2.5 GHz); 10 W → 3.8 / 7.3 ม.; 100 W → 12 / 23 ม.")],
+ qz:[
+  Q("Minimum distance to mobile HF communication equipment?","ระยะห่างขั้นต่ำจากเครื่องสื่อสารความถี่สูงแบบพกพา?",["0.1 m","0.3 m","1.2 m"],1,"At least 0.3 m (1 ft). Recommended distances grow with transmitter power.","อย่างน้อย 0.3 ม. (1 ฟุต) ระยะแนะนำเพิ่มขึ้นตามกำลังส่ง"),
+  Q("Distance for a 10 W transmitter at 150–800 MHz?","ระยะสำหรับเครื่องส่ง 10 W ที่ 150–800 MHz?",["1.2 m","3.8 m","12 m"],1,"3.8 m. At 0.8–2.5 GHz it is 7.3 m.","3.8 ม. ที่ 0.8–2.5 GHz คือ 7.3 ม."),
+  Q("Which emission class does the Triango 100 meet?","Triango 100 ผ่านการแผ่รังสีคลาสใด?",["Class A","Class B"],1,"Class B, group 1. Triango 80 is class A.","คลาส B กลุ่ม 1 ส่วน Triango 80 เป็นคลาส A"),
+  Q("Minimum humidity on synthetic floor covering?","ความชื้นขั้นต่ำบนพื้นวัสดุสังเคราะห์?",["10%","30%","60%"],1,"30% relative humidity or higher.","ความชื้นสัมพัทธ์ 30% ขึ้นไป")]}
+];
+
+const TRUST=[["1939",P("family workshop in Gossau","โรงงานครอบครัวที่กอสเซา")],["ISO 13485",P("certified quality system","ระบบคุณภาพที่ได้รับการรับรอง")],["EN 60601",P("medical safety standards","มาตรฐานความปลอดภัยทางการแพทย์")],["5 × Red Dot",P("design awards 2012–2021","รางวัลดีไซน์ 2012–2021")],["Swiss Made",P("assembled in Switzerland","ประกอบในสวิตเซอร์แลนด์")]];
+const DOCS=[
+ {c:P("Catalogues","แค็ตตาล็อก"),t:P("General catalogue","แค็ตตาล็อกทั่วไป"),u:"https://www.derungs.swiss/files/content/Flyer_Kataloge/PDF%20Daten/26_Derungs-Gesamtkatalog_EN.pdf"},
+ {c:P("Catalogues","แค็ตตาล็อก"),t:P("Technical product overview","ภาพรวมทางเทคนิคของผลิตภัณฑ์"),u:"https://www.derungs.swiss/files/content/Flyer_Kataloge/PDF%20Daten/Derungs_2026_TPUE_EN.pdf"},
+ {c:P("Catalogues","แค็ตตาล็อก"),t:P("Compact product portfolio","พอร์ตโฟลิโอผลิตภัณฑ์แบบย่อ"),u:"https://www.derungs.swiss/files/content/Flyer_Kataloge/PDF%20Daten/Produktportfolio-kompakt_EN.pdf"},
+ {c:P("Product flyers","แผ่นพับสินค้า"),t:P("Triango 130","Triango 130"),u:"https://www.derungs.swiss/files/content/Flyer_Kataloge/PDF%20Daten/Produktflyer_TRIANGO-130_EN.pdf"},
+ {c:P("Product flyers","แผ่นพับสินค้า"),t:P("Triango 60","Triango 60"),u:"https://www.derungs.swiss/files/content/Flyer_Kataloge/PDF%20Daten/Produktflyer_TRIANGO-60_EN-web.pdf"},
+ {c:P("Product flyers","แผ่นพับสินค้า"),t:P("Battery UPSmed Pack (Triango)","แบตเตอรี่ UPSmed Pack (Triango)"),u:"https://www.derungs.swiss/files/content/Flyer_Kataloge/PDF%20Daten/Produktflyer_BATTERY-TRIANGO_EN-web.pdf"},
+ {c:P("Product flyers","แผ่นพับสินค้า"),t:P("Visiano 20","Visiano 20"),u:"https://www.derungs.swiss/files/content/Flyer_Kataloge/PDF%20Daten/Produktflyer_VISIANO-20_EN-web.pdf"},
+ {c:P("Flyers by customer group","แผ่นพับตามกลุ่มลูกค้า"),t:P("Veterinary practices","คลินิกสัตวแพทย์"),u:"https://www.derungs.swiss/files/content/Flyer_Kataloge/PDF%20Daten/Vet-Teaser_A4-web_EN.pdf"},
+ {c:P("Flyers by customer group","แผ่นพับตามกลุ่มลูกค้า"),t:P("Dermatology and aesthetic medicine","ผิวหนังและเวชศาสตร์ความงาม"),u:"https://www.derungs.swiss/files/content/Flyer_Kataloge/PDF%20Daten/Derma-Teaser_A4-web_EN.pdf"},
+ {c:P("Flyers by customer group","แผ่นพับตามกลุ่มลูกค้า"),t:P("Dental medicine","ทันตกรรม"),u:"https://www.derungs.swiss/files/content/Flyer_Kataloge/PDF%20Daten/Dental-Teaser_A4-web_EN.pdf"},
+ {c:P("Flyers by customer group","แผ่นพับตามกลุ่มลูกค้า"),t:P("Why Derungs? (for distributors)","ทำไมต้อง Derungs? (สำหรับผู้จัดจำหน่าย)"),u:"https://www.derungs.swiss/files/content/Flyer_Kataloge/PDF%20Daten/Flyer_Warum-Derungs_DLAG_EN.pdf"}
+];
+const PRODUCTS=[
+ {id:"t130duo",n:"Triango 130 Duo",cat:P("Surgery and treatment light","ไฟผ่าตัดและไฟรักษา"),tag:P("Two heads, 2 × 130,000 lx, diamond optic: the flagship Triango.","สองหัวโคม 2 × 130,000 lx ไดมอนด์ออปติก: Triango รุ่นเรือธง"),imgs:["pimg/t130_duo.jpg", "img/7.jpg", "pimg/t130_c.jpg", "pimg/t130_head.jpg"],specs:[[P("Illuminance","ความสว่าง"),"2 × 130,000 lx at 1.0 m"],[P("Colour temperature","อุณหภูมิสี"),"3700 / 4300 / 4700 K per head"],[P("Light field D10","ลำแสง D10"),"16 / 20 / 25 cm, focusable"],[P("Depth of illumination","ความลึกของแสง"),"80 cm"],[P("Colour rendering Ra","ดัชนีสี Ra"),"96"],[P("Optic","เลนส์"),P("Diamond optic, nine-LED cluster","ไดมอนด์ออปติก กลุ่ม LED 9 ดวง")],[P("Arm","แขน"),"TENO, 360° joints, 152 cm reach"],[P("Mounting","การติดตั้ง"),P("Dual ceiling arm system (C Duo)","ระบบแขนเพดานคู่ (C Duo)")],[P("Standards","มาตรฐาน"),"EN 60601-1, EN 60601-2-41"]],pts:[P("Two independently positioned heads, each 130,000 lx: the most light in the Derungs range.","หัวโคมสองดวงปรับอิสระ ดวงละ 130,000 lx: สว่างที่สุดในสายผลิตภัณฑ์ Derungs"),P("Diamond optic cluster reduces shadows and gives an even field.","ไดมอนด์ออปติกคลัสเตอร์ลดเงาและให้ลำแสงสม่ำเสมอ"),P("Colour temperature and light field selectable per head.","เลือกอุณหภูมิสีและขนาดลำแสงได้ทีละหัวโคม"),P("Reference: Dr. Fritsche, veterinary surgery (Duo).","ตัวอย่างการใช้งาน: Dr. Fritsche ศัลยกรรมสัตว์ (Duo)")],best:P("Operating theatres, clinics, treatment rooms, outpatient centres; veterinary surgery and dermatology.","ห้องผ่าตัด คลินิก ห้องรักษา ศูนย์ผู้ป่วยนอก ศัลยกรรมสัตว์และผิวหนัง"),mods:["spot", "family", "arms"],vids:["QxIGt0evrSA", "TgkzOy0VmGE"],docs:["Produktflyer_TRIANGO-130_EN"],u:"https://www.derungs.swiss/en/products/surgery-lights/triango-130.html"},
+ {id:"t130",n:"Triango 130",cat:P("Surgery and treatment light","ไฟผ่าตัดและไฟรักษา"),tag:P("The brightest Triango: 130,000 lx with a diamond optic.","Triango ที่สว่างที่สุด: 130,000 lx พร้อมเลนส์ไดมอนด์"),imgs:["pimg/t130_c.jpg", "pimg/t130_w.jpg", "pimg/t130_f.jpg", "pimg/t130_head.jpg", "pimg/t130_duo.jpg"],specs:[[P("Illuminance","ความสว่าง"),"130,000 lx at 1.0 m (Duo: 2 × 130,000)"],[P("Colour temperature","อุณหภูมิสี"),"3700 / 4300 / 4700 K"],[P("Light field D10","ลำแสง D10"),"16 / 20 / 25 cm, focusable"],[P("Colour rendering Ra","ดัชนีสี Ra"),"96"],[P("Control","การควบคุม"),P("Touch panel on the cardanic system","แผงสัมผัสที่ระบบคาร์ดาน")],[P("Mounting","การติดตั้ง"),P("Ceiling, wall, mobile, Duo","เพดาน ผนัง เคลื่อนที่ Duo")],[P("Arm","แขน"),"TENO spring arm, 360° at the joints"],[P("Standards","มาตรฐาน"),"EN 60601-1, EN 60601-2-41"]],pts:[P("Global top of the range: highest illuminance of the family with a focusable light field and three selectable colour temperatures.","รุ่นสูงสุดของกลุ่ม: สว่างที่สุดในตระกูล ปรับโฟกัสลำแสงได้ และเลือกอุณหภูมิสีได้ 3 ระดับ"),P("Diamond optic gives an even, low-shadow light field with good depth and detail.","เลนส์ไดมอนด์ให้ลำแสงสม่ำเสมอ เงาน้อย เห็นความลึกและรายละเอียดดี"),P("Closed design without visible screws for easy cleaning.","ตัวเรือนปิดไม่มีสกรูให้เห็น ทำความสะอาดง่าย"),P("Duo version lights two treatment areas at once.","รุ่น Duo ส่องสว่างสองจุดรักษาพร้อมกัน")],best:P("Surgery, clinics, dermatology, operating theatres, outpatient centres, veterinary surgery.","ศัลยกรรม คลินิก ผิวหนัง ห้องผ่าตัด ศูนย์ผู้ป่วยนอก ศัลยกรรมสัตว์"),mods:["family", "where", "lineup"],vids:["QxIGt0evrSA", "TgkzOy0VmGE"],docs:["Produktflyer_TRIANGO-130_EN"],u:"https://www.derungs.swiss/en/products/surgery-lights/triango-130.html"},
+ {id:"t100",n:"Triango 100",cat:P("Surgery and treatment light","ไฟผ่าตัดและไฟรักษา"),tag:P("Award-winning treatment light, 100,000 lx, available as ceiling, wall, mobile, battery and Duo.","ไฟรักษาที่ได้รับรางวัล 100,000 lx มีทั้งเพดาน ผนัง เคลื่อนที่ แบตเตอรี่ และ Duo"),imgs:["prod/triango100duo.jpg", "prod/triango100w.jpg", "prod/triango100f.jpg", "pimg/t100_head.jpg", "pimg/t100_duo2.jpg"],specs:[[P("Illuminance","ความสว่าง"),"100,000 lx at 1.0 m (Duo: 2 × 100,000)"],[P("Colour temperature","อุณหภูมิสี"),P("3700 / 4300 / 4700 K selectable (-3). Fixed value: 4700 K (website, inquiry); the 2019 catalogue says 4300 K","เลือกได้ 3700 / 4300 / 4700 K (-3) ค่าคงที่: 4700 K (เว็บไซต์ รายการสอบราคา) ส่วนแค็ตตาล็อกปี 2019 ระบุ 4300 K")],[P("Light field D10","ลำแสง D10"),P("Fixed Ø 18 cm; Fokus models focusable 18 / 23 / 28 cm","คงที่ Ø 18 ซม.; รุ่น Fokus ปรับโฟกัส 18 / 23 / 28 ซม.")],[P("Depth of illumination","ความลึกของแสง"),P("1.2 m (2019 catalogue); 80.4 cm in the manual and 74 cm on the website","1.2 ม. (แค็ตตาล็อกปี 2019); 80.4 ซม. ในคู่มือ และ 74 ซม. บนเว็บไซต์")],[P("Colour rendering Ra","ดัชนีสี Ra"),"95 (catalogue, manual); 96 (website)"],[P("Special features","คุณสมบัติพิเศษ"),P("4-stage dimming; 3-stage colour change (optional); focusable (optional); Endo mode (optional); maintenance-free","หรี่ 4 ระดับ; เปลี่ยนสี 3 ระดับ (ทางเลือก); ปรับโฟกัสได้ (ทางเลือก); โหมด Endo (ทางเลือก); ไม่ต้องบำรุงรักษา")],[P("Control","การควบคุม"),P("Keypad on the luminaire head: on/off, +/− dimming, colour, focus, endoscope mode","แผงปุ่มที่หัวโคม: เปิด/ปิด หรี่ ±, สี, โฟกัส, โหมดส่องกล้อง")],[P("Power","กำลังไฟ"),"40 W (Duo: 2 × 40 W)"],[P("Weight","น้ำหนัก"),"Head 2.4 kg; C 15.9 kg; W 15.3 kg; F 20.0 kg"],[P("Load data","ค่าโหลด"),"C: 245 Nm / 160 N; W: 275 Nm / 155 N"],[P("Protection","การป้องกัน"),P("Class I; head IP 43 (catalogue); manual: IP 20, IP 43 horizontal","คลาส I; หัวโคม IP 43 (แค็ตตาล็อก); คู่มือ: IP 20, IP 43 ในแนวนอน")],[P("Accessories","อุปกรณ์เสริม"),P("Sterilisable hand grip, disposable grip cover, intermediate ceiling adapter","ด้ามจับสเตอริไลซ์ได้ ปลอกด้ามจับแบบใช้ครั้งเดียว อะแดปเตอร์ฝ้าเพดาน")],[P("Order numbers (2019 catalogue)","รหัสสั่งซื้อ (แค็ตตาล็อกปี 2019)"),P("C: 100-1 D15.884.000, 100-3 D15.885.000, Fokus 100-1 D15.886.000, Fokus 100-3 D15.887.000, Endo 100-1 D15.972.000. W: D15.888–891, Endo D15.973. F: D15.892–895, Endo D15.974. Check current codes with Derungs.","C: 100-1 D15.884.000, 100-3 D15.885.000, Fokus 100-1 D15.886.000, Fokus 100-3 D15.887.000, Endo 100-1 D15.972.000 W: D15.888–891, Endo D15.973 F: D15.892–895, Endo D15.974 ตรวจสอบรหัสปัจจุบันกับ Derungs")],[P("Life / standards","อายุ / มาตรฐาน"),"LED 50,000 h (L70/B50); EN 60601-1, EN 60601-2-41; MDR class I; FDA class I"],[P("Thai registration","การขึ้นทะเบียนในไทย"),P("Import notification 65-2-3-2-0004046 (Class I). Verify on the certificate.","ใบรับจดแจ้งนำเข้า 65-2-3-2-0004046 (Class I) ตรวจสอบกับใบรับจดแจ้งอีกครั้ง")]],pts:[P("Strong 100,000 lx treatment light with a flicker-free 18 cm light field, Ra 95 or more and optional focus, colour and endoscope features.","ไฟรักษา 100,000 lx ลำแสง 18 ซม. ไม่กะพริบ พร้อม Ra 95 ขึ้นไป และตัวเลือกโฟกัส สี และโหมดส่องกล้อง"),P("Duo version for two treatment fields; battery version for mobile use.","รุ่น Duo สำหรับสองพื้นที่รักษา รุ่นแบตเตอรี่สำหรับใช้เคลื่อนที่"),P("Removable, sterilisable handle: 134 °C steam, 6 min.","ด้ามจับถอดและสเตอริไลซ์ได้: ไอน้ำ 134 °C 6 นาที"),P("Closed head for easy wipe disinfection.","หัวโคมปิดสนิท เช็ดฆ่าเชื้อได้ง่าย"),P("Endo mode (optional) lowers the intensity during monitor-based work to avoid glare, and returns to the full 100,000 lx at the press of a button. A focusable field suits small facial areas or large fields.","โหมด Endo (ทางเลือก) ลดความเข้มขณะทำงานผ่านจอเพื่อไม่ให้แสบตา และกลับเป็น 100,000 lx เต็มกำลังด้วยปุ่มเดียว ลำแสงปรับโฟกัสได้ เหมาะกับบริเวณใบหน้าที่เล็กหรือพื้นที่กว้าง")],best:P("Minor surgery, dental implant surgery, dermatology, emergency, endoscopy, veterinary surgery.","ศัลยกรรมเล็ก ศัลยกรรมรากฟันเทียม ผิวหนัง ฉุกเฉิน ส่องกล้อง ศัลยกรรมสัตว์"),mods:["ceiling", "wallfloor", "head", "operation", "cleaning", "service", "data"],vids:["klUXyxErCk4", "f0TvFNbUovY", "QxIGt0evrSA"],docs:["Derungs_2026_TPUE_EN"],u:"https://www.derungs.swiss/en/triango-100.html"},
+ {id:"t80",n:"Triango 80",cat:P("Surgery and treatment light","ไฟผ่าตัดและไฟรักษา"),tag:P("Proven treatment light, 80,000 lx, stepless dimming with a rotary knob.","ไฟรักษาที่พิสูจน์แล้ว 80,000 lx หรี่ไร้ขั้นด้วยปุ่มหมุน"),imgs:["pimg/t80_head.jpg", "pimg/t80_c.jpg", "pimg/t80_w.jpg", "pimg/t80_f.jpg", "pimg/t80_handle.jpg"],specs:[[P("Illuminance","ความสว่าง"),"80,000 lx at 1.0 m"],[P("Colour temperature","อุณหภูมิสี"),"4500 K"],[P("Light field D10","ลำแสง D10"),"18 cm (d50 10 cm)"],[P("Colour rendering Ra","ดัชนีสี Ra"),"95 (R9 90)"],[P("Dimming","การหรี่แสง"),"Stepless 30–100%, rotary knob"],[P("Power","กำลังไฟ"),"32 W (max 80 VA)"],[P("Weight","น้ำหนัก"),"Head 3 kg; C 14 kg; W 13.5 kg; F 20 kg"],[P("Load data","ค่าโหลด"),"C: 135 Nm / 140 N; W: 275 Nm / 135 N"],[P("LED life","อายุ LED"),"50,000 h (L70/B50)"],[P("Standards","มาตรฐาน"),"EN 60601-1, EN 60601-2-41; MDR class I"],[P("Thai registration","การขึ้นทะเบียนในไทย"),P("Import notification 65-2-3-2-0004046 (Class I). Verify on the certificate.","ใบรับจดแจ้งนำเข้า 65-2-3-2-0004046 (Class I) ตรวจสอบกับใบรับจดแจ้งอีกครั้ง")]],pts:[P("Simple rotary knob operation: on, off and stepless dimming.","ใช้งานง่ายด้วยปุ่มหมุน: เปิด ปิด และหรี่ไร้ขั้น"),P("Head turns 360°; large range of motion around the patient.","หัวโคมหมุน 360° เคลื่อนที่ได้กว้างรอบตัวผู้ป่วย"),P("Removable sterilisable handle; Red Dot award.","ด้ามจับถอดและสเตอริไลซ์ได้ รางวัล Red Dot"),P("Proven for more than 10 years in practices worldwide.","ใช้งานจริงมากกว่า 10 ปีในคลินิกทั่วโลก")],best:P("General surgery rooms, clinics and practices that want a robust, easy light.","ห้องผ่าตัดทั่วไป คลินิก และสถานพยาบาลที่ต้องการไฟทนทานใช้งานง่าย"),mods:["family", "ceiling", "operation", "cleaning", "data"],vids:["5_IrrOkioe8"],docs:[],u:"https://www.derungs.swiss/en/products/surgery-lights/triango-80.html"},
+ {id:"t60",n:"Triango 60",cat:P("Surgery and treatment light","ไฟผ่าตัดและไฟรักษา"),tag:P("The most compact Triango: 60,000 lx for practices, clinics and veterinary care.","Triango ที่กะทัดรัดที่สุด: 60,000 lx สำหรับคลินิกและสัตวแพทย์"),imgs:["pimg/t60_c.jpg", "pimg/t60_w.jpg", "pimg/t60_f.jpg", "pimg/t60_head.jpg", "pimg/t60_use.jpg"],specs:[[P("Illuminance","ความสว่าง"),"60,000 lx at 1.0 m"],[P("Colour temperature","อุณหภูมิสี"),"4700 K, or 3700 / 4300 / 4700 K"],[P("Light field D10","ลำแสง D10"),"18 cm, or 18 / 23 / 25 cm"],[P("Colour rendering Ra","ดัชนีสี Ra"),"95"],[P("Dimming","การหรี่แสง"),P("Continuously dimmable 15–100%","หรี่ได้ต่อเนื่อง 15–100%")],[P("Variants","รุ่นย่อย"),P("60-1 dimmable; 60-3 with 3 colour temperatures; Fokus 60-1 focusable","60-1 หรี่ได้; 60-3 มี 3 อุณหภูมิสี; Fokus 60-1 ปรับโฟกัสได้")],[P("Mounting","การติดตั้ง"),P("Ceiling, wall, roller stand, roller stand with UPSmed battery pack","เพดาน ผนัง ขาตั้งล้อเลื่อน ขาตั้งพร้อมแบตเตอรี่ UPSmed")],[P("Standards","มาตรฐาน"),"EN 60601-1, EN 60601-2-41"]],pts:[P("Diamond cluster optics for colour homogeneity and less eye strain.","เลนส์ไดมอนด์คลัสเตอร์ให้สีสม่ำเสมอ ลดความล้าสายตา"),P("Minimal-detail, enclosed design for hygiene.","ดีไซน์เรียบ ปิดสนิท เพื่อสุขอนามัย"),P("Easy to align for right- and left-handed users.","ปรับง่ายสำหรับผู้ใช้ถนัดซ้ายและขวา")],best:P("GP practice, clinics, proctology, dermatology, veterinary medicine.","คลินิกทั่วไป โรงพยาบาล โรคทวารหนัก ผิวหนัง สัตวแพทย์"),mods:["family", "where"],vids:[],docs:["Produktflyer_TRIANGO-60_EN-web", "Produktflyer_BATTERY-TRIANGO_EN-web"],u:"https://www.derungs.swiss/en/products/surgery-lights/triango-60.html"},
+ {id:"iris",n:"IRIS LED",cat:P("Surgery and treatment light","ไฟผ่าตัดและไฟรักษา"),tag:P("Economical minor-surgery light, 50,000 lx, in stock at Earthline.","โคมไฟศัลยกรรมเล็กที่คุ้มค่า 50,000 lx มีสต็อกที่เอิร์ธไลน์"),imgs:["prod2/iris_use.jpg", "prod2/iris_ceiling.jpg", "prod2/iris_wall.jpg", "prod2/iris_stand.jpg", "prod2/iris_duo.jpg"],specs:[[P("Illuminance","ความสว่าง"),"50,000 lx at 1.0 m (tolerance -10% / +20%)"],[P("Colour temperature","อุณหภูมิสี"),"about 4,300 K"],[P("Light field D10","ลำแสง D10"),"Ø 17 cm at 1.0 m"],[P("Colour rendering Ra","ดัชนีสี Ra"),"95"],[P("Control","การควบคุม"),P("Rocker switch (I/O); 2-stage rocker switch (60% / 100%)","สวิตช์โยก (I/O); สวิตช์โยก 2 ระดับ (60% / 100%)")],[P("Accessories","อุปกรณ์เสริม"),P("Sterilisable hand grip, intermediate ceiling adapter","ด้ามจับสเตอริไลซ์ได้ อะแดปเตอร์ฝ้าเพดาน")],[P("Protection","การป้องกัน"),"Class I; IP 20 (luminaire head)"],[P("Standards","มาตรฐาน"),"EN 60601-1, EN 60601-2-41"],[P("Versions and order numbers","รุ่นและรหัสสั่งซื้อ"),P("Ceiling D15.611.000; Duo ceiling D15.612.000; wall D15.613.000; roller stand D15.615.000 (2.0 m cable, Schuko). 2019 catalogue codes: check with Derungs.","เพดาน D15.611.000; Duo เพดาน D15.612.000; ผนัง D15.613.000; ขาตั้งล้อเลื่อน D15.615.000 (สาย 2.0 ม. Schuko) รหัสจากแค็ตตาล็อกปี 2019 ตรวจสอบกับ Derungs")],[P("Data source","แหล่งข้อมูล"),P("2019 Derungs catalogue. IRIS LED is no longer listed on derungs.swiss; sold by Earthline from stock.","แค็ตตาล็อก Derungs ปี 2019 IRIS LED ไม่อยู่ในเว็บไซต์ derungs.swiss แล้ว เอิร์ธไลน์จำหน่ายจากสต็อก")]],pts:[P("An economical minor-surgery light for anyone who values light quality; ideal for examination and treatment rooms.","โคมไฟศัลยกรรมเล็กที่คุ้มค่า สำหรับผู้ที่ให้ความสำคัญกับคุณภาพแสง เหมาะกับห้องตรวจและห้องรักษา"),P("Simple switching: on/off and a 2-stage setting (60% or 100%). Maintenance-free.","เปิดปิดง่ายและมี 2 ระดับ (60% หรือ 100%) ไม่ต้องบำรุงรักษา"),P("The handle can be removed with one hand and sterilised.","ถอดด้ามจับด้วยมือข้างเดียวและสเตอริไลซ์ได้"),P("Ceiling, Duo (dual arm), wall and roller stand versions.","มีรุ่นเพดาน Duo (แขนคู่) ผนัง และขาตั้งล้อเลื่อน")],best:P("General medicine, dermatology, operating-room preparation, examination and treatment rooms, emergency.","เวชปฏิบัติทั่วไป ผิวหนัง เตรียมห้องผ่าตัด ห้องตรวจและห้องรักษา ฉุกเฉิน"),mods:["where"],vids:[],docs:[],u:"https://www.derungs.swiss/en/products/surgery-lights.html"},
+ {id:"v20",n:"Visiano 20",cat:P("Examination light","ไฟตรวจ"),tag:P("Derungs most powerful examination light: 60,000 lx at 0.5 m, Pro 80,000 lx.","ไฟตรวจที่ทรงพลังที่สุดของ Derungs: 60,000 lx ที่ 0.5 ม. รุ่น Pro 80,000 lx"),imgs:["prod/visiano_20.jpg", "pimg/visiano20b.jpg"],specs:[[P("Illuminance","ความสว่าง"),"60,000 lx at 0.5 m (Pro 80,000 lx)"],[P("Colour temperature","อุณหภูมิสี"),"3500 K and 4500 K"],[P("Light field D10","ลำแสง D10"),"Ø 21 cm at 0.5 m"],[P("Colour rendering Ra","ดัชนีสี Ra"),"95 or more (R13 above 93)"],[P("Control","การควบคุม"),P("Touch panel on the head (website); rotary knob 10–100% in the 20-2 brochure","แผงสัมผัสที่หัวโคม (เว็บไซต์); ปุ่มหมุน 10–100% ในโบรชัวร์ 20-2")],[P("Dimming","การหรี่แสง"),"4 repeatable levels"],[P("Arm","แขน"),"VISO spring arm, 360° turn-over axis"],[P("Protection","การป้องกัน"),"Class II; IP 20; Sanitized silver-ion surface"],[P("Standards","มาตรฐาน"),"EN 60601-1, EN 60601-2-41"]],pts:[P("Two LED colour temperatures for contrast sensitivity.","LED สองอุณหภูมิสีเพื่อความคมชัด"),P("Sanitized antimicrobial treatment: 99% bacteria reduced in tests (not a replacement for cleaning).","การเคลือบสารต้านจุลชีพ Sanitized: ลดแบคทีเรีย 99% ในการทดสอบ (ไม่ทดแทนการทำความสะอาด)"),P("Closed housing keeps out dust and liquids.","ตัวเรือนปิดกันฝุ่นและของเหลว"),P("Ceiling, pin, wall, table or roller stand mounting.","ติดตั้งได้ทั้งเพดาน พิน ผนัง โต๊ะ หรือขาตั้งล้อเลื่อน")],best:P("GP practice, dermatology, ENT, gynaecology, neonatology, intensive care.","คลินิกทั่วไป ผิวหนัง หู คอ จมูก นรีเวช ทารกแรกเกิด ผู้ป่วยหนัก"),mods:["visiano", "where"],vids:["hM2RypnHJ7U", "-oUmkCifkvA"],docs:["Produktflyer_VISIANO-20_EN-web"],u:"https://www.derungs.swiss/en/products/examination-lighting/visiano-20.html"},
+ {id:"v10",n:"Visiano 10",cat:P("Examination light","ไฟตรวจ"),tag:P("Reduced to the essentials: a bedside examination light, 50,000 lx at 0.5 m.","เรียบง่ายแต่ครบ: ไฟตรวจข้างเตียง 50,000 lx ที่ 0.5 ม."),imgs:["prod/visiano_10.jpg"],specs:[[P("Illuminance","ความสว่าง"),"50,000 lx at 0.5 m"],[P("Colour temperature","อุณหภูมิสี"),"4400 K"],[P("Light field D10","ลำแสง D10"),"Ø 18 cm"],[P("Colour rendering Ra","ดัชนีสี Ra"),"96"],[P("Control","การควบคุม"),"Rocker switch (I/0) on the arm"],[P("Mounting","การติดตั้ง"),"16 mm pin, wall holder, roller stand"],[P("Standards","มาตรฐาน"),"EN 60601-1, EN 60601-2-41"]],pts:[P("280° rotatable head and a large range of movement.","หัวโคมหมุนได้ 280° และเคลื่อนที่ได้กว้าง"),P("Robust flexible arm for positional accuracy.","แขนยืดหยุ่นแข็งแรง ตำแหน่งแม่นยำ"),P("Sealed casing, low energy consumption.","ตัวเรือนปิด ใช้พลังงานต่ำ")],best:P("Medical examinations and bedside use in intensive care.","การตรวจทางการแพทย์และข้างเตียงในผู้ป่วยหนัก"),mods:["visiano", "where"],vids:[],docs:[],u:"https://www.derungs.swiss/en/products/examination-lighting/visiano-10.html"},
+ {id:"n50",n:"Halux N50",cat:P("Examination light","ไฟตรวจ"),tag:P("The premium Halux: up to 50,000 lx, three colour temperatures and 5-stage dimming.","Halux รุ่นพรีเมียม: สว่างถึง 50,000 lx 3 อุณหภูมิสี และหรี่ 5 ระดับ"),imgs:["prod2/hx_doctor.jpg", "prod2/hx_arm.jpg", "prod2/hx_n50head.jpg", "prod2/hx_eye.jpg"],specs:[[P("Illuminance","ความสว่าง"),"up to 50,000 lx at 0.5 m"],[P("Light field D10","ลำแสง D10"),"Ø 18 cm at 0.5 m"],[P("Colour temperature","อุณหภูมิสี"),P("Fixed 4400 K; N50-3 models: 3300 / 3800 / 4400 K","คงที่ 4400 K; รุ่น N50-3: 3300 / 3800 / 4400 K")],[P("Colour rendering Ra","ดัชนีสี Ra"),"93 (2020 brochure); 96 (website)"],[P("Dimming","การหรี่แสง"),P("5-stage dimming (optional)","หรี่ 5 ระดับ (ทางเลือก)")],[P("Control","การควบคุม"),P("Membrane keypad on the head, or rocker switch (I/0)","แผงปุ่มที่หัวโคม หรือสวิตช์โยก (I/0)")],[P("Arm","แขน"),P("Flex arm (SX) or spring-balanced arm (FX)","แขนยืดหยุ่น (SX) หรือแขนสปริง (FX)")],[P("Power supply","แหล่งจ่ายไฟ"),P("Integrated power supply","ตัวจ่ายไฟในตัว")],[P("Protection","การป้องกัน"),"IP 20 (head)"],[P("Accessories","อุปกรณ์เสริม"),P("Standard wall rail system, extension arm, table clamp, universal mount, rail mount, wall bracket, pipe mount, roller stand","รางผนังมาตรฐาน แขนต่อ ตัวหนีบโต๊ะ ตัวยึดอเนกประสงค์ ตัวยึดราง ขายึดผนัง ตัวยึดท่อ ขาตั้งล้อเลื่อน")],[P("Variants","รุ่นย่อย"),"N50-1 P SX, N50-3 P SX, N50-1 P FX, N50-3 P FX"],[P("Standards","มาตรฐาน"),"EN 60601-1, EN 60601-2-41"],[P("Thai registration","การขึ้นทะเบียนในไทย"),P("Import notification 65-2-3-2-0004046 (Class I). Verify on the certificate.","ใบรับจดแจ้งนำเข้า 65-2-3-2-0004046 (Class I) ตรวจสอบกับใบรับจดแจ้งอีกครั้ง")]],pts:[P("Redesign of a classic: Halux has been a reliable medical light source for three decades, in a minimalist form with typical Swiss care for detail.","ออกแบบใหม่จากรุ่นคลาสสิก: Halux เป็นแหล่งกำเนิดแสงการแพทย์ที่เชื่อถือได้มาสามทศวรรษ ดีไซน์เรียบง่ายและพิถีพิถันแบบสวิส"),P("Perfect colour rendering: the light colour is chosen for precise and safe diagnoses.","สีแสงเหมาะสำหรับการวินิจฉัยที่แม่นยำและปลอดภัย"),P("Intuitive operation: the membrane keypad is within easy reach on the head.","ใช้งานง่าย: แผงปุ่มอยู่ในระยะมือบนหัวโคม"),P("Individual light level: 5-stage dimming makes the light easy to adapt.","ปรับความสว่างได้ตามต้องการ: หรี่ 5 ระดับ"),P("Optimal contrast vision: three colour levels (3300 / 3800 / 4400 K) on the N50-3 models give detail and contrast.","มองเห็นคอนทราสต์ดีที่สุด: 3 ระดับสี (3300 / 3800 / 4400 K) ในรุ่น N50-3 ให้รายละเอียดและความคมชัด"),P("Quick cleaning thanks to the closed construction: no cleaning agent gets into the head. Maintenance-free LEDs and high-quality arm systems for safe positioning.","ทำความสะอาดเร็วเพราะโครงสร้างปิด น้ำยาไม่เข้าหัวโคม LED ไม่ต้องบำรุงรักษา และระบบแขนคุณภาพสูงตั้งตำแหน่งได้มั่นคง"),P("The brochure shows a Swiss label, an SQS ISO 13485 badge, an approved-medical-device seal and a 5-year warranty badge (verify the warranty terms).","โบรชัวร์แสดงตรา Swiss, ตรา SQS ISO 13485, ตราอุปกรณ์การแพทย์ที่ได้รับอนุมัติ และตรารับประกัน 5 ปี (ตรวจสอบเงื่อนไขการรับประกัน)")],best:P("General and emergency medicine, dermatology, neonatology, anaesthesia, gynaecology and urology, and intensive care. Spring-arm versions are rated ideal for emergency, examination and intensive care.","เวชปฏิบัติทั่วไปและฉุกเฉิน ผิวหนัง ทารกแรกเกิด วิสัญญี นรีเวชและระบบปัสสาวะ และผู้ป่วยหนัก รุ่นแขนสปริงได้คะแนนเหมาะที่สุดสำหรับฉุกเฉิน การตรวจ และผู้ป่วยหนัก"),mods:["where","visiano","basics"],vids:[],docs:[],u:"https://www.derungs.swiss/en/products/examination-lighting/halux-n50.html"},
+ {id:"n30",n:"Halux N30",cat:P("Examination light","ไฟตรวจ"),tag:P("The base Halux: quality for the budget, 30,000 lx with many arm and mounting options.","Halux รุ่นพื้นฐาน: คุณภาพในงบประมาณ 30,000 lx พร้อมแขนและการติดตั้งหลายแบบ"),imgs:["prod2/hx_gyn.jpg", "prod2/hx_n30head.jpg", "prod2/hx_gynchair.jpg", "prod2/hx_bed.jpg"],specs:[[P("Illuminance","ความสว่าง"),"up to 30,000 lx at 0.5 m"],[P("Light field D10","ลำแสง D10"),"Ø 18 cm at 0.5 m"],[P("Colour temperature","อุณหภูมิสี"),"Fixed 4400 K"],[P("Colour rendering Ra","ดัชนีสี Ra"),"93"],[P("Dimming","การหรี่แสง"),P("Continuously dimmable","หรี่ได้ต่อเนื่อง")],[P("Control","การควบคุม"),P("Membrane keypad on the head","แผงปุ่มที่หัวโคม")],[P("Arm","แขน"),P("Flex arm or spring-balanced arm; head attached from the side or the rear; with or without ankle joint","แขนยืดหยุ่นหรือแขนสปริง ต่อหัวโคมจากด้านข้างหรือด้านหลัง มีหรือไม่มีข้อเท้า")],[P("Power supply","แหล่งจ่ายไฟ"),P("External power supply","ตัวจ่ายไฟภายนอก")],[P("Protection","การป้องกัน"),"IP 20 (head)"],[P("Accessories","อุปกรณ์เสริม"),P("Standard wall rail system, extension arm, table clamp, universal mount, rail mount, wall bracket, pipe mount, roller stand","รางผนังมาตรฐาน แขนต่อ ตัวหนีบโต๊ะ ตัวยึดอเนกประสงค์ ตัวยึดราง ขายึดผนัง ตัวยึดท่อ ขาตั้งล้อเลื่อน")],[P("Variants","รุ่นย่อย"),"N30-1 P SV, SH, SGV, SGH (flex arm), F1 (spring arm)"],[P("Standards","มาตรฐาน"),"EN 60601-1, EN 60601-2-41"],[P("Thai registration","การขึ้นทะเบียนในไทย"),P("Import notification 65-2-3-2-0004046 (Class I). Verify on the certificate.","ใบรับจดแจ้งนำเข้า 65-2-3-2-0004046 (Class I) ตรวจสอบกับใบรับจดแจ้งอีกครั้ง")]],pts:[P("For anyone who wants to watch the budget without giving up quality: a light field of 18 cm and up to 30,000 lx suits everyday work.","สำหรับผู้ที่ต้องการควบคุมงบประมาณแต่ไม่ลดคุณภาพ: ลำแสง 18 ซม. และสว่างถึง 30,000 lx เหมาะกับงานประจำวัน"),P("Several arm systems and mountings: the head can be attached from the side or the rear, with or without an ankle joint.","มีระบบแขนและการติดตั้งหลายแบบ: ต่อหัวโคมจากด้านข้างหรือด้านหลัง มีหรือไม่มีข้อเท้า"),P("Gynaecology: attaches to an examination chair; the brochure photo shows a Schmitz chair. Versions SH and SGH are rated ideal for gynaecology and urology.","นรีเวช: ติดกับเก้าอี้ตรวจได้ ภาพในโบรชัวร์แสดงเก้าอี้ Schmitz รุ่น SH และ SGH ได้คะแนนเหมาะที่สุดสำหรับนรีเวชและระบบปัสสาวะ"),P("Patient care and intensive care: dimmable light, various mounting options, robust and easy to clean. The F1 spring-arm version is rated ideal for intensive care.","การดูแลผู้ป่วยและผู้ป่วยหนัก: หรี่แสงได้ ติดตั้งได้หลายแบบ ทนทานและทำความสะอาดง่าย รุ่น F1 แขนสปริงได้คะแนนเหมาะที่สุดสำหรับผู้ป่วยหนัก"),P("Closed construction for quick cleaning, maintenance-free LEDs.","โครงสร้างปิดทำความสะอาดเร็ว LED ไม่ต้องบำรุงรักษา")],best:P("Examination rooms, gynaecology and urology, bedside and intensive care, general practice.","ห้องตรวจ นรีเวชและระบบปัสสาวะ ข้างเตียงและผู้ป่วยหนัก เวชปฏิบัติทั่วไป"),mods:["where","visiano","basics"],vids:[],docs:[],u:"https://www.derungs.swiss/en/products/examination-lighting/halux-n30.html"},
+ {id:"opticlux",n:"Opticlux",cat:P("Magnifier light","ไฟแว่นขยาย"),tag:P("Magnifier light with 3.5 dioptres and an optional Wood light.","ไฟแว่นขยาย 3.5 ไดออปเตอร์ พร้อมตัวเลือกแสง Wood"),imgs:["prod/opticlux.jpg"],specs:[[P("Illuminance","ความสว่าง"),"6,000 lx at 0.15 m"],[P("Colour temperature","อุณหภูมิสี"),"6500 K; optional 365 nm Wood light"],[P("Colour rendering Ra","ดัชนีสี Ra"),"95 (R9 91)"],[P("Lens","เลนส์"),"Ø 160 mm, 3.5 dioptres"],[P("Control","การควบคุม"),"Membrane switch on the head"],[P("Arm","แขน"),"Reach up to 142 cm"],[P("Mounting","การติดตั้ง"),"Ceiling, pin (rail), table clamp"],[P("Standards","มาตรฐาน"),"EN 60601-1"]],pts:[P("Two modes in one light: daylight and Wood light, no need to darken the room.","สองโหมดในโคมเดียว: แสงกลางวันและแสง Wood ไม่ต้องปิดไฟห้อง"),P("Scratch-resistant lens and spring-balanced arm.","เลนส์ทนรอยขีดข่วนและแขนสปริงถ่วงสมดุล")],best:P("Dermatology, veterinary and forensic examination.","ผิวหนัง สัตวแพทย์ และนิติเวช"),mods:["where", "basics"],vids:[],docs:[],u:"https://www.derungs.swiss/en/products/magnifier-luminaires/opticlux.html"},
+ {id:"opticluxhand",n:"Opticlux Hand",cat:P("Magnifier light","ไฟแว่นขยาย"),tag:P("Portable magnifier light with a rechargeable battery.","ไฟแว่นขยายแบบพกพา แบตเตอรี่ชาร์จได้"),imgs:["prod/opticlux_hand.jpg"],specs:[[P("Illuminance","ความสว่าง"),"8,000 lx at 0.15 m"],[P("Colour temperature","อุณหภูมิสี"),"6500 K; optional Wood light"],[P("Colour rendering Ra","ดัชนีสี Ra"),"95 (R9 93)"],[P("Lens","เลนส์"),"Ø 160 mm"],[P("Battery","แบตเตอรี่"),"Up to 3 h, USB-C charging"],[P("Control","การควบคุม"),"Touch panel on the handle, dimmable"],[P("Standards","มาตรฐาน"),"EN 60601-1"]],pts:[P("Red Dot award; handle suits left- and right-handed users.","รางวัล Red Dot ด้ามจับเหมาะกับผู้ใช้ถนัดซ้ายและขวา"),P("No pre-heating; charging station as accessory.","ไม่ต้องรอวอร์มอัพ มีแท่นชาร์จเป็นอุปกรณ์เสริม")],best:P("Dermatology and veterinary examination, whole-body checks.","การตรวจผิวหนังและสัตวแพทย์ การตรวจทั้งตัว"),mods:["where", "basics"],vids:[],docs:[],u:"https://www.derungs.swiss/en/products/magnifier-luminaires/opticlux-hand.html"},
+ {id:"teno",n:"TENO arm",cat:P("Arm system","ระบบแขน"),tag:P("Premium Swiss steel arm for surgical lights, screens and examination lights.","แขนเหล็กพรีเมียมสไตล์สวิสสำหรับไฟผ่าตัด จอ และไฟตรวจ"),imgs:["arm/teno_c.jpg", "arm/teno_cduo.jpg", "arm/teno_wduo.jpg", "arm/teno_fduo.jpg", "arm/teno_move.jpg"],specs:[[P("Used with","ใช้กับ"),"Triango 100 / 130; also flat screens and patient multimedia"],[P("Material","วัสดุ"),P("High-quality steel rods","แกนเหล็กคุณภาพสูง")],[P("Max load","โหลดสูงสุด"),"up to 30 Nm"],[P("Reach","ระยะเอื้อม"),"152 cm"],[P("Joints","ข้อต่อ"),P("360° rotation; +45° up, −65° down; spring relief","หมุน 360°; ขึ้น +45° ลง −65°; สปริงช่วยพยุง")],[P("Weight","น้ำหนัก"),"about 17.5 kg net"],[P("Mounting","การติดตั้ง"),P("Ceiling, wall, mobile","เพดาน ผนัง เคลื่อนที่")],[P("Standards","มาตรฐาน"),"EN 60601-1"]],pts:[P("Durable and hygienic steel construction.","โครงเหล็กทนทานและถูกสุขลักษณะ"),P("Optimal hold: spring-relieved joints keep the set position.","ยึดตำแหน่งได้ดี: ข้อต่อที่มีสปริงช่วยพยุงรักษาตำแหน่งที่ตั้งไว้"),P("Highest mobility with a 152 cm reach.","เคลื่อนที่ได้สูงสุด ระยะเอื้อม 152 ซม.")],best:P("Surgical lights, dual ceiling systems, medical screens.","ไฟผ่าตัด ระบบเพดานคู่ จอทางการแพทย์"),mods:["arms", "family"],vids:[],docs:[],u:"https://www.derungs.swiss/en/products/arm-solutions/teno.html"},
+ {id:"viso",n:"VISO arm",cat:P("Arm system","ระบบแขน"),tag:P("Proven aluminium arm with an integrated converter for examination lights.","แขนอะลูมิเนียมที่พิสูจน์แล้ว พร้อมตัวแปลงไฟในตัวสำหรับไฟตรวจ"),imgs:["arm/viso_c.jpg", "arm/viso_p.jpg", "arm/viso_f.jpg", "arm/viso_dims.jpg"],specs:[[P("Used with","ใช้กับ"),"Visiano 20 and 10 examination lights"],[P("Material","วัสดุ"),P("Durable aluminium rods","แกนอะลูมิเนียมทนทาน")],[P("Max load","โหลดสูงสุด"),"max 10 Nm"],[P("Weight","น้ำหนัก"),"about 1.4 kg net"],[P("Joints","ข้อต่อ"),P("Several spring-loaded friction joints; spring assembly and friction discs","ข้อต่อฟริกชันแบบสปริงหลายตัว; ชุดสปริงและแผ่นฟริกชัน")],[P("Mounting","การติดตั้ง"),P("Ceiling; pin with wall rail; pin with roller stand","เพดาน; พินกับรางผนัง; พินกับขาตั้งล้อเลื่อน")],[P("Standards","มาตรฐาน"),"EN 60601-1"]],pts:[P("Effortless, secure positioning.","ปรับตำแหน่งง่ายและมั่นคง"),P("Integrated converter, so no separate power supply to place.","มีตัวแปลงไฟในตัว ไม่ต้องหาที่วางอะแดปเตอร์"),P("Very light at about 1.4 kg.","เบามากประมาณ 1.4 กก.")],best:P("Examination rooms, bedside use, practice carts.","ห้องตรวจ ข้างเตียง รถเข็นในคลินิก"),mods:["arms", "visiano"],vids:[],docs:[],u:"https://www.derungs.swiss/en/products/arm-solutions/viso.html"},
+ {id:"battery",n:"Battery pack",cat:P("Arm system","ระบบแขน"),tag:P("Mobile power for Triango on a roller stand (UPSmed pack).","พลังงานสำหรับเคลื่อนที่ของ Triango บนขาตั้งล้อเลื่อน (UPSmed pack)"),imgs:["arm/battery.jpg"],specs:[[P("Used with","ใช้กับ"),"Triango 100 and 60 (battery versions)"],[P("Mounting","การติดตั้ง"),"Roller stand"],[P("Notes","หมายเหตุ"),"See the English flyer for technical data"]],pts:[P("Lets the surgical light move between rooms without a mains cable.","ย้ายไฟผ่าตัดระหว่างห้องได้โดยไม่ต้องใช้สายไฟ")],best:P("Emergency, ambulatory and mobile treatment.","ฉุกเฉิน ผู้ป่วยนอก และการรักษาเคลื่อนที่"),mods:["family"],vids:[],docs:["Produktflyer_BATTERY-TRIANGO_EN-web"],u:"https://www.derungs.swiss/en/products/battery.html"}
+];
+const PINS={"treatment": [30.37, 32.27], "emergency": [45.28, 32.27], "examination": [59.79, 32.27], "orprep": [75.98, 32.27], "icu": [90.33, 32.27]};
+const LINK={"IRIS LED":"iris","Triango 130":"t130","Triango 100":"t100","Triango 80":"t80","Triango 60":"t60","Halux N50":"n50","Halux N30":"n30","Visiano 20":"v20","Visiano 10-1":"v10","Opticlux":"opticlux"};
+const FIMG={
+ spot:["pimg/t130_duo.jpg","img/2.jpg","prod2/si_cover.jpg","img/3.jpg","img/7.jpg",null,"img/1.jpg","img/6.jpg","arm/teno_move.jpg"],
+ arms:["arm/teno_c.jpg","arm/teno_cduo.jpg","arm/viso_c.jpg","prod2/v20_joint.jpg","arm/viso_f.jpg",null],
+ trust:["fac2/history.jpg","fac2/waldmann.jpg",null,"fac2/swiss.jpg","fac2/assembly.jpg",null,null,null,"fac2/station.jpg","fac2/bench.jpg"],
+ family:["img/7.jpg","pimg/t130_c.jpg","prod/triango100w.jpg","pimg/t80_c.jpg","pimg/t60_c.jpg","img/2.jpg","prod/triango100duo.jpg","arm/teno_c.jpg",null],
+ visiano:["prod2/v20_doc.jpg",null,"prod2/v20_head.jpg",null,"prod2/v20_joint.jpg","prod2/v20_360.jpg","prod2/v20_sani.jpg","prod2/v20_ceil.jpg","prod/visiano_10.jpg","prod2/v20_ped.jpg"],
+ operation:["img/3.jpg","img/1.jpg",null,null,"prod/triango100f.jpg",null,"pimg/t80_head.jpg"],
+ cleaning:[null,null,null,null,null,"pimg/t80_handle.jpg"],
+ head:[null,"img/9.jpg",null,"img/2.jpg"],
+ ceiling:["img/4.jpg"],
+ wallfloor:["prod/triango100w.jpg",null,null,null,null,"prod/triango100f.jpg"],
+ basics:[null,null,null,"prod2/hx_temps.jpg","prod2/hx_eye.jpg",null,null,"wp/examination.jpg"],
+ range:["img/7.jpg",null,"prod/triango100duo.jpg",null,null,"pimg/t80_head.jpg"],
+ oem:[null,null,"prod2/hx_gyn.jpg",null,"arm/viso_p.jpg"],
+ data:["img/2.jpg"]};
+const PIMG={
+ t130:["pimg/t130_head.jpg","img/2.jpg",null,"pimg/t130_duo.jpg"],t130duo:["pimg/t130_duo.jpg","img/3.jpg","img/1.jpg","img/6.jpg"],
+ t100:["pimg/t100_head.jpg","prod/triango100duo.jpg","pimg/t80_handle.jpg","prod2/si_head.jpg"],t80:[null,null,"pimg/t80_handle.jpg",null],t60:["pimg/t60_head.jpg",null,"pimg/t60_use.jpg"],
+ v20:[null,"prod2/v20_sani.jpg",null,"prod2/v20_cdisplay.jpg"],
+ n50:["prod2/hx_doctor.jpg","prod2/hx_eye.jpg","prod2/hx_keypad.jpg","prod2/hx_dim.jpg","prod2/hx_temps.jpg","prod2/hx_arm.jpg","prod2/hx_n50head.jpg"],
+ n30:[null,"prod2/hx_n30head.jpg","prod2/hx_gynchair.jpg","prod2/hx_bed.jpg",null],
+ teno:["arm/teno_c.jpg","arm/teno_move.jpg",null],viso:["prod2/v20_joint.jpg","arm/viso_c.jpg",null]};
+const TORM=[
+ {k:"130-3",n:"Triango 130-3",lux:130000,ct:"sel",fld:"16 / 20 / 25",ra:96,w:null,vs:["F","C","W","C Duo"],feat:null,reg:null,notes:""},
+ {k:"100-1",n:"Triango 100-1",lux:100000,ct:"4700",fld:"18",ra:95,w:40,vs:["F","C","W","C Duo"],feat:1,reg:"65-2-3-2-0004046"},
+ {k:"100-3",n:"Triango 100-3",lux:100000,ct:"sel",fld:"18",ra:95,w:40,vs:["F","C","W","C Duo"],feat:1,reg:"65-2-3-2-0004046"},
+ {k:"80",n:"Triango 80",lux:80000,ct:"4500",fld:"18",ra:95,w:32,vs:["C","W","F"],feat:null,reg:"65-2-3-2-0004046"},
+ {k:"60-1",n:"Triango 60-1",lux:60000,ct:"4700",fld:"18 / 23 / 25",ra:94,w:null,vs:["F","C","W"],feat:null,reg:null},
+ {k:"60-3",n:"Triango 60-3",lux:60000,ct:"sel",fld:"18 / 23 / 25",ra:94,w:null,vs:["F","C","W"],feat:null,reg:null}];
+TORM.push({k:"IRIS",pre:"IRIS LED",n:"IRIS LED",lux:50000,ct:"4300",ctn:1,fld:"17",ra:95,w:null,vs:["C","W","F","C Duo"],feat:"iris",reg:null});
+const TORV={"C":["Ceiling version","แบบติดเพดาน"],"W":["Wall version (side wall mounting)","แบบติดผนังด้านข้าง"],"F":["Rolling stand with cable","แบบตั้งพื้นล้อเลื่อน มีสายไฟ"],"C Duo":["Ceiling version with dual head system","แบบติดเพดานระบบสองหัวโคม"]};
+const VIDEOS=[
+ {t:"TRIANGO 100 Surgical Light - Full Product Demonstration",u:"https://www.youtube.com/watch?v=klUXyxErCk4",k:P("Demo","สาธิต"),m:["family","operation","range"]},
+ {t:"Swiss-Made medical lights: Behind the scenes at Derungs - TRIANGO 100",u:"https://www.youtube.com/watch?v=f0TvFNbUovY",k:P("Behind the scenes","เบื้องหลัง"),m:["family"]},
+ {t:"TRIANGO 130 - Making of",u:"https://www.youtube.com/watch?v=TgkzOy0VmGE",k:P("Making of","เบื้องหลัง"),m:["family"]},
+ {t:"TRIANGO 130 Duo - Experience Report Dr. Fritsche",u:"https://www.youtube.com/watch?v=QxIGt0evrSA",k:P("Experience report","ประสบการณ์ผู้ใช้"),m:["family"]},
+ {t:"TRIANGO 80 - Experience Report Dr. Dr. Hager",u:"https://www.youtube.com/watch?v=5_IrrOkioe8",k:P("Experience report","ประสบการณ์ผู้ใช้"),m:["family"]},
+ {t:"VISIANO 20 - Product demonstration",u:"https://www.youtube.com/watch?v=hM2RypnHJ7U",k:P("Demo","สาธิต"),m:["visiano"]},
+ {t:"Swiss-Made medical lights: Behind the scenes at Derungs - VISIANO 20",u:"https://www.youtube.com/watch?v=-oUmkCifkvA",k:P("Behind the scenes","เบื้องหลัง"),m:["visiano"]},
+ {t:"Interview with Walter Derungs",u:"https://www.youtube.com/watch?v=vKqDkhCEeBA",k:P("Interview","สัมภาษณ์"),m:[]}
+];
+const vidCard=v=>`<a class="vid" href="${v.u}" target="_blank" rel="noopener"><span class="thumb"><img src="yt/${v.u.split("v=")[1]}.jpg" alt="" loading="lazy"><span class="play">&#9654;</span></span><span class="tag">${T(v.k)}</span><span>${v.t}</span><span class="go">&#9654; YouTube &#8599;</span></a>`;
+
+/* ---------- Triango 130 Duo ceiling hero: procedural Three.js model (stylised from the product photos) ---------- */
+const Hero=(()=>{
+  let R,S,Cam,arms=[],ready=false,failed=false,tOn=0,on=true,last=0,visible=true,isDark=false,mx=0,loop=0;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+  const W=560,H=436;
+  function tex(stops,w,h,vertical){const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");
+    const gr=vertical?g.createLinearGradient(0,0,0,h):g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);
+    stops.forEach(a=>gr.addColorStop(a[0],a[1]));g.fillStyle=gr;g.fillRect(0,0,w,h);return new THREE.CanvasTexture(c)}
+  const std=(c,r,m)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m||0});
+  function lobe(R0,a){const sh=new THREE.Shape();for(let i=0;i<=96;i++){const th=i/96*Math.PI*2,r=R0*(1+a*Math.cos(3*(th-Math.PI/2)));
+    const x=r*Math.cos(th),y=r*Math.sin(th);i?sh.lineTo(x,y):sh.moveTo(x,y)}return sh}
+  function cyl(rt,rb,h,mat,seg){return new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||20),mat)}
+  const M={};
+  function shared(){
+    M.white=std(0xf0f2f4,.42);M.grey=std(0x8a929c,.5,.15);M.plate=std(0x59616b,.55,.2);M.ring=std(0xb9bec6,.4,.2);
+    M.lens=new THREE.MeshStandardMaterial({color:0xaab8cc,roughness:.1,transparent:true,opacity:.22});
+    M.glow=tex([[0,"rgba(255,255,255,1)"],[.35,"rgba(255,255,255,.35)"],[1,"rgba(255,255,255,0)"]],64,64,false);
+    M.coneAlpha=tex([[0,"#ffffff"],[1,"#000000"]],4,64,true);
+    M.poolTex=tex([[0,"rgba(255,255,255,1)"],[.6,"rgba(255,255,255,.5)"],[1,"rgba(255,255,255,0)"]],128,128,false);
+    M.ledPos=[];[90,210,330].forEach(a=>{const r=a*Math.PI/180;M.ledPos.push([Math.cos(r)*.76,Math.sin(r)*.76,0]);});
+    [90,210,330].forEach(a=>{const r=a*Math.PI/180;M.ledPos.push([Math.cos(r)*.42,Math.sin(r)*.42,1]);});
+    [30,150,270].forEach(a=>{const r=a*Math.PI/180;M.ledPos.push([Math.cos(r)*.22,Math.sin(r)*.22,0]);});
+  }
+  const ex=(sh,d,bev)=>new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:!!bev,bevelThickness:.05,bevelSize:.05,bevelSegments:3,curveSegments:1});
+
+  // one arm of the Duo: hub -> arm -> elbow -> arm -> drop -> head with 9 LEDs, light cone, floor pool and dust
+  function makeArm(parent,dir,phase,delay){
+    const o={dir,phase,delay,leds:[]};
+    o.swing=new THREE.Group();o.swing.position.y=1.2;o.swing.rotation.y=dir<0?Math.PI:0;parent.add(o.swing);
+    const a1=cyl(.075,.075,1.25,M.white);a1.rotation.z=Math.PI/2;a1.position.x=.625;o.swing.add(a1);
+    o.elbow=new THREE.Group();o.elbow.position.x=1.25;o.swing.add(o.elbow);
+    o.elbow.add(new THREE.Mesh(new THREE.SphereGeometry(.15,20,16),M.white));
+    const a2=cyl(.075,.075,1.2,M.white);a2.rotation.z=Math.PI/2;a2.position.x=.6;o.elbow.add(a2);
+    const yoke=new THREE.Group();yoke.position.x=1.2;o.elbow.add(yoke);
+    yoke.add(new THREE.Mesh(new THREE.SphereGeometry(.09,20,16),M.white));
+    const drop=cyl(.06,.06,.75,M.white);drop.position.y=-.375;yoke.add(drop);
+    const hg=new THREE.Group();hg.position.y=-1.2;hg.scale.setScalar(1.45);yoke.add(hg);o.headG=hg;
+    const inner=new THREE.Group();inner.rotation.x=Math.PI/2;hg.add(inner);        // +Z (lamp face) points down
+    inner.add(new THREE.Mesh(ex(lobe(.62,.42),.16,true),M.white));
+    const pl=new THREE.Mesh(ex(lobe(.6,.42),.02),M.plate);pl.position.z=.22;inner.add(pl);
+    const lens=new THREE.Mesh(ex(lobe(.67,.42),.03),M.lens);lens.position.z=.25;inner.add(lens);
+    const stem=cyl(.05,.05,.8,M.grey);stem.rotation.x=Math.PI/2;stem.position.z=-.4;inner.add(stem);
+    const hand=cyl(.065,.065,.62,M.grey);hand.rotation.x=Math.PI/2;hand.position.set(.2,-.02,.58);inner.add(hand);
+    M.ledPos.forEach(q=>{
+      const g=new THREE.Group();g.position.set(q[0],q[1],.27);inner.add(g);
+      const ring=cyl(.17,.19,.05,M.ring);ring.rotation.x=Math.PI/2;g.add(ring);
+      const m=new THREE.MeshStandardMaterial({color:0x222831,emissive:q[2]?0x86bfff:0xfff3df,emissiveIntensity:0,roughness:.3});
+      const d=new THREE.Mesh(new THREE.CircleGeometry(.135,28),m);d.position.z=.03;g.add(d);
+      const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:M.glow,color:q[2]?0x6fb2ff:0xffe2a8,transparent:true,opacity:0,depthWrite:false}));
+      sp.scale.set(.95,.95,1);sp.position.z=.12;g.add(sp);
+      o.leds.push({m,sp,blue:!!q[2]});
+    });
+    o.light=new THREE.PointLight(0xfff0d8,0,7);o.light.position.set(0,-.7,0);hg.add(o.light);
+    o.coneM=new THREE.MeshBasicMaterial({color:0xfff0c4,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,alphaMap:M.coneAlpha});
+    const cone=new THREE.Mesh(new THREE.CylinderGeometry(.5,1.25,2.3,40,1,true),o.coneM);cone.position.y=-1.55;hg.add(cone);
+    o.poolM=new THREE.MeshBasicMaterial({color:0xfff0c4,transparent:true,opacity:0,depthWrite:false,map:M.poolTex});
+    const pool=new THREE.Mesh(new THREE.CircleGeometry(1.45,48),o.poolM);pool.rotation.x=-Math.PI/2;pool.position.y=-2.72;hg.add(pool);
+    const N=50;o.dustP=new Float32Array(N*3);
+    for(let i=0;i<N;i++){const y=-Math.random()*2.2-.45,rr=(.5+.75*(-y-.45)/2.2)*Math.sqrt(Math.random())*.9,a=Math.random()*6.283;
+      o.dustP[i*3]=Math.cos(a)*rr;o.dustP[i*3+1]=y;o.dustP[i*3+2]=Math.sin(a)*rr;}
+    const dg=new THREE.BufferGeometry();dg.setAttribute("position",new THREE.BufferAttribute(o.dustP,3));
+    o.dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xffffff,size:.04,transparent:true,opacity:0,depthWrite:false}));
+    hg.add(o.dust);
+    return o;
+  }
+
+  function build(){
+    S=new THREE.Scene();
+    Cam=new THREE.PerspectiveCamera(36,W/H,.1,60);Cam.position.set(0,-4.4,11.2);
+    S.add(new THREE.HemisphereLight(0xffffff,0x8896a8,1.0));
+    const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(3,5,7);S.add(dl);
+    shared();
+    const canopy=cyl(.6,.55,.2,M.white,40);canopy.position.y=2.3;S.add(canopy);
+    const tube=cyl(.1,.1,1.1,M.white);tube.position.y=1.75;S.add(tube);
+    const hub=new THREE.Mesh(new THREE.BoxGeometry(.5,.4,.5),M.white);hub.position.y=1.2;S.add(hub);
+    arms=[makeArm(S,-1,0,0),makeArm(S,1,1.7,.55)];     // Duo: two independently positioned heads
+    const pr=Math.min(devicePixelRatio||1,2);
+    R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(pr);R.setSize(W,H,false);
+    R.domElement.setAttribute("role","img");R.domElement.setAttribute("aria-label","Animated Triango 130 Duo ceiling surgical light");
+    new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(R.domElement);
+  }
+
+  function theme(){
+    try{const c=getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number);isDark=(c[0]*.3+c[1]*.59+c[2]*.11)<110;}catch(e){}
+    if(!ready)return;
+    const bl=isDark?THREE.AdditiveBlending:THREE.NormalBlending;
+    arms.forEach(o=>{[o.coneM,o.poolM].forEach(m=>{m.blending=bl;m.needsUpdate=true});
+      o.leds.forEach(l=>{l.sp.material.blending=bl;l.sp.material.needsUpdate=true});
+      o.dust.material.color.set(isDark?0xffffff:0xc08a1e);});
+    if(reduce){update(0);R.render(S,Cam)}
+  }
+
+  function update(t){
+    arms.forEach((o,ai)=>{
+      const tt=Math.max(0,tOn-o.delay*.3);
+      o.leds.forEach((l,i)=>{let v=ease((tt*3-i*.18)/.8);if(l.blue)v*=.88+.12*Math.sin(t*1.4+i+ai);
+        l.m.emissiveIntensity=v*1.8;l.sp.material.opacity=v*(isDark?.7:.45);});
+      o.coneM.opacity=ease((tt-.3)/.6)*(isDark?.26:.2)*(.94+.06*Math.sin(t*2.1+ai));
+      o.poolM.opacity=ease((tt-.4)/.6)*(isDark?.55:.4);
+      o.light.intensity=ease(tt)*1.1;
+      o.dust.material.opacity=ease((tt-.5)/.5)*(isDark?.7:.55);
+      if(!reduce){
+        o.swing.rotation.y=(o.dir<0?Math.PI:0)+Math.sin(t*.33+o.phase)*.18;
+        o.elbow.rotation.y=-.5*o.dir*-1+Math.sin(t*.33+1.2+o.phase)*.26;
+        o.headG.rotation.y=Math.sin(t*.5+o.phase)*.4;o.headG.rotation.z=Math.sin(t*.37+.6+o.phase)*.05;
+        const p=o.dustP;for(let i=0;i<p.length;i+=3){p[i+1]-=.003+(i%7)*.0006;if(p[i+1]<-2.65)p[i+1]=-.45;}
+        o.dust.geometry.attributes.position.needsUpdate=true;
+      }else{o.swing.rotation.y=(o.dir<0?Math.PI:0)+.1;o.elbow.rotation.y=.5;o.headG.rotation.y=.15*o.dir;}
+    });
+    if(!reduce)Cam.position.x=mx*1.1;
+    Cam.lookAt(0,-.7,0);
+  }
+  function frame(now){
+    loop=requestAnimationFrame(frame);
+    if(!visible||document.hidden||!R.domElement.isConnected)return;
+    const t=now/1000,dt=Math.min(.05,t-(last||t));last=t;
+    tOn=Math.max(0,Math.min(1,tOn+(on?1:-1)*dt/3.2));
+    update(t);R.render(S,Cam);
+  }
+  return{
+    on:()=>on,
+    mount(el){
+      if(failed||!el)return;
+      if(!ready){
+        if(!window.THREE){failed=true;return;}
+        try{build();ready=true;
+          addEventListener("pointermove",e=>{mx=(e.clientX/innerWidth-.5)*2},{passive:true});
+          matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>setTimeout(theme,50));
+          new MutationObserver(()=>setTimeout(theme,50)).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+        }catch(e){failed=true;return;}
+        if(reduce)tOn=1;
+      }
+      el.textContent="";el.appendChild(R.domElement);theme();
+      if(reduce){update(0);R.render(S,Cam)}else if(!loop){loop=requestAnimationFrame(frame)}
+    },
+    toggle(){on=!on;if(reduce&&ready){tOn=on?1:0;update(0);R.render(S,Cam)}}
+  };
+})();
+
+M.forEach(m=>(FIMG[m.id]||[]).forEach((src,i)=>{if(src&&m.pts&&m.pts[i])m.pts[i].img=src}));
+PRODUCTS.forEach(x=>(PIMG[x.id]||[]).forEach((src,i)=>{if(src&&x.pts[i])x.pts[i].img=src}));
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s), app=$("#app");
+let st={theme:"auto",fs:1,lang:"en",role:"all",view:"home",tab:"learn",qi:0,picked:null,score:0,done:false,scores:{},name:""};
+const L=()=>st.lang==="th"?"t":"e";
+const T=o=>o[L()];
+function load(){try{const d=JSON.parse(localStorage.getItem("derungs-academy")||"{}");
+  if(d.lang)st.lang=d.lang; if(d.theme)st.theme=d.theme; if(d.fs)st.fs=d.fs; if(d.role)st.role=d.role; if(d.scores)st.scores=d.scores; if(d.name)st.name=d.name;}catch(e){}}
+function save(){try{localStorage.setItem("derungs-academy",JSON.stringify({theme:st.theme,fs:st.fs,lang:st.lang,role:st.role,scores:st.scores,name:st.name}))}catch(e){}}
+const visible=()=>M.filter(m=>st.role==="all"||m.roles.includes(st.role));
+const passedOf=m=>(st.scores[m.id]||0)>=70;
+
+function effDark(){const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+function hdr(){const d=effDark();const b=$("#dn");b.textContent=(d?"☾ ":"☀ ")+T(d?UI.night:UI.day);b.setAttribute("aria-pressed",d);b.setAttribute("aria-label",T(UI.modeL));
+  $("#fsm").setAttribute("aria-label",T(UI.fsS));$("#fsp").setAttribute("aria-label",T(UI.fsL));}
+function applyPrefs(){const r=document.documentElement;if(st.theme==="auto")delete r.dataset.theme;else r.dataset.theme=st.theme;r.style.setProperty("--fs",st.fs);hdr();}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>setTimeout(hdr,60));
+function setLang(l){st.lang=l;document.documentElement.lang=l;
+  $("#l-en").setAttribute("aria-pressed",l==="en");$("#l-th").setAttribute("aria-pressed",l==="th");save();hdr();render();}
+
+/* ---------- views ---------- */
+function home(){
+  const mods=visible(), done=mods.filter(passedOf).length, pct=Math.round(done/mods.length*100);
+  const chips=Object.keys(UI.roles).map(r=>`<button data-role="${r}" aria-pressed="${st.role===r}">${T(UI.roles[r])}</button>`).join("");
+  const cards=mods.map(m=>{const sc=st.scores[m.id];
+    return `<button class="card" data-mod="${m.id}"><h3>${T(m.t)}</h3><p>${T(m.s)}</p>
+    <div class="meta"><span class="tag">${m.min} ${T(UI.min)}</span>
+    ${m.roles.filter(r=>r!=="all").map(r=>`<span class="tag">${T(UI.roles[r])}</span>`).join("")}
+    ${sc!=null?`<span class="tag ${sc>=70?"ok":""}">${sc>=70?T(UI.passed)+" · ":""}${sc}%</span>`:""}</div></button>`}).join("");
+  const cert=(done===mods.length&&st.role!=="all")?`<section class="cert"><h2>${T(UI.certT)}</h2><p>${T(UI.certP)}</p>
+    <input id="nm" type="text" value="${st.name.replace(/"/g,"&quot;")}" placeholder="${T(UI.certN)}" aria-label="${T(UI.certN)}">
+    <div class="name" id="cn">${st.name||"&nbsp;"}</div><div>${T(UI.certL)} <b>${T(UI.roles[st.role])}</b></div></section>`:"";
+  return `<div class="band"><img src="fac2/earthline.png" alt="EARTHLINE"><span><b>${T(UI.elB)}</b><span>${T(UI.elT)}</span></span></div><section class="hero"><div><h1>${T(UI.heroT)}</h1><p>${T(UI.heroP)}</p></div>
+    <div class="stage"><div id="hero3d"><svg class="beam" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="16" r="12" fill="var(--primary)"/><path d="M48 30 L8 112 H112 L72 30 Z" fill="var(--beam)" opacity=".8"/></svg></div><button id="lt" class="tb" aria-pressed="${Hero.on()}">${T(Hero.on()?UI.lightOff:UI.lightOn)}</button></div></section>
+    <button class="feat" data-mod="spot"><img src="pimg/t130_duo.jpg" alt=""><span><b>${T(UI.featT)}</b><span>${T(UI.featP)}</span></span></button><div class="strip">${TRUST.map(t=>`<div><b>${t[0]}</b><span>${T(t[1])}</span></div>`).join("")}</div><img class="banner" src="img/10.jpg" alt="Triango in an operating room"><div class="filters"><div class="seg" role="group" aria-label="Role">${chips}</div>
+    <div class="prog"><div class="t"><span>${done} ${T(UI.of)} ${mods.length} ${T(UI.modules)} ${T(UI.passed)}</span><span>${pct}%</span></div><div class="track"><div class="fill" style="width:${pct}%"></div></div></div></div>
+    <div class="grid">${cards}</div>${cert}<section style="margin-top:32px"><h2 style="font-size:1.5rem">${T(UI.prodT)}</h2><p style="color:var(--muted);max-width:60ch">${T(UI.prodP)}</p><div class="pgrid">${PRODUCTS.map(x=>`<button class="pt" data-prod="${x.id}"><img src="${x.imgs[0]}" alt="" loading="lazy"><b>${x.n}</b><span>${T(x.cat)}</span></button>`).join("")}</div></section><section style="margin-top:32px"><h2 style="font-size:1.5rem">${T(UI.vidT)}</h2><p style="color:var(--muted);max-width:60ch">${T(UI.vidP)}</p><div class="vgrid">${VIDEOS.map(vidCard).join("")}</div></section><section style="margin-top:32px"><h2 style="font-size:1.5rem">${T(UI.dlT)}</h2><p style="color:var(--muted);max-width:60ch">${T(UI.dlP)}</p>${[...new Set(DOCS.map(x=>T(x.c)))].map(cn=>`<h3 style="margin-top:16px;font-size:1.05rem">${cn}</h3><div class="vgrid">${DOCS.filter(x=>T(x.c)===cn).map(x=>`<a class="vid" href="${x.u}" target="_blank" rel="noopener"><span class="tag">PDF · EN</span><span>${T(x.t)}</span><span class="go">&#8599; derungs.swiss</span></a>`).join("")}</div>`).join("")}<p style="margin-top:12px"><a href="https://www.derungs.swiss/en/catalogues-flyers.html" target="_blank" rel="noopener" style="color:var(--primary)">${T(UI.dlAll)} &#8599;</a></p></section><p style="color:var(--muted);font-size:.85rem;margin-top:28px">${T(UI.src)}</p>${closing()}<div class="foot"><img src="fac2/waldmann.jpg" alt="Waldmann Engineers of Light"><span>${T(UI.member)}</span></div>`;
+}
+function product(id){
+  const x=PRODUCTS.find(p=>p.id===id);
+  const mods=x.mods.map(i=>M.find(m=>m.id===i)).filter(Boolean);
+  const vs=x.vids.map(i=>VIDEOS.find(v=>v.u.endsWith(i))).filter(Boolean);
+  const ds=x.docs.map(f=>DOCS.find(d=>d.u.includes(f))).filter(Boolean);
+  return `<div class="prod"><button class="back" data-act="home">${T(UI.back)}</button>
+    <span class="tag">${T(x.cat)}</span><h2>${x.n}</h2><p class="tl">${T(x.tag)}</p>
+    <div class="pfig">${x.imgs.map(i=>`<img src="${i}" alt="${x.n}" loading="lazy">`).join("")}</div>
+    <div class="two"><div><h3>${T(UI.specs)}</h3><div class="tblw"><table><tbody>${x.specs.map(r=>`<tr><th style="width:38%">${T(r[0])}</th><td>${typeof r[1]==="object"?T(r[1]):r[1]}</td></tr>`).join("")}</tbody></table></div></div>
+    <div><h3>${T(UI.why)}</h3><ul class="pts">${x.pts.map(p=>feat(p)).join("")}</ul><h3 style="margin-top:16px">${T(UI.best)}</h3><p style="margin:6px 0 0">${T(x.best)}</p></div></div>
+    ${mods.length?`<h3 style="margin-top:22px">${T(UI.lessons)}</h3><div class="chips">${mods.map(m=>`<button data-mod="${m.id}">${T(m.t)}</button>`).join("")}</div>`:""}
+    ${vs.length?`<h3 style="margin-top:22px">${T(UI.watch)}</h3><div class="vids">${vs.map(vidCard).join("")}</div>`:""}
+    <div class="chips">${ds.map(d=>`<a href="${d.u}" target="_blank" rel="noopener">PDF · ${T(d.t)} &#8599;</a>`).join("")}<a href="${x.u}" target="_blank" rel="noopener">${T(UI.website)} &#8599;</a></div></div>${closing()}`;
+}
+function mod(){
+  const m=M.find(x=>x.id===st.view);
+  const tabs=`<div class="seg tabs" role="group"><button data-tab="learn" aria-pressed="${st.tab==="learn"}">${T(UI.learn)}</button><button data-tab="quiz" aria-pressed="${st.tab==="quiz"}">${T(UI.quiz)}</button></div>`;
+  let body="";
+  if(st.tab==="learn"){
+    body=(m.big?`<img class="bigimg" src="${m.big}" alt="${T(m.t)}" loading="lazy">`:"")+(m.img?`<div class="figs">${m.img.map(i=>`<img src="img/${i}.jpg" alt="Triango ${T(m.t)}" loading="lazy">`).join("")}</div>`:"")+`<ul class="pts">${m.pts.map(p=>feat(p)).join("")}</ul>`;
+    if(m.gallery)body+=`<div class="gal">${m.gallery.map(g=>`<figure><img src="${g.s||("fac2/"+g.f+".jpg")}" alt="${T(g.c)}" loading="lazy"><figcaption>${T(g.c)}</figcaption></figure>`).join("")}</div>`;
+    if(m.widget)body+=`<section class="aw"><h3>${T(UI.awT)}</h3><p style="color:var(--muted);margin:4px 0 10px">${T(UI.awP)}</p><div class="awbox"><svg id="aws" viewBox="0 0 300 250" role="img" aria-label="${T(UI.awT)}"></svg><div class="awc"><label for="aw1">${T(UI.aw1)} <b id="aw1v"></b></label><input id="aw1" type="range" min="0" max="100" value="45"><label for="aw2">${T(UI.aw2)} <b id="aw2v"></b></label><input id="aw2" type="range" min="30" max="177" value="130"><div class="awo" id="awo"></div></div></div><p style="color:var(--muted);font-size:.8rem">${T(UI.awN)}</p></section>`;
+    if(m.shadow)body+=`<section class="aw"><h3>${T(UI.shT)}</h3><p style="color:var(--muted);margin:4px 0 10px">${T(UI.shP)}</p><div class="awbox"><svg id="shs" viewBox="0 0 320 230" role="img" aria-label="${T(UI.shT)}"></svg><div class="awc"><label for="shn">${T(UI.shN)}</label><select id="shn"><option value="1">1</option><option value="3">3</option><option value="9" selected>9 (Triango head)</option></select><label for="shr">${T(UI.shS)}</label><input id="shr" type="range" min="10" max="45" value="20"><label for="shx">${T(UI.shX)}</label><input id="shx" type="range" min="-60" max="60" value="0"><div class="awo"><span>${T(UI.shO)}: <b id="sho"></b> ${T(UI.shU)}</span></div></div></div></section>`;
+    if(m.tor)body+=`<section class="aw"><h3>${T(UI.torT)}</h3><p style="color:var(--muted);margin:4px 0 10px">${T(UI.torP)}</p>
+      <div class="torf"><label for="tm">${T(UI.torMod)}</label><select id="tm">${TORM.map(x=>`<option value="${x.k}">${x.n}</option>`).join("")}</select>
+      <label for="tv">${T(UI.torV)}</label><select id="tv"></select>
+      <label class="cb"><input id="to1" type="checkbox" checked> ${T(UI.torO1)}</label><label class="cb"><input id="to2" type="checkbox" checked> ${T(UI.torO2)}</label><label class="cb"><input id="to3" type="checkbox" checked> ${T(UI.torO3)}</label><label class="cb"><input id="to4" type="checkbox"> ${T(UI.torO4)}</label><label class="cb"><input id="to5" type="checkbox"> ${T(UI.torO5)}</label></div>
+      <h4 style="margin:12px 0 6px">${T(UI.torTh)}</h4><textarea id="torth" rows="11" readonly></textarea><button class="btn" id="torcp1">${T(UI.torCp)}</button>
+      <h4 style="margin:14px 0 6px">${T(UI.torEn)}</h4><textarea id="toren" rows="11" readonly></textarea><button class="btn" id="torcp2">${T(UI.torCp)}</button></section>`;
+    if(m.vall)body+=`<div class="vids vthumbs">${VIDEOS.map(vidCard).join("")}</div>`;
+    if(m.cards){const cats=[...new Set(m.cards.map(x=>T(x.cat)))];
+      body+=cats.map(cn=>`<h3 style="margin-top:22px">${cn}</h3><div class="rooms">${m.cards.filter(x=>T(x.cat)===cn).map(x=>`<article class="room pc"><img src="prod/${x.i}.jpg" alt="${x.n}" loading="lazy"><div class="rb"><h3>${x.n}</h3><p>${T(x.d)}</p><a href="${x.u}" target="_blank" rel="noopener">derungs.swiss &#8599;</a></div></article>`).join("")}</div>`).join("");}
+    if(m.map)body+=`<div class="map"><img src="fac2/map.jpg" alt="${T(m.t)}">${m.rooms.map((x,i)=>`<button class="pin" data-room="${x.i}" style="left:${PINS[x.i][0]}%;top:${PINS[x.i][1]}%" aria-label="${T(x.t)}">${i+1}</button>`).join("")}</div><div class="chips" id="maprow">${m.rooms.map((x,i)=>`<button data-room="${x.i}">${i+1}. ${T(x.t)}</button>`).join("")}</div><div id="mapinfo" class="mapinfo" aria-live="polite"></div>`;
+    if(m.rooms&&!m.map)body+=`<div class="legend"><span class="lt on">${T(UI.ideal)}</span><span class="lt">${T(UI.suited)}</span></div><div class="rooms">${m.rooms.map(r=>`<article class="room"><img src="wp/${r.i}.jpg" alt="${T(r.t)}" loading="lazy"><div class="rb"><h3>${T(r.t)}</h3><p>${T(r.u)}</p><div class="lts">${r.l.map(x=>`<span class="lt ${x[1]?"on":""}">${x[0]}</span>`).join("")}</div></div></article>`).join("")}</div>`;
+    if(m.table)body+=`<div class="tblw"><table><thead><tr><th>${T(m.c1||UI.col1)}</th>${(m.th||["Triango 100","Triango 80"]).map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${m.table.map(r=>`<tr><td>${T(r[0])}</td>${r.slice(1).map(c=>`<td>${typeof c==="object"?T(c):c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    if(m.src)body+=`<p style="color:var(--muted);font-size:.85rem">Source: ${m.src}</p>`;
+    const vs=VIDEOS.filter(v=>v.m.includes(m.id));
+    if(vs.length)body+=`<h3 style="margin-top:24px">${T(UI.watch)}</h3><div class="vids">${vs.map(vidCard).join("")}</div>`;
+    body+=`<button class="btn" data-tab="quiz">${T(UI.quiz)} →</button>`;
+  } else if(st.done){
+    const pct=Math.round(st.score/m.qz.length*100), ok=pct>=70;
+    body=`<div class="score" style="color:${ok?"var(--good)":"var(--bad)"}">${pct}%</div><p>${st.score} ${T(UI.of)} ${m.qz.length}. ${ok?T(UI.pass):T(UI.fail)}</p>
+      <button class="btn" data-act="retry">${T(UI.retry)}</button><button class="btn alt" data-act="learn">${T(UI.toLearn)}</button><button class="btn alt" data-act="home">${T(UI.back)}</button>`;
+  } else {
+    const q=m.qz[st.qi], p=st.picked;
+    body=`<div class="q"><div class="n">${T(UI.question)} ${st.qi+1} / ${m.qz.length}</div><h3>${T(q.q)}</h3><div class="opts">${q.o.map((o,i)=>
+      `<button class="opt ${p!=null?(i===q.a?"right":i===p?"wrong":""):""}" data-opt="${i}" ${p!=null?"disabled":""}>${T(o)}</button>`).join("")}</div>
+      ${p!=null?`<div class="exp" role="status">${T(q.x)}</div><button class="btn" data-act="next">${st.qi+1<m.qz.length?T(UI.next):T(UI.finish)}</button>`:""}</div>`;
+  }
+  return `<div class="mod"><button class="back" data-act="home">${T(UI.back)}</button><h2>${T(m.t)}</h2>${tabs}${body}</div>${closing()}`;
+}
+function armWidget(){
+  const svg=$("#aws"),a=$("#aw1"),b=$("#aw2");if(!svg||!a||!b)return;
+  const L1=60,L2=48,K=2.1,X0=34,Y0=36;
+  function draw(){
+    const t=+a.value*Math.PI/180,al=+b.value,dl=(180-al)*Math.PI/180;
+    const d1=[Math.sin(t),Math.cos(t)];
+    const d2=[d1[0]*Math.cos(dl)-d1[1]*Math.sin(dl),d1[0]*Math.sin(dl)+d1[1]*Math.cos(dl)];
+    const p1=[L1*d1[0],L1*d1[1]],p2=[p1[0]+L2*d2[0],p1[1]+L2*d2[1]];
+    const X=p=>X0+p[0]*K,Y=p=>Y0+p[1]*K;
+    svg.innerHTML=`<line x1="${X0-30}" y1="${Y0-16}" x2="${X0+250}" y2="${Y0-16}" stroke="var(--muted)" stroke-width="3"/>
+     <line x1="${X0}" y1="${Y0-16}" x2="${X0}" y2="${Y0}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+     <line x1="${X0}" y1="${Y0}" x2="${X(p1)}" y2="${Y(p1)}" stroke="var(--primary)" stroke-width="7" stroke-linecap="round"/>
+     <line x1="${X(p1)}" y1="${Y(p1)}" x2="${X(p2)}" y2="${Y(p2)}" stroke="var(--primary)" stroke-width="7" stroke-linecap="round"/>
+     <circle cx="${X0}" cy="${Y0}" r="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><circle cx="${X(p1)}" cy="${Y(p1)}" r="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+     <ellipse cx="${X(p2)}" cy="${Y(p2)+6}" rx="22" ry="7" fill="var(--beam)"/><path d="M${X(p2)-18} ${Y(p2)+10} L${X(p2)-40} ${Y(p2)+75} H${X(p2)+40} L${X(p2)+18} ${Y(p2)+10}Z" fill="var(--beam)" opacity=".18"/>`;
+    $("#aw1v").textContent=a.value+"°";$("#aw2v").textContent=b.value+"°";
+    $("#awo").innerHTML=`<span>${T(UI.awH)}: <b>${Math.round(p2[0])} cm</b></span><span>${T(UI.awD)}: <b>${Math.round(p2[1])} cm</b></span>`;
+  }
+  a.oninput=b.oninput=draw;draw();
+}
+const closing=()=>`<section class="close"><img src="fac2/earthline.png" alt="EARTHLINE"><div><h2>${T(UI.elC)}</h2><p>${T(UI.elT)}</p><p>${T(UI.elP)}</p><address class="adr"><b>EARTHLINE COMPANY LIMITED</b><br>129/196 Soi Nawamin 163, Nuanchan, Beungkum, Bangkok 10230, Thailand<br>${T(UI.tel)}: +662-5190647-48<br>${T(UI.fax)}: +662-5190656, +662-5190976<br>Email: <a href="mailto:sales@earthline.co.th">sales@earthline.co.th</a></address></div></section>`;
+const feat=p=>p.img?`<li class="ft"><img src="${p.img}" alt="" loading="lazy"><span>${T(p)}</span></li>`:`<li>${T(p)}</li>`;
+function showRoom(id){
+  const m=M.find(x=>x.id==="where"),x=m.rooms.find(r=>r.i===id)||m.rooms[0],box=$("#mapinfo");if(!box)return;st.room=x.i;
+  document.querySelectorAll("[data-room]").forEach(b=>b.classList.toggle("on",b.dataset.room===x.i));
+  box.innerHTML=`<img src="wp/${x.i}.jpg" alt="${T(x.t)}"><div><h3>${T(x.t)}</h3><p style="margin:2px 0 8px;color:var(--muted)">${T(x.u)}</p><p style="margin:0 0 10px">${T(x.w)}</p><div class="lts">${x.l.map(l=>LINK[l[0]]?`<button class="lt ${l[1]?"on":""}" data-prod="${LINK[l[0]]}">${l[0]} &#8599;</button>`:`<span class="lt ${l[1]?"on":""}">${l[0]}</span>`).join("")}</div></div>`;
+}
+function shadowWidget(){
+  const svg=$("#shs"),n=$("#shn"),r=$("#shr"),x=$("#shx");if(!svg)return;
+  function draw(){
+    const N=+n.value,R=+r.value,OX=160+ +x.value,OY=115,SY=34,TY=200,W=170,D=18,S=5;
+    const cs=[];for(let i=0;i<N;i++)cs.push(N===1?160:160-W/2+W*i/(N-1));
+    const src=[];cs.forEach(c=>{for(let k=0;k<S;k++)src.push(c+D*(k/(S-1)-.5))});
+    const vis=tx=>{let c=0;src.forEach(sx=>{const dx=tx-sx,dy=TY-SY,l2=dx*dx+dy*dy;let t=((OX-sx)*dx+(OY-SY)*dy)/l2;t=Math.max(0,Math.min(1,t));
+      if(Math.hypot(OX-(sx+t*dx),OY-(SY+t*dy))>R)c++;});return c/src.length};
+    let strip="",mn=1;for(let tx=30;tx<=290;tx+=4){const f=vis(tx);mn=Math.min(mn,f);strip+=`<rect x="${tx-2}" y="${TY+4}" width="4" height="16" fill="var(--beam)" opacity="${(.1+.9*f).toFixed(2)}"/>`;}
+    svg.innerHTML=`<rect x="30" y="${TY}" width="260" height="3" fill="var(--muted)"/>${strip}
+      <rect x="${160-W/2-22}" y="${SY-18}" width="${W+44}" height="10" rx="5" fill="var(--ink)" opacity=".7"/>
+      ${cs.map(c=>`<circle cx="${c}" cy="${SY}" r="${D/2}" fill="var(--beam)" stroke="var(--ink)" stroke-width="1"/>`).join("")}
+      <circle cx="${OX}" cy="${OY}" r="${R}" fill="var(--primary)" opacity=".85"/>`;
+    $("#sho").textContent=Math.round(mn*100)+"%";
+  }
+  n.onchange=r.oninput=x.oninput=draw;draw();
+}
+function torWidget(){
+  const g=i=>$("#"+i);if(!g("tm"))return;
+  const th=g("torth"),en=g("toren"),tv=g("tv");
+  function fill(){const m=TORM.find(x=>x.k===g("tm").value);const cur=tv.value;tv.innerHTML=m.vs.map(v=>`<option value="${v}">${v}: ${TORV[v][0]}</option>`).join("");if(m.vs.includes(cur))tv.value=cur;}
+  function run(){
+    const m=TORM.find(x=>x.k===g("tm").value),v=tv.value,name=((m.pre||("TRIANGO "+m.k))+" "+v).trim(),lux=m.lux.toLocaleString("en");
+    const E=[],H=[];let a=1,b=1;
+    E.push(`${a++}. LED treatment (minor surgical) luminaire, model ${name}: ${TORV[v][0].toLowerCase()}.`);
+    H.push(`${b++}. โคมไฟรักษา/โคมไฟผ่าตัดเล็กชนิด LED รุ่น ${name} ${TORV[v][1]}`);
+    if(v==="C Duo"){E.push(`${a++}. Dual head system on one ceiling arm; each head positioned independently.`);H.push(`${b++}. ระบบสองหัวโคมบนแขนเพดานเดียว ปรับตำแหน่งแต่ละหัวโคมได้อิสระ`);}
+    E.push(`${a++}. Central illuminance not less than ${lux} lx at 1.0 m${v==="C Duo"?" per head":""}${m.k==="IRIS"?" (tolerance -10% / +20%)":""}.`);H.push(`${b++}. ความสว่างกึ่งกลางไม่น้อยกว่า ${lux} ลักซ์ ที่ระยะ 1.0 เมตร${v==="C Duo"?" ต่อหัวโคม":""}`);
+    if(m.ct==="sel"){E.push(`${a++}. Colour temperature adjustable to 3 levels: 3700 / 4300 / 4700 K.`);H.push(`${b++}. ปรับอุณหภูมิสีได้ 3 ระดับ คือ 3700 / 4300 / 4700 K`);}
+    else{E.push(`${a++}. Colour temperature ${m.ctn?"approx. ":""}${m.ct} K.`);H.push(`${b++}. อุณหภูมิสี${m.ctn?"ประมาณ ":" "}${m.ct} K`);}
+    const is100=m.k.startsWith("100");
+    if(is100&&g("to4").checked){E.push(`${a++}. Focusable illumination field (D10) 18 / 23 / 28 cm at 1.0 m.`);H.push(`${b++}. ลำแสงปรับโฟกัสได้ ขนาด 18 / 23 / 28 ซม. ที่ระยะ 1.0 เมตร`);}
+    else{E.push(`${a++}. Illumination field (D10) ${m.fld==="18"?"Ø 18 cm":m.fld+" cm"} at 1.0 m.`);H.push(`${b++}. ขนาดลำแสงที่ระยะ 1.0 เมตร ${m.fld==="18"?"Ø 18 ซม.":m.fld+" ซม."}`);}
+    if(is100&&g("to5").checked){E.push(`${a++}. Endo mode: reduced intensity for monitor-based work, with full intensity on a button press.`);H.push(`${b++}. โหมด Endo: ลดความเข้มเมื่อทำงานผ่านจอ และกลับเป็นความเข้มเต็มด้วยการกดปุ่ม`);}
+    E.push(`${a++}. Colour rendering index Ra (CRI) ${m.k==="IRIS"?"not less than":"greater than"} ${m.ra}.`);H.push(`${b++}. ค่าดัชนีความถูกต้องของสี (Ra/CRI) ${m.k==="IRIS"?"ไม่น้อยกว่า":"มากกว่า"} ${m.ra}`);
+    if(m.feat==="iris"){E.push(`${a++}. Two-stage switching (60% / 100%); sterilisable hand grip; maintenance-free.`);H.push(`${b++}. สวิตช์ 2 ระดับ (60% / 100%) ด้ามจับสเตอริไลซ์ได้ และไม่ต้องบำรุงรักษา`);}
+    if(m.feat===1){E.push(`${a++}. 4 dimming levels; diamond optics; high-quality arm system; sterilisable grip.`);H.push(`${b++}. หรี่แสงได้ 4 ระดับ มีเลนส์ไดมอนด์ (Diamond optics) ระบบแขนคุณภาพสูง และด้ามจับที่สเตอริไลซ์ได้`);}
+    if(m.w){const pw=v==="C Duo"?`2 × ${m.w} W`:`${m.w} W`;E.push(`${a++}. Power consumption ${pw}.`);H.push(`${b++}. กำลังไฟฟ้า ${v==="C Duo"?`2 × ${m.w}`:m.w} วัตต์`);}
+    if(g("to1").checked){E.push(`${a++}. Complies with EN 60601-1 and EN 60601-2-41.`);E.push(`${a++}. Manufacturer certified to ISO 13485.`);
+      H.push(`${b++}. เป็นไปตามมาตรฐาน EN 60601-1 และ EN 60601-2-41`);H.push(`${b++}. ผู้ผลิตได้รับการรับรองระบบคุณภาพ ISO 13485`);}
+    if(g("to2").checked){const r=m.reg?`no. ${m.reg}`:"no. ______ (confirm)";const rt=m.reg?`เลขที่ ${m.reg}`:"เลขที่ ______ (ตรวจสอบ)";
+      E.push(`${a++}. Thai FDA medical-device import notification (${r}) and the manufacturer's letter of authorisation for the distributor.`);
+      H.push(`${b++}. มีใบรับจดแจ้งนำเข้าเครื่องมือแพทย์จาก อย. (${rt}) และหนังสือแต่งตั้งตัวแทนจำหน่ายจากผู้ผลิต`);}
+    if(g("to3").checked){E.push(`${a++}. Warranty ____ years; installation, user training and after-sales service included.`);
+      H.push(`${b++}. รับประกัน ____ ปี พร้อมติดตั้ง ฝึกอบรมการใช้งาน และบริการหลังการขาย`);}
+    th.value=H.join("\n");en.value=E.join("\n");
+  }
+  g("tm").onchange=()=>{fill();run()};tv.onchange=g("to1").onchange=g("to2").onchange=g("to3").onchange=g("to4").onchange=g("to5").onchange=run;
+  const cp=(id,el)=>{g(id).onclick=()=>{el.select();try{navigator.clipboard.writeText(el.value).catch(()=>document.execCommand("copy"))}catch(e){try{document.execCommand("copy")}catch(_){}}}};
+  cp("torcp1",th);cp("torcp2",en);fill();run();
+}
+function render(){app.innerHTML=st.view==="home"?home():st.view.startsWith("prod:")?product(st.view.slice(5)):mod();window.scrollTo(0,0);if(st.view==="home")Hero.mount($("#hero3d"));armWidget();shadowWidget();torWidget();if($("#mapinfo"))showRoom(st.room||"treatment");}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  if(b.id==="home"){st.view="home";return render();}
+  if(b.id==="dn"){st.theme=effDark()?"light":"dark";applyPrefs();save();return;}
+  if(b.id==="fsm"||b.id==="fsp"){st.fs=Math.max(.85,Math.min(1.4,+(st.fs+(b.id==="fsp"?.1:-.1)).toFixed(2)));applyPrefs();save();return;}
+  if(b.dataset.room){showRoom(b.dataset.room);return;}
+  if(b.dataset.prod){st.view="prod:"+b.dataset.prod;return render();}
+  if(b.id==="lt"){Hero.toggle();const o=Hero.on();b.setAttribute("aria-pressed",o);b.textContent=T(o?UI.lightOff:UI.lightOn);return;}
+  if(b.id==="l-en")return setLang("en"); if(b.id==="l-th")return setLang("th");
+  if(b.dataset.role){st.role=b.dataset.role;save();return render();}
+  if(b.dataset.mod){st.view=b.dataset.mod;st.tab="learn";st.qi=0;st.picked=null;st.score=0;st.done=false;return render();}
+  if(b.dataset.tab){st.tab=b.dataset.tab;st.qi=0;st.picked=null;st.score=0;st.done=false;return render();}
+  const m=M.find(x=>x.id===st.view);
+  if(b.dataset.opt!=null&&st.picked==null){const i=+b.dataset.opt;st.picked=i;if(i===m.qz[st.qi].a)st.score++;
+    const y=window.scrollY;render();window.scrollTo(0,y);return;}
+  const a=b.dataset.act;
+  if(a==="home"){st.view="home";return render();}
+  if(a==="learn"){st.tab="learn";return render();}
+  if(a==="retry"){st.qi=0;st.picked=null;st.score=0;st.done=false;return render();}
+  if(a==="next"){st.picked=null;
+    if(st.qi+1<m.qz.length){st.qi++;}else{st.done=true;const pct=Math.round(st.score/m.qz.length*100);
+      st.scores[m.id]=Math.max(st.scores[m.id]||0,pct);save();}
+    return render();}
+});
+document.addEventListener("input",e=>{if(e.target.id==="nm"){st.name=e.target.value;save();$("#cn").textContent=st.name||" ";}});
+
+load();applyPrefs();document.documentElement.lang=st.lang;
+$("#l-en").setAttribute("aria-pressed",st.lang==="en");$("#l-th").setAttribute("aria-pressed",st.lang==="th");
+render();
+</script>
+
+</body></html>
