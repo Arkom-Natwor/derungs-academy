@@ -1056,7 +1056,10 @@ function torWidget(){
     E.push(`${a++}. LED treatment (minor surgical) luminaire, model ${name}: ${TORV[v][0].toLowerCase()}.`);
     H.push(`${b++}. โคมไฟรักษา/โคมไฟผ่าตัดเล็กชนิด LED รุ่น ${name} ${TORV[v][1]}`);
     if(v==="C Duo"){E.push(`${a++}. Dual head system on one ceiling arm; each head positioned independently.`);H.push(`${b++}. ระบบสองหัวโคมบนแขนเพดานเดียว ปรับตำแหน่งแต่ละหัวโคมได้อิสระ`);}
-    E.push(`${a++}. Central illuminance not less than ${lux} lx at 1.0 m${v==="C Duo"?" per head":""}${m.k==="IRIS"?" (tolerance -10% / +20%)":""}.`);H.push(`${b++}. ความสว่างกึ่งกลางไม่น้อยกว่า ${lux} ลักซ์ ที่ระยะ 1.0 เมตร${v==="C Duo"?" ต่อหัวโคม":""}`);
+    const iris = m.k === "IRIS";
+    const perHead = v === "C Duo";
+    E.push(`${a++}. Central illuminance ${iris ? "nominal" : "not less than"} ${lux} lx at 1.0 m${perHead ? " per head" : ""}${iris ? " (tolerance −10% / +20%)" : ""}.`);
+    H.push(`${b++}. ความสว่างกึ่งกลาง${iris ? "ค่าพิกัด" : "ไม่น้อยกว่า"} ${lux} ลักซ์ ที่ระยะ 1.0 เมตร${perHead ? " ต่อหัวโคม" : ""}${iris ? " (ค่าคลาดเคลื่อน −10% / +20%)" : ""}`);
     if(m.ct==="sel"){E.push(`${a++}. Colour temperature adjustable to 3 levels: 3700 / 4300 / 4700 K.`);H.push(`${b++}. ปรับอุณหภูมิสีได้ 3 ระดับ คือ 3700 / 4300 / 4700 K`);}
     else{E.push(`${a++}. Colour temperature ${m.ctn?"approx. ":""}${m.ct} K.`);H.push(`${b++}. อุณหภูมิสี${m.ctn?"ประมาณ ":" "}${m.ct} K`);}
     const is100=m.k.startsWith("100");
